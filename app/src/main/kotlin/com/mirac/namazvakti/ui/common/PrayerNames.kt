@@ -15,9 +15,10 @@ fun Prayer.timeLabel(): Int = when (this) {
     Prayer.ISHA -> R.string.time_isha
 }
 
-/** Label of the prayer itself, used for reminders: Sabah, Öğle, İkindi, Akşam, Yatsı. */
+/** Label used for reminders: Sabah (İmsak), Güneş doğuşu, Öğle, İkindi, Akşam, Yatsı. */
 @StringRes
 fun Prayer.prayerLabel(): Int = when (this) {
     Prayer.FAJR -> R.string.prayer_fajr
+    Prayer.SUNRISE -> R.string.prayer_sunrise
     else -> timeLabel()
 }

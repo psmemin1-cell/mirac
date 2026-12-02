@@ -110,7 +110,6 @@
     <string name="language_desc">Türkçe veya İngilizce, sistem dil ayarından</string>
 
     <string name="section_about">Hakkında</string>
-    <string name="about_text">Reklamsız, hesapsız ve internetsiz. Vakitler Adhan kütüphanesiyle cihazda hesaplanır; konumunuz cihazdan çıkmaz. Şehir verisi: GeoNames (CC BY 4.0) ve memleketim-tr-cities (MIT).</string>
 
     <string name="location_title">Konum</string>
     <string name="location_heading">Vakitleri nereye göre hesaplayalım?</string>
@@ -136,4 +135,40 @@
     <string name="notif_at_text">Allah kabul etsin.</string>
     <string name="countdown_title">%1$s vaktine</string>
     <string name="countdown_hide_today">Bugün gizle</string>
+    <string name="prayer_sunrise">Güneş doğuşu</string>
+    <string name="home_next_sunrise">Güneş doğuşuna (sabah namazı bitişi)</string>
+    <string name="morning_prayer">Sabah namazı</string>
+    <string name="morning_start">Vakit başlar</string>
+    <string name="morning_end">Vakit çıkar</string>
+    <string name="notif_sunrise_pre_title">Güneş doğmak üzere</string>
+    <string name="notif_sunrise_pre_text">Sabah namazı vaktinin çıkmasına kalan süre</string>
+    <string name="notif_sunrise_at_title">Güneş doğdu</string>
+    <string name="notif_sunrise_at_text">Sabah namazı vakti çıktı.</string>
+
+    <string name="about_title">Hakkında</string>
+    <string name="about_row_desc">Sürüm %1$s · özellikler, gizlilik, kaynaklar</string>
+    <string name="about_version">Sürüm %1$s (%2$d)</string>
+    <string name="about_tagline">Reklamsız, hesapsız, internetsiz namaz vakti. Tek işi: vakitleri doğru göstermek ve zamanında hatırlatmak.</string>
+    <string name="about_features">Özellikler</string>
+    <string-array name="about_feature_list">
+        <item>Altı vakit: İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı; sabah namazı başlangıç ve bitişiyle ayrı gösterilir</item>
+        <item>Sıradaki vakte kalan süre, dakika dakika</item>
+        <item>Her vakit için ayrı ön hatırlatma (0–60 dk) ve vakit bildirimi; Güneş doğuşu için isteğe bağlı uyarı</item>
+        <item>Durum çubuğunda son 59 dakikada kalan dakika rakamı</item>
+        <item>Diyanet, MWL, ISNA, Ümmü\'l-Kurâ, Mısır, Karaçi yöntemleri; Hanefi / asr-ı evvel ikindi</item>
+        <item>Vakit başına −30…+30 dakika düzeltme</item>
+        <item>Konumla veya izin vermeden şehir seçerek kullanım; 81 il, ilçeler ve yurt dışı şehirler</item>
+        <item>Yeniden başlatma, saat ve saat dilimi değişikliğinden sonra hatırlatıcılar kendiliğinden yenilenir</item>
+        <item>Hicri tarih, açık/koyu tema, 12/24 saat, Türkçe ve İngilizce</item>
+        <item>Tamamen çevrimdışı; uçak modunda çalışır</item>
+    </string-array>
+    <string name="about_current_calc">Geçerli hesaplama</string>
+    <string name="about_calc_note">Vakitler astronomik olarak cihazda hesaplanır ve resmi takvimden 1–2 dakika sapabilir. İkindi varsayılan olarak Hanefi (asr-ı sani) hesaplanır; Diyanet takvimindeki ikindi asr-ı evveldir ve ayarlardan seçilebilir.</string>
+    <string name="about_privacy">Gizlilik</string>
+    <string name="about_privacy_text">Uygulamanın internet izni yoktur. Reklam, analiz veya çökme raporlama kütüphanesi içermez; hesap istemez. Konumunuz yalnızca bu cihazda saklanır ve yedeklenmez.</string>
+    <string name="about_sources">Kaynaklar ve lisanslar</string>
+    <string name="about_sources_text">Vakit hesabı: Adhan (batoulapps, MIT). Şehir koordinatları: GeoNames (CC BY 4.0). İl ve ilçe adları: memleketim-tr-cities (MIT). Arayüz: Jetpack Compose ve AndroidX (Apache 2.0).</string>
+    <string name="about_device">Cihaz</string>
+    <string name="about_android">Android</string>
+    <string name="about_device_model">Model</string>
 </resources>

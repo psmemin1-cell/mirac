@@ -1,13 +1,14 @@
 package com.mirac.namazvakti.domain
 
 /**
- * The six daily times shown on screen. [FAJR] is labelled "İmsak" on the time list and "Sabah"
- * as a prayer; [SUNRISE] is shown but never gets a reminder.
+ * The six daily times shown on screen. [FAJR] (İmsak) opens and [SUNRISE] (Güneş) closes the
+ * Sabah prayer window; both are shown separately and each can have its own reminder.
  */
 enum class Prayer {
     FAJR, SUNRISE, DHUHR, ASR, MAGHRIB, ISHA;
 
-    val hasReminder: Boolean get() = this != SUNRISE
+    /** Every time can remind; Güneş does so to warn that the Sabah window is closing. */
+    val hasReminder: Boolean get() = true
 
     /** Stable key used in DataStore and channel ids; never derived from [name] refactors. */
     val key: String

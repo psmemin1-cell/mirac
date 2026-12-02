@@ -36,6 +36,7 @@ import com.mirac.namazvakti.ui.home.HomeScreen
 import com.mirac.namazvakti.ui.home.HomeViewModel
 import com.mirac.namazvakti.ui.location.CityPickerScreen
 import com.mirac.namazvakti.ui.location.LocationSetupScreen
+import com.mirac.namazvakti.ui.settings.AboutScreen
 import com.mirac.namazvakti.ui.settings.Reliability
 import com.mirac.namazvakti.ui.settings.ReliabilityScreen
 import com.mirac.namazvakti.ui.settings.SettingsScreen
@@ -43,7 +44,7 @@ import com.mirac.namazvakti.ui.settings.SettingsViewModel
 import com.mirac.namazvakti.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 
-private enum class Screen { HOME, SETTINGS, ADJUSTMENTS, RELIABILITY, LOCATION, CITY_PICKER }
+private enum class Screen { HOME, SETTINGS, ADJUSTMENTS, RELIABILITY, ABOUT, LOCATION, CITY_PICKER }
 
 class MainActivity : ComponentActivity() {
 
@@ -100,9 +101,11 @@ private fun AppRoot(container: AppContainer, settings: Settings) {
                 onBack = ::pop,
                 onOpenLocation = { push(Screen.LOCATION) },
                 onOpenReliability = { push(Screen.RELIABILITY) },
+                onOpenAbout = { push(Screen.ABOUT) },
             )
         }
         Screen.RELIABILITY -> ReliabilityScreen(onBack = ::pop)
+        Screen.ABOUT -> AboutScreen(settings, onBack = ::pop)
         Screen.LOCATION -> LocationSetupScreen(
             container,
             settings,

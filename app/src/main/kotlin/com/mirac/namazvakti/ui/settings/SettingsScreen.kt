@@ -51,6 +51,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onOpenLocation: () -> Unit,
     onOpenReliability: () -> Unit,
+    onOpenAbout: () -> Unit,
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = if (scrollToAdjustments) ADJUSTMENTS_ITEM_INDEX else 0)
@@ -75,12 +76,8 @@ fun SettingsScreen(
             appearanceSection(vm, settings, context)
             item {
                 SectionHeader(stringResource(R.string.section_about))
-                Text(
-                    stringResource(R.string.about_text),
-                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                val version = androidx.compose.runtime.remember { appVersion(context) }
+                ClickRow(stringResource(R.string.about_title), stringResource(R.string.about_row_desc, version.name), onOpenAbout)
             }
         }
     }
@@ -119,8 +116,8 @@ private fun LazyListScope.calculationSection(vm: SettingsViewModel, settings: Se
         ChoiceRow(
             stringResource(R.string.calc_asr),
             listOf(
-                AsrSchool.STANDARD to stringResource(R.string.asr_shafi),
                 AsrSchool.HANAFI to stringResource(R.string.asr_hanafi),
+                AsrSchool.STANDARD to stringResource(R.string.asr_shafi),
             ),
             settings.calculation.asrSchool,
         ) { a -> vm.updateCalc { it.copy(asrSchool = a) } }

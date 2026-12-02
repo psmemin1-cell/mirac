@@ -9,7 +9,7 @@ com.mirac.namazvakti/
   domain/    Prayer, CalculationConfig, PrayerTimesCalculator, PrayerDay, PrayerSchedule/NextPrayer, HijriDate
   schedule/  PrayerScheduler, AlarmIds, AlarmReceiver, BootReceiver, RefreshWorker
   notify/    NotificationChannels, ReminderNotifier, OngoingCountdown, CountdownIconFactory
-  ui/        home/, settings/ (Settings + Reliability), location/ (LocationSetup + CityPicker), theme/, common/
+  ui/        home/, settings/ (Settings + Reliability + About), location/ (LocationSetup + CityPicker), theme/, common/
 ```
 
 ## Kurallar
@@ -64,9 +64,15 @@ Kanallar asla silinmez; davranış değişikliği gerekirse `_v2` ekli yeni kana
 
 ## Kararlar ve sapmalar
 
-- **İkindi varsayılanı asr-ı evvel (`AsrSchool.STANDARD`)**. Diyanet'in yayımladığı "İkindi" asr-ı evvel'dir;
-  Hanefi (asr-ı sani) İstanbul'da ocakta ~40 dk geç çıkar ve "resmi takvimden ±3 dk" kriterini bozar.
-  Hanefi seçeneği ayarlarda duruyor.
+- **İkindi varsayılanı Hanefi (asr-ı sani, `AsrSchool.HANAFI`)** — ürün sahibinin kararı (v1.1.0).
+  Diyanet'in yayımladığı "İkindi" asr-ı evvel'dir (`AsrSchool.STANDARD`, ayarlardan seçilebilir); Hanefi
+  ikindi bundan ~30–45 dk sonradır. Bu yüzden resmi takvim karşılaştırması (`OfficialCalendarTest`) ikindiyi
+  asr-ı evvel ile kıyaslar.
+- **Sabah namazı bloğu**: ana ekranda İmsak (vakit başlar) ve Güneş (vakit çıkar) tek kart içinde, başlıkta
+  "Sabah namazı 06:32 – 08:03" aralığıyla ayrı satırlar olarak gösterilir. Güneş için ayrı, varsayılan olarak
+  kapalı ön hatırlatma / doğuş bildirimi vardır (`reminder_sunrise`, `adhan_sunrise` kanalları).
+- **Hakkında** ekranı (Ayarlar → Hakkında): sürüm (kurulu paketten okunur), özellikler, geçerli hesaplama,
+  gizlilik, kaynaklar/lisanslar, cihaz bilgisi.
 - **Manuel şehirde gösterim o şehrin saat diliminde**, otomatik konumda cihaz diliminde.
 - **Hicri tarih** `java.time.chrono.HijrahDate` (Ümmü'l-Kurâ); Diyanet takvimi ay başlarında bir gün farklı olabilir.
 - **WorkManager** `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE` izinlerini ve `SystemForegroundService`'i

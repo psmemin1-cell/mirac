@@ -52,8 +52,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val adjustments = Prayer.entries.associateWith { p[K.adjust(it)] ?: 0 }.filterValues { it != 0 }
         val reminders = Prayer.reminderPrayers.associateWith {
             ReminderConfig(
-                preEnabled = p[K.preOn(it)] ?: true,
-                atTimeEnabled = p[K.atOn(it)] ?: true,
+                preEnabled = p[K.preOn(it)] ?: ReminderConfig.defaultFor(it).preEnabled,
+                atTimeEnabled = p[K.atOn(it)] ?: ReminderConfig.defaultFor(it).atTimeEnabled,
                 preMinutesOverride = p[K.preMin(it)]?.takeIf { v -> v >= 0 },
             )
         }
@@ -61,7 +61,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             location = location,
             calculation = CalculationConfig(
                 method = enumOr(p[K.METHOD], CalcMethod.DIYANET),
-                asrSchool = enumOr(p[K.ASR], AsrSchool.STANDARD),
+                asrSchool = enumOr(p[K.ASR], AsrSchool.HANAFI),
                 highLatitude = enumOr(p[K.HIGH_LAT], HighLatitude.AUTO),
                 adjustments = adjustments,
             ),

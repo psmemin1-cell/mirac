@@ -64,7 +64,7 @@ class PrayerSchedulerTest {
     @Test
     fun `arms pre and at alarms for every prayer with deterministic codes`() {
         reschedule()
-        for (p in Prayer.reminderPrayers) {
+        for (p in Prayer.reminderPrayers - Prayer.SUNRISE) {
             assertTrue(AlarmIds.code(p, AlarmIds.TYPE_AT) in alarms.armed)
             assertTrue(AlarmIds.code(p, AlarmIds.TYPE_PRE) in alarms.armed)
         }
@@ -76,6 +76,20 @@ class PrayerSchedulerTest {
         assertTrue(fajr > clock.now() && fajr - clock.now() < 48.hours)
         assertTrue(alarms.armed.values.all { it > clock.now() })
         assertTrue(AlarmIds.REFRESH_CODE in alarms.armed)
+    }
+
+    @Test
+    fun `sunrise reminder is opt in`() = runBlocking {
+        reschedule()
+        assertFalse(AlarmIds.code(Prayer.SUNRISE, AlarmIds.TYPE_PRE) in alarms.armed)
+        settings.update { s ->
+            s.copy(reminders = s.reminders + (Prayer.SUNRISE to s.reminder(Prayer.SUNRISE).copy(preEnabled = true, atTimeEnabled = true)))
+        }
+        reschedule()
+        val sunrise = PrayerSchedule(istanbul.point, TestPlaces.ISTANBUL.second, CalculationConfig())
+            .nextOccurrence(Prayer.SUNRISE, clock.now())
+        assertEquals(sunrise, alarms.armed[AlarmIds.code(Prayer.SUNRISE, AlarmIds.TYPE_AT)])
+        assertEquals(sunrise - 15.minutes, alarms.armed[AlarmIds.code(Prayer.SUNRISE, AlarmIds.TYPE_PRE)])
     }
 
     @Test

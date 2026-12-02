@@ -13,7 +13,9 @@ class SettingsRepositoryTest {
     fun `defaults`() = runBlocking {
         val s = tempSettings().current()
         assertEquals(CalcMethod.DIYANET, s.calculation.method)
-        assertEquals(AsrSchool.STANDARD, s.calculation.asrSchool)
+        assertEquals(AsrSchool.HANAFI, s.calculation.asrSchool)
+        assertEquals(0, s.preMinutes(Prayer.SUNRISE))
+        assertEquals(false, s.reminder(Prayer.SUNRISE).atTimeEnabled)
         assertEquals(15, s.preMinutes(Prayer.DHUHR))
         assertEquals(true, s.countdownEnabled)
         assertEquals(null, s.location)

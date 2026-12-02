@@ -107,7 +107,6 @@
     <string name="language_desc">Turkish or English, via system language settings</string>
 
     <string name="section_about">About</string>
-    <string name="about_text">No ads, no account, no internet. Times are calculated on device with the Adhan library; your location never leaves the phone. City data: GeoNames (CC BY 4.0) and memleketim-tr-cities (MIT).</string>
 
     <string name="location_title">Location</string>
     <string name="location_heading">Where should times be calculated for?</string>
@@ -133,4 +132,40 @@
     <string name="notif_at_text">May it be accepted.</string>
     <string name="countdown_title">Until %1$s</string>
     <string name="countdown_hide_today">Hide today</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="home_next_sunrise">Until sunrise (end of Fajr)</string>
+    <string name="morning_prayer">Fajr prayer</string>
+    <string name="morning_start">Time begins</string>
+    <string name="morning_end">Time ends</string>
+    <string name="notif_sunrise_pre_title">Sunrise is near</string>
+    <string name="notif_sunrise_pre_text">Time left until Fajr ends</string>
+    <string name="notif_sunrise_at_title">The sun has risen</string>
+    <string name="notif_sunrise_at_text">Fajr time has ended.</string>
+
+    <string name="about_title">About</string>
+    <string name="about_row_desc">Version %1$s · features, privacy, sources</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_tagline">Prayer times with no ads, no account and no internet. One job: show the times correctly and remind on time.</string>
+    <string name="about_features">Features</string>
+    <string-array name="about_feature_list">
+        <item>Six times: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha; the Fajr prayer is shown with its start and end</item>
+        <item>Time left until the next prayer, minute by minute</item>
+        <item>Separate early reminder (0–60 min) and on-time notification per prayer; optional sunrise warning</item>
+        <item>Minutes left shown in the status bar during the last 59 minutes</item>
+        <item>Diyanet, MWL, ISNA, Umm al-Qura, Egypt, Karachi methods; Hanafi / standard Asr</item>
+        <item>Per-time adjustment of −30…+30 minutes</item>
+        <item>Use with location or pick a city without any permission; 81 provinces, districts and world cities</item>
+        <item>Reminders re-arm themselves after reboot, clock or time zone changes</item>
+        <item>Hijri date, light/dark theme, 12/24-hour clock, Turkish and English</item>
+        <item>Fully offline; works in airplane mode</item>
+    </string-array>
+    <string name="about_current_calc">Current calculation</string>
+    <string name="about_calc_note">Times are computed astronomically on the device and may differ from the official calendar by 1–2 minutes. Asr defaults to Hanafi; the Diyanet calendar uses the standard Asr, selectable in settings.</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_privacy_text">The app has no internet permission. It contains no ads, analytics or crash-reporting libraries and needs no account. Your location is stored on this device only and is not backed up.</string>
+    <string name="about_sources">Sources and licenses</string>
+    <string name="about_sources_text">Prayer time calculation: Adhan (batoulapps, MIT). City coordinates: GeoNames (CC BY 4.0). Province and district names: memleketim-tr-cities (MIT). UI: Jetpack Compose and AndroidX (Apache 2.0).</string>
+    <string name="about_device">Device</string>
+    <string name="about_android">Android</string>
+    <string name="about_device_model">Model</string>
 </resources>

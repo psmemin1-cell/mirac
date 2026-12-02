@@ -32,7 +32,9 @@ class OfficialCalendarTest {
                 else -> error("unknown city ${cols[0]}")
             }
             val date = LocalDate.parse(cols[1])
-            val day = PrayerTimesCalculator.calculate(place.first, date, place.second, CalculationConfig())
+            // The official İkindi column is asr-ı evvel, so compare with that, not the Hanafi default.
+            val config = CalculationConfig(asrSchool = AsrSchool.STANDARD)
+            val day = PrayerTimesCalculator.calculate(place.first, date, place.second, config)
             Prayer.entries.forEachIndexed { i, p ->
                 val official = LocalTime.parse(cols[2 + i])
                 val ours = day[p].toLocalDateTime(place.second).time

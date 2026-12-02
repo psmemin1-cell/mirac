@@ -13,8 +13,16 @@ class ReminderNotifier(private val context: Context) {
     fun preReminder(prayer: Prayer, prayerAt: Instant) {
         val name = context.getString(prayer.prayerLabel())
         val builder = base(NotificationChannels.reminder(prayer), prayerAt)
-            .setContentTitle(context.getString(R.string.notif_pre_title, name))
-            .setContentText(context.getString(R.string.notif_pre_text))
+            .setContentTitle(
+                if (prayer == Prayer.SUNRISE) {
+                    context.getString(R.string.notif_sunrise_pre_title)
+                } else {
+                    context.getString(R.string.notif_pre_title, name)
+                },
+            )
+            .setContentText(
+                context.getString(if (prayer == Prayer.SUNRISE) R.string.notif_sunrise_pre_text else R.string.notif_pre_text),
+            )
             // Chronometer keeps the "x minutes left" honest even if the user reads it late.
             .setUsesChronometer(true)
             .setChronometerCountDown(true)
@@ -25,8 +33,16 @@ class ReminderNotifier(private val context: Context) {
     fun atTime(prayer: Prayer, at: Instant) {
         val name = context.getString(prayer.prayerLabel())
         val builder = base(NotificationChannels.adhan(prayer), at)
-            .setContentTitle(context.getString(R.string.notif_at_title, name))
-            .setContentText(context.getString(R.string.notif_at_text))
+            .setContentTitle(
+                if (prayer == Prayer.SUNRISE) {
+                    context.getString(R.string.notif_sunrise_at_title)
+                } else {
+                    context.getString(R.string.notif_at_title, name)
+                },
+            )
+            .setContentText(
+                context.getString(if (prayer == Prayer.SUNRISE) R.string.notif_sunrise_at_text else R.string.notif_at_text),
+            )
         // The pre-reminder for the same prayer is obsolete once the time has come.
         android.app.NotificationManager::class.java.let {
             context.getSystemService(it).cancel(notificationId(prayer, AlarmIds.TYPE_PRE))

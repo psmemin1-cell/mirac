@@ -12,7 +12,10 @@ import kotlin.time.Duration.Companion.minutes
 
 class PrayerTimesCalculatorTest {
 
-    private fun hhmm(place: Pair<GeoPoint, TimeZone>, date: LocalDate, config: CalculationConfig = CalculationConfig()) =
+    /** Diyanet calendar settings: asr-ı evvel, as printed in the official İkindi column. */
+    private val diyanetCalendar = CalculationConfig(asrSchool = AsrSchool.STANDARD)
+
+    private fun hhmm(place: Pair<GeoPoint, TimeZone>, date: LocalDate, config: CalculationConfig = diyanetCalendar) =
         PrayerTimesCalculator.calculate(place.first, date, place.second, config).let { day ->
             Prayer.entries.joinToString(" ") {
                 val t = day[it].toLocalDateTime(place.second).time
@@ -28,7 +31,7 @@ class PrayerTimesCalculatorTest {
 
     /**
      * Regression lock for 3 cities x 4 dates (winter, EU spring DST day, solstice, EU autumn DST
-     * day) with the Diyanet defaults. These are this engine's outputs, not official values;
+     * day) with the Diyanet method and asr-ı evvel. These are this engine's outputs, not official values;
      * comparison with the official calendar lives in [OfficialCalendarTest].
      */
     @ParameterizedTest(name = "{0} {1}")
@@ -108,9 +111,20 @@ class PrayerTimesCalculatorTest {
     fun `hanafi asr is later than standard`() {
         val (point, zone) = TestPlaces.ISTANBUL
         val date = LocalDate(2026, 1, 15)
-        val std = PrayerTimesCalculator.calculate(point, date, zone, CalculationConfig())[Prayer.ASR]
+        val std = PrayerTimesCalculator.calculate(point, date, zone, diyanetCalendar)[Prayer.ASR]
         val han = PrayerTimesCalculator.calculate(point, date, zone, CalculationConfig(asrSchool = AsrSchool.HANAFI))[Prayer.ASR]
         assertTrue(han - std > 20.minutes)
+    }
+
+    @Test
+    fun `hanafi is the default and only moves asr`() {
+        assertEquals(AsrSchool.HANAFI, CalculationConfig().asrSchool)
+        val (point, zone) = TestPlaces.ISTANBUL
+        val date = LocalDate(2026, 1, 15)
+        val def = PrayerTimesCalculator.calculate(point, date, zone, CalculationConfig())
+        val std = PrayerTimesCalculator.calculate(point, date, zone, diyanetCalendar)
+        assertEquals("16:24", def[Prayer.ASR].toLocalDateTime(zone).time.let { "%02d:%02d".format(it.hour, it.minute) })
+        for (p in Prayer.entries - Prayer.ASR) assertEquals(std[p], def[p], p.name)
     }
 
     @Test

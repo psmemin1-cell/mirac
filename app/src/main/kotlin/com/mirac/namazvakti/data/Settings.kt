@@ -25,7 +25,13 @@ data class ReminderConfig(
     val atTimeEnabled: Boolean = true,
     /** Overrides [Settings.defaultPreMinutes] for this prayer when non-null. */
     val preMinutesOverride: Int? = null,
-)
+) {
+    companion object {
+        /** Güneş reminders are opt-in; the five prayers remind by default. */
+        fun defaultFor(prayer: Prayer): ReminderConfig =
+            if (prayer == Prayer.SUNRISE) ReminderConfig(preEnabled = false, atTimeEnabled = false) else ReminderConfig()
+    }
+}
 
 data class Settings(
     val location: SavedLocation? = null,
@@ -40,7 +46,7 @@ data class Settings(
     val locationPermissionAsked: Boolean = false,
     val notificationPermissionAsked: Boolean = false,
 ) {
-    fun reminder(prayer: Prayer): ReminderConfig = reminders[prayer] ?: ReminderConfig()
+    fun reminder(prayer: Prayer): ReminderConfig = reminders[prayer] ?: ReminderConfig.defaultFor(prayer)
 
     /** Minutes before the time for the pre-reminder; 0 means "no pre-reminder". */
     fun preMinutes(prayer: Prayer): Int {

@@ -1,6 +1,7 @@
 package com.mirac.namazvakti.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mirac.namazvakti.R
+import com.mirac.namazvakti.domain.Prayer
 import com.mirac.namazvakti.ui.common.Format
 import com.mirac.namazvakti.ui.common.timeLabel
 
@@ -40,7 +42,7 @@ import com.mirac.namazvakti.ui.common.timeLabel
 fun HomeScreen(
     state: HomeState?,
     exactAlarmMissing: Boolean,
-    onToggleReminder: (com.mirac.namazvakti.domain.Prayer) -> Unit,
+    onToggleReminder: (Prayer) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenLocation: () -> Unit,
     onFixExactAlarm: () -> Unit,
@@ -64,7 +66,11 @@ fun HomeScreen(
         // Header: next time + remaining, the one thing the app is for.
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                stringResource(R.string.home_next, stringResource(state.next.timeLabel())),
+                if (state.next == Prayer.SUNRISE) {
+                    stringResource(R.string.home_next_sunrise)
+                } else {
+                    stringResource(R.string.home_next, stringResource(state.next.timeLabel()))
+                },
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -96,7 +102,11 @@ fun HomeScreen(
         }
 
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            state.rows.forEach { row -> TimeRowView(row, state, onToggleReminder) }
+            // Sabah is the one prayer whose window has a hard end (sunrise), so İmsak and Güneş
+            // are grouped as its start and end instead of reading like two separate prayers.
+            val (morning, rest) = state.rows.partition { it.prayer == Prayer.FAJR || it.prayer == Prayer.SUNRISE }
+            MorningBlock(morning, state, onToggleReminder)
+            rest.forEach { row -> TimeRowView(row, state, onToggleReminder) }
         }
 
         Text(
@@ -128,10 +138,42 @@ fun HomeScreen(
 }
 
 @Composable
+private fun MorningBlock(rows: List<TimeRow>, state: HomeState, onToggleReminder: (Prayer) -> Unit) {
+    val start = rows.first { it.prayer == Prayer.FAJR }
+    val end = rows.first { it.prayer == Prayer.SUNRISE }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+            .padding(bottom = 2.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.morning_prayer),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                Format.time(start.at, state.zone, state.use24h) + " – " + Format.time(end.at, state.zone, state.use24h),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        TimeRowView(start, state, onToggleReminder, subtitle = stringResource(R.string.morning_start))
+        TimeRowView(end, state, onToggleReminder, subtitle = stringResource(R.string.morning_end))
+    }
+}
+
+@Composable
 private fun TimeRowView(
     row: TimeRow,
     state: HomeState,
-    onToggleReminder: (com.mirac.namazvakti.domain.Prayer) -> Unit,
+    onToggleReminder: (Prayer) -> Unit,
+    subtitle: String? = null,
 ) {
     val highlight = row.isNext
     val container = if (highlight) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
@@ -142,16 +184,20 @@ private fun TimeRowView(
             .alpha(if (row.isPast && !highlight) PAST_ALPHA else 1f)
             .background(container, RoundedCornerShape(16.dp))
             .padding(start = 18.dp, end = 4.dp)
-            .height(56.dp),
+            .height(52.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            stringResource(row.prayer.timeLabel()),
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = if (highlight) FontWeight.Bold else FontWeight.Normal,
-            color = content,
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(row.prayer.timeLabel()),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = if (highlight) FontWeight.Bold else FontWeight.Normal,
+                color = content,
+            )
+            if (subtitle != null) {
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = 0.7f))
+            }
+        }
         Text(
             Format.time(row.at, state.zone, state.use24h),
             style = MaterialTheme.typography.titleLarge,

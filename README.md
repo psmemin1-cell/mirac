@@ -5,7 +5,10 @@ Tek işi var: beş vakti doğru göstermek ve zamanında hatırlatmak.
 
 - Vakitler cihazda hesaplanır ([adhan2](https://github.com/batoulapps/adhan-kotlin), Diyanet = `TURKEY` yöntemi).
 - Uçak modunda tam çalışır; konum cihazdan çıkmaz (manifestte `INTERNET` yok).
+- Sabah namazı İmsak (başlangıç) ve Güneş (bitiş) olarak ayrı gösterilir; Güneş için isteğe bağlı uyarı.
+- İkindi varsayılanı Hanefi (asr-ı sani); asr-ı evvel (Diyanet takvimi) ayarlardan seçilebilir.
 - Durum çubuğunda son 59 dakikada kalan dakika rakam olarak görünür.
+- Ayarlar → Hakkında: sürüm, özellikler, gizlilik ve lisanslar.
 - Türkçe birincil, İngilizce ikincil arayüz.
 
 | | |
