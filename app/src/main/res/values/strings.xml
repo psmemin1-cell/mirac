@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish is the primary (default) language; English lives in values-en. -->
+<resources>
+    <string name="app_name" translatable="false">Miraç Vakit</string>
+
+    <string name="time_fajr">İmsak</string>
+    <string name="time_sunrise">Güneş</string>
+    <string name="time_dhuhr">Öğle</string>
+    <string name="time_asr">İkindi</string>
+    <string name="time_maghrib">Akşam</string>
+    <string name="time_isha">Yatsı</string>
+    <string name="prayer_fajr">Sabah</string>
+
+    <string name="home_next">%1$s vaktine</string>
+    <plurals name="remaining_minutes">
+        <item quantity="one">%d dakika</item>
+        <item quantity="other">%d dakika</item>
+    </plurals>
+    <string name="remaining_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="home_accuracy_note">Vakitler cihazda hesaplanıyor, resmi takvimden 1–2 dakika sapabilir. Düzeltmek için dokunun.</string>
+    <string name="home_exact_alarm_missing">Hatırlatıcıların tam vaktinde çalması için “Alarm ve hatırlatıcılar” izni gerekli.</string>
+    <string name="hijri_format">%1$d %2$s %3$d</string>
+    <string-array name="hijri_months">
+        <item>Muharrem</item>
+        <item>Safer</item>
+        <item>Rebiülevvel</item>
+        <item>Rebiülahir</item>
+        <item>Cemaziyelevvel</item>
+        <item>Cemaziyelahir</item>
+        <item>Recep</item>
+        <item>Şaban</item>
+        <item>Ramazan</item>
+        <item>Şevval</item>
+        <item>Zilkade</item>
+        <item>Zilhicce</item>
+    </string-array>
+    <string name="cd_reminder_on">%1$s hatırlatıcısı açık, kapatmak için dokunun</string>
+    <string name="cd_reminder_off">%1$s hatırlatıcısı kapalı, açmak için dokunun</string>
+
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="close">Kapat</string>
+    <string name="action_allow">İzin ver</string>
+    <string name="action_fix">Düzelt</string>
+    <string name="action_open">Aç</string>
+    <string name="unit_min_short">dk</string>
+
+    <string name="section_location">Konum</string>
+    <string name="location_change">Konumu değiştir</string>
+    <string name="location_mode_auto">Otomatik</string>
+    <string name="location_mode_manual">Elle seçilen şehir</string>
+
+    <string name="section_calculation">Hesaplama</string>
+    <string name="calc_method">Hesaplama yöntemi</string>
+    <string name="method_diyanet">Diyanet (Türkiye)</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_isna">ISNA (Kuzey Amerika)</string>
+    <string name="method_umm_al_qura">Ümmü\'l-Kurâ (Mekke)</string>
+    <string name="method_egypt">Mısır</string>
+    <string name="method_karachi">Karaçi</string>
+    <string name="calc_asr">İkindi hesabı</string>
+    <string name="asr_hanafi">Asr-ı sani (Hanefi)</string>
+    <string name="asr_shafi">Asr-ı evvel (Diyanet takvimi, Şafii)</string>
+    <string name="calc_high_lat">Yüksek enlem kuralı</string>
+    <string name="high_lat_auto">Otomatik</string>
+    <string name="high_lat_middle">Gece ortası</string>
+    <string name="high_lat_seventh">Gecenin yedide biri</string>
+
+    <string name="section_adjustments">Vakit düzeltmeleri</string>
+    <string name="adjustments_desc">Resmi takvimle eşleştir: bir vakit takvimden farklıysa farkı dakika olarak girin. Ekrana ve hatırlatıcılara hemen yansır.</string>
+
+    <string name="section_reminders">Hatırlatıcılar</string>
+    <string name="pre_default">Varsayılan ön hatırlatma</string>
+    <string name="pre_reminder">Ön hatırlatma</string>
+    <string name="pre_minutes">Kaç dakika önce</string>
+    <string name="pre_use_default">Varsayılanı kullan</string>
+    <string name="at_time_notification">Vakit girince bildir</string>
+    <string name="notification_sound">Bildirim sesi</string>
+    <string name="notification_sound_desc">Ses, titreşim ve rahatsız etmeyin ayarı sistem ayarlarında</string>
+
+    <string name="section_status_bar">Durum çubuğu</string>
+    <string name="countdown_setting">Durum çubuğunda geri sayım</string>
+    <string name="countdown_setting_desc">Vakte 60 dakikadan az kalınca kalan dakika durum çubuğunda görünür</string>
+
+    <string name="section_reliability">Güvenilirlik</string>
+    <string name="reliability_title">Güvenilirlik kontrolü</string>
+    <string name="reliability_desc">Bildirimlerin kaçmasına yol açan sistem ayarlarını kontrol edin</string>
+    <string name="reliability_intro">Bazı telefonlar pil tasarrufu için uygulamaların bildirimlerini geciktirir veya engeller. Kırmızı satırları düzeltmek hatırlatıcıların zamanında gelmesini sağlar.</string>
+    <string name="rel_ok">Sorun yok</string>
+    <string name="rel_notifications">Bildirim izni</string>
+    <string name="rel_notifications_detail">Bildirimler kapalı; hiçbir hatırlatıcı gösterilemez.</string>
+    <string name="rel_channels">Bildirim kanalları</string>
+    <string name="rel_channels_detail">Bazı vakitlerin bildirim kanalı sistem ayarlarında kapatılmış.</string>
+    <string name="rel_exact_alarm">Tam zamanlı alarm izni</string>
+    <string name="rel_exact_alarm_detail">İzin yok; hatırlatıcılar birkaç dakika gecikebilir.</string>
+    <string name="rel_battery">Pil optimizasyonu</string>
+    <string name="rel_battery_detail">Uygulama pil optimizasyonundan muaf değil; bazı markalarda bildirimler gecikebilir.</string>
+    <string name="rel_dnd">Rahatsız etmeyin</string>
+    <string name="rel_dnd_detail">Rahatsız etmeyin modu açık; izin verilmeyen bildirimler sessize alınır.</string>
+
+    <string name="section_appearance">Görünüm</string>
+    <string name="clock_format">Saat biçimi</string>
+    <string name="clock_24h">24 saat</string>
+    <string name="clock_12h">12 saat</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="language">Dil</string>
+    <string name="language_desc">Türkçe veya İngilizce, sistem dil ayarından</string>
+
+    <string name="section_about">Hakkında</string>
+    <string name="about_text">Reklamsız, hesapsız ve internetsiz. Vakitler Adhan kütüphanesiyle cihazda hesaplanır; konumunuz cihazdan çıkmaz. Şehir verisi: GeoNames (CC BY 4.0) ve memleketim-tr-cities (MIT).</string>
+
+    <string name="location_title">Konum</string>
+    <string name="location_heading">Vakitleri nereye göre hesaplayalım?</string>
+    <string name="location_explain">Konum yalnızca bu cihazda saklanır. Şehir seçerseniz hiçbir izin gerekmez.</string>
+    <string name="location_current">Şu anki konum: %1$s</string>
+    <string name="location_use_mine">Konumumu kullan</string>
+    <string name="location_pick_city">Şehir seç</string>
+    <string name="location_failed">Konum alınamadı. Konum servislerini açıp tekrar deneyin ya da şehir seçin.</string>
+    <string name="city_search_hint">İl, ilçe veya şehir ara</string>
+
+    <string name="channel_reminder">%1$s ön hatırlatması</string>
+    <string name="channel_reminder_desc">%1$s vaktinden önce gelen hatırlatma</string>
+    <string name="channel_adhan">%1$s vakti</string>
+    <string name="channel_adhan_desc">%1$s vakti girdiğinde gelen bildirim</string>
+    <string name="channel_countdown">Durum çubuğu geri sayımı</string>
+    <string name="channel_countdown_desc">Sıradaki vakte kalan süre</string>
+    <string name="group_reminder">Ön hatırlatmalar</string>
+    <string name="group_adhan">Vakit bildirimleri</string>
+
+    <string name="notif_pre_title">%1$s vakti yaklaşıyor</string>
+    <string name="notif_pre_text">Vakte kalan süre</string>
+    <string name="notif_at_title">%1$s vakti girdi</string>
+    <string name="notif_at_text">Allah kabul etsin.</string>
+    <string name="countdown_title">%1$s vaktine</string>
+    <string name="countdown_hide_today">Bugün gizle</string>
+</resources>

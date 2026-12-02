@@ -1,0 +1,91 @@
+# Test
+
+## Otomatik (CI'da her push'ta)
+
+`./gradlew testDebugUnitTest` — JUnit 5 (saf JVM) + Robolectric (JUnit 4, vintage motor üzerinden).
+
+| Test | Kapsadığı kabul kriteri |
+|---|---|
+| `PrayerTimesCalculatorTest` | 3 şehir × 4 tarih regresyon kilidi; 365 gün sıralama; Berlin DST (29 Mart / 25 Ekim) kaymıyor; ±dk düzeltme; Hanefi/standart; tüm yöntemler |
+| `OfficialCalendarTest` | Diyanet resmi takvimine ±3 dk — **`diyanet_reference.csv` elle doldurulunca çalışır**, her sapmayı yazdırır |
+| `PrayerScheduleTest` | Yatsı sonrası ertesi İmsak; gece yarısı geçişi; dakika yuvarlama; ön hatırlatma ufku; hicri tarih |
+| `PrayerSchedulerTest` | Deterministik requestCode; idempotentlik; 48 sa ufku; ön hatırlatma 0 → kurulmaz; bağımsız aç/kapa; düzeltme alarma yansır; 59 dk → rakam + dakika sınırına zincir; 61 dk → rakam yok; geri sayım kapalı → bildirim ve tik yok; "Bugün gizle" |
+| `CountdownIconFactoryTest` | 24 dp ARGB_8888; tek hane > çift hane boyutu, ikisi de kutuya sığıyor; opak beyaz; önbellek |
+| `CityRepositoryTest` | 81 il; Türkçe karakter/büyük-küçük harf duyarsız arama; en yakın yer |
+| `SettingsRepositoryTest` | Varsayılanlar ve kalıcılık |
+| `ManifestTest` | İzin seti tam olarak izin verilen beş izin (INTERNET yok) |
+| `MainActivitySmokeTest` | Gerçek `App` + `MainActivity` ilk açılışta ve konum seçiliyken çökmeden açılıyor |
+
+### Resmi takvim karşılaştırması (elle veri girişi gerekli)
+
+Derleme ortamının interneti yok ve değerler tahmin edilmemeli. `namazvakitleri.diyanet.gov.tr` üzerinden
+aşağıdaki 12 satırı `app/src/test/resources/diyanet_reference.csv` dosyasına girin ve testi çalıştırın.
+Uygulamanın şu anki çıktısı (Diyanet yöntemi, varsayılan ayarlar):
+
+| Şehir | Tarih | İmsak | Güneş | Öğle | İkindi | Akşam | Yatsı | Diyanet (doldurun) | Sapma |
+|---|---|---|---|---|---|---|---|---|---|
+| İstanbul | 2026-01-15 | 06:50 | 08:20 | 13:18 | 15:46 | 18:07 | 19:32 | | |
+| İstanbul | 2026-03-29 | 05:19 | 06:46 | 13:14 | 16:46 | 19:33 | 20:54 | | |
+| İstanbul | 2026-06-21 | 03:24 | 05:25 | 13:11 | 17:11 | 20:47 | 22:38 | | |
+| İstanbul | 2026-10-25 | 05:54 | 07:20 | 12:53 | 15:47 | 18:16 | 19:36 | | |
+| Erzurum | 2026-01-15 | 05:59 | 07:28 | 12:29 | 14:59 | 17:21 | 18:44 | | |
+| Erzurum | 2026-03-29 | 04:32 | 05:57 | 12:25 | 15:57 | 18:43 | 20:03 | | |
+| Erzurum | 2026-06-21 | 02:43 | 04:39 | 12:22 | 16:19 | 19:54 | 21:41 | | |
+| Erzurum | 2026-10-25 | 05:05 | 06:29 | 12:04 | 15:00 | 17:29 | 18:47 | | |
+| Berlin | 2026-01-15 | 06:06 | 08:03 | 12:21 | 14:08 | 16:29 | 18:19 | | |
+| Berlin | 2026-03-29 | 05:12 | 06:41 | 13:16 | 16:45 | 19:42 | 21:11 | | |
+| Berlin | 2026-06-21 | 03:42 | 04:36 | 13:13 | 17:37 | 21:40 | 22:35 | | |
+| Berlin | 2026-10-25 | 04:55 | 06:43 | 11:55 | 14:22 | 16:57 | 18:38 | | |
+
+Berlin yazın (enlem 52,5°) yüksek enlem kuralı devreye girer ("otomatik" → gecenin yedide biri). Diyanet'in
+Avrupa takvimleri farklı bir yaklaşım kullanıyorsa İmsak/Yatsı'da büyük sapma beklenir; bu durumda kural
+seçeneği veya düzeltme ile eşleştirilir ve sapma burada raporlanır.
+
+## Gerçek cihazda elle (emülatörde güvenilir değil)
+
+Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse bir Pixel ve bir Xiaomi/Samsung.
+
+### Kurulum ve konum
+1. İlk açılış: "Konumumu kullan" ve "Şehir seç" eşit ağırlıkta görünüyor mu?
+2. "Şehir seç" → "kadıköy" yaz → seç. Hiç izin diyaloğu çıkmamalı. Uygulamayı baştan sona kullan.
+3. Uygulama verisini sil. "Konumumu kullan" → izni **reddet** → doğrudan şehir seçiciye düşmeli. Konum ekranından tekrar "Konumumu kullan" → izin **tekrar sorulmamalı**.
+4. Uçak modunu aç, uygulamayı kapatıp aç: her şey çalışmalı.
+
+### Ana ekran
+5. Kalan süre: 1 saatin altında "47 dakika", üstünde "3 sa 12 dk". Dakika sınırında (saniye 00) değişiyor mu?
+6. Gece 23:58'de uygulamayı açık bırak; 00:00'da tarih/hicri tarih ve liste yeni güne geçmeli.
+7. Zil ikonuna dokun → Ayarlar > Hatırlatıcılar'da o namazın iki anahtarı da kapanmalı.
+
+### Bildirimler
+8. Sistem saatini otomatikten çıkar; bir vakte 16 dk kalacak şekilde ayarla. 1 dk sonra ön hatırlatma, vakitte vakit bildirimi gelmeli.
+9. Bir namazın ön hatırlatmasını 30 dk yap, vakit bildirimini kapat → yalnızca ön hatırlatma gelmeli. Ön hatırlatmayı 0 yap → hiç gelmemeli.
+10. Ayarlar > Bildirim sesi → sistem kanal sayfası açılmalı; vakit bazında ses değiştir ve doğrula.
+11. Ayarı değiştir (ör. Öğle +5 dk), uygulamayı **kapatmadan** arka plana al: alarm yeni saatte gelmeli.
+12. Bildirim iznini reddet: uygulama çökmemeli; Güvenilirlik kontrolünde satır kırmızı olmalı.
+
+### Yeniden başlatma, güncelleme, saat
+13. Bir vakte 10 dk kala telefonu yeniden başlat, **uygulamayı açma** → bildirim gelmeli.
+14. `adb install -r` ile aynı APK'yı yeniden yükle → alarmlar kaybolmamalı (`adb shell dumpsys alarm | grep namazvakti`).
+15. Saat dilimini Berlin'e çevir → ana ekran ve alarmlar (otomatik konumda) yeni dilime göre güncellenmeli.
+
+### Durum çubuğu
+16. Vakte 61 dk kala: bildirim var, ikon hilal, rakam yok. 59 dk kala: "59" görünmeli, her dakika azalmalı.
+17. Ekranı 5 dk kapat, aç: rakam anında doğru değere gelmeli.
+18. Açık ve koyu temada (ve açık/koyu duvar kâğıdında) rakam okunabilir mi? 9 ve 10 değerleri aynı kutuda düzgün mü?
+19. "Bugün gizle" → bildirim kaybolmalı, ertesi İmsak'ta geri gelmeli.
+20. Ayarlardan geri sayımı kapat: bildirim hemen kaybolmalı; `adb shell dumpsys alarm | grep -c namazvakti` sayısı düşmeli (tik alarmı yok).
+
+### Pil (kabul kriteri: günlük ek tüketim < %1)
+21. Şarjı tam doldur, `adb shell dumpsys batterystats --reset`.
+22. 24 saat normal kullanım, geri sayım **açık**. Sonra
+    `adb shell dumpsys batterystats --charged com.mirac.namazvakti > bs_on.txt`.
+23. Aynısını geri sayım **kapalı** tekrarla (`bs_off.txt`). Uygulamanın "Estimated power use" (mAh) farkını kapasiteye böl.
+24. Beklenti: geri sayım günde en fazla 5 × 59 ≈ 295 kısa uyanma üretir (her biri ~10 ms CPU); sonucu buraya yazın.
+
+| Cihaz | Android | Geri sayım açık mAh | Kapalı mAh | Fark % | Not |
+|---|---|---|---|---|---|
+| | | | | | |
+
+### Agresif pil yönetimi (Xiaomi / Huawei / Samsung)
+25. Güvenilirlik kontrolündeki her kırmızı satırın "Düzelt" butonu doğru sistem sayfasını açıyor mu?
+26. Pil optimizasyonu açıkken bir gece bekle; sabah bildirimleri geldi mi? Muaf tutunca tekrar et.

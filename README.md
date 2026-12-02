@@ -1,0 +1,64 @@
+# Miraç Vakit
+
+Reklamsız, satın alımsız, hesapsız ve **internet izni olmayan** bir namaz vakti uygulaması.
+Tek işi var: beş vakti doğru göstermek ve zamanında hatırlatmak.
+
+- Vakitler cihazda hesaplanır ([adhan2](https://github.com/batoulapps/adhan-kotlin), Diyanet = `TURKEY` yöntemi).
+- Uçak modunda tam çalışır; konum cihazdan çıkmaz (manifestte `INTERNET` yok).
+- Durum çubuğunda son 59 dakikada kalan dakika rakam olarak görünür.
+- Türkçe birincil, İngilizce ikincil arayüz.
+
+| | |
+|---|---|
+| Paket | `com.mirac.namazvakti` |
+| minSdk / targetSdk | 26 / 37 (Android 17) |
+| compileSdk | 37.2 (Compose 1.13 en az 37.1 istiyor) |
+| Araçlar | AGP 9.5.3, Gradle 9.9.3, Kotlin 2.5.0, JDK 17+ |
+| Release APK | ~1,6 MB (R8 + kaynak küçültme) |
+
+## Derleme
+
+```bash
+# Android SDK: platforms;android-37.2 ve build-tools;36.0.0 kurulu olmalı
+./gradlew lintDebug detekt          # statik kontroller
+./gradlew testDebugUnitTest         # JUnit 5 + Robolectric birim testleri
+./gradlew assembleDebug             # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease           # imza ayarlanmamışsa imzasız release APK
+```
+
+### Release imzası
+
+Anahtar asla repoya girmez. Kök dizine `keystore.properties` (git-ignored) koyun:
+
+```properties
+storeFile=/mutlak/yol/release.jks
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+ya da CI'da `NV_STOREFILE`, `NV_STOREPASSWORD`, `NV_KEYALIAS`, `NV_KEYPASSWORD` değişkenlerini tanımlayın.
+
+## Gizlilik doğrulaması
+
+```bash
+aapt2 dump permissions app/build/outputs/apk/release/app-release-unsigned.apk
+./gradlew app:dependencies --configuration releaseRuntimeClasspath | grep -iE 'firebase|analytics|crash|gms|ads'
+```
+
+Beklenen izinler: `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`,
+`ACCESS_COARSE_LOCATION`, `VIBRATE` (+ AndroidX'in uygulamaya özel
+`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` imza izni). `ManifestTest` bunu her test koşusunda doğrular.
+
+## Belgeler
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — katmanlar, zamanlayıcı sözleşmesi, geri sayım tasarımı
+- [docs/TESTING.md](docs/TESTING.md) — gerçek cihazda elle yürütülecek testler ve sonuç tablosu
+
+## Veri ve lisanslar
+
+- Şehir listesi `app/src/main/assets/cities.json`, `tools/build_cities.py` ile üretilir:
+  il/ilçe adları [memleketim-tr-cities](https://www.npmjs.com/package/memleketim-tr-cities) (MIT),
+  koordinat ve saat dilimleri [GeoNames](https://www.geonames.org/) (CC BY 4.0, `geonamescache` paketi üzerinden).
+  GeoNames'te bulunmayan ~50 ilçe için yaklaşık koordinatlar betikte elle tanımlıdır; 17 ilçe il merkezine düşer (betik çıktısında listelenir).
+- Vakit hesabı: adhan-kotlin (MIT).

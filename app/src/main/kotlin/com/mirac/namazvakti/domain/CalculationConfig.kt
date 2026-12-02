@@ -1,0 +1,29 @@
+package com.mirac.namazvakti.domain
+
+enum class CalcMethod { DIYANET, MWL, ISNA, UMM_AL_QURA, EGYPT, KARACHI }
+
+/**
+ * [STANDARD] is asr-ı evvel (shadow = 1× object + noon shadow). Diyanet's printed "İkindi" uses
+ * it, so it is the default; [HANAFI] (asr-ı sani, 2×) runs ~30–45 min later.
+ */
+enum class AsrSchool { STANDARD, HANAFI }
+
+enum class HighLatitude { AUTO, MIDDLE_OF_NIGHT, SEVENTH_OF_NIGHT }
+
+/** Everything that influences the computed times, apart from place and date. */
+data class CalculationConfig(
+    val method: CalcMethod = CalcMethod.DIYANET,
+    val asrSchool: AsrSchool = AsrSchool.STANDARD,
+    val highLatitude: HighLatitude = HighLatitude.AUTO,
+    /** Per-time manual correction in minutes, clamped to [MIN_ADJUST]..[MAX_ADJUST]. */
+    val adjustments: Map<Prayer, Int> = emptyMap(),
+) {
+    fun adjustment(prayer: Prayer): Int = (adjustments[prayer] ?: 0).coerceIn(MIN_ADJUST, MAX_ADJUST)
+
+    companion object {
+        const val MIN_ADJUST = -30
+        const val MAX_ADJUST = 30
+    }
+}
+
+data class GeoPoint(val latitude: Double, val longitude: Double)

@@ -1,0 +1,60 @@
+# Three stages on every push. Image: Cirrus Labs' Android SDK image (the de-facto standard
+# public Android CI image; Google publishes none). The exact platform the project compiles
+# against is installed on top so the image tag can lag behind new SDK releases.
+image: ghcr.io/cirruslabs/android-sdk:36
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-home"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+cache:
+  key:
+    files:
+      - gradle/libs.versions.toml
+      - gradle/wrapper/gradle-wrapper.properties
+  paths:
+    - .gradle/
+    - .gradle-home/caches/
+    - .gradle-home/wrapper/
+
+stages:
+  - lint
+  - test
+  - build
+
+before_script:
+  - yes | sdkmanager --licenses > /dev/null || true
+  - sdkmanager "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
+  - chmod +x ./gradlew
+
+lint:
+  stage: lint
+  script:
+    - ./gradlew lintDebug detekt
+  artifacts:
+    when: always
+    paths:
+      - app/build/reports/lint-results-debug.html
+      - app/build/reports/detekt/
+    expire_in: 1 week
+
+test:
+  stage: test
+  script:
+    - ./gradlew testDebugUnitTest
+  artifacts:
+    when: always
+    reports:
+      junit: app/build/test-results/testDebugUnitTest/TEST-*.xml
+    paths:
+      - app/build/reports/tests/
+    expire_in: 1 week
+
+build:
+  stage: build
+  script:
+    - ./gradlew assembleDebug
+  artifacts:
+    paths:
+      - app/build/outputs/apk/debug/app-debug.apk
+    expire_in: 1 week
