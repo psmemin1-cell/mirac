@@ -21,7 +21,7 @@
 Derleme ortamının interneti yok ve değerler tahmin edilmemeli. `namazvakitleri.diyanet.gov.tr` üzerinden
 aşağıdaki 12 satırı `app/src/test/resources/diyanet_reference.csv` dosyasına girin ve testi çalıştırın.
 Aşağıdaki çıktı Diyanet yöntemi ve **asr-ı evvel** ikindiyle (resmi takvimin İkindi sütunu) üretildi.
-Uygulamanın varsayılanı Hanefi ikindi olduğundan ekranda ikindi bundan ~30–45 dk sonra görünür.
+Uygulamanın varsayılanı da asr-ı evveldir; ekrandaki değerler bu tabloyla aynıdır.
 
 | Şehir | Tarih | İmsak | Güneş | Öğle | İkindi | Akşam | Yatsı | Diyanet (doldurun) | Sapma |
 |---|---|---|---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 5. Kalan süre: 1 saatin altında "47 dakika", üstünde "3 sa 12 dk". Dakika sınırında (saniye 00) değişiyor mu?
 6. Gece 23:58'de uygulamayı açık bırak; 00:00'da tarih/hicri tarih ve liste yeni güne geçmeli.
 7. Sabah namazı kartı: başlıkta "Sabah namazı İmsak – Güneş" aralığı, altında İmsak "Vakit başlar" ve Güneş "Vakit çıkar" satırları var mı? İmsak ile Güneş arasında üstte "Güneş doğuşuna (sabah namazı bitişi)" yazmalı.
-8. Ayarlar > Hakkında: sürüm 1.1.0 (2), özellik listesi ve geçerli hesaplama (Hanefi) görünüyor mu?
+8. Ayarlar > Hakkında: sürüm 1.2.0 (3), özellik listesi ve geçerli hesaplama (asr-ı evvel) görünüyor mu?
 9. Zil ikonuna dokun → Ayarlar > Hatırlatıcılar'da o namazın iki anahtarı da kapanmalı.
 
 ### Bildirimler

@@ -61,7 +61,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             location = location,
             calculation = CalculationConfig(
                 method = enumOr(p[K.METHOD], CalcMethod.DIYANET),
-                asrSchool = enumOr(p[K.ASR], AsrSchool.HANAFI),
+                asrSchool = enumOr(p[K.ASR], AsrSchool.STANDARD),
                 highLatitude = enumOr(p[K.HIGH_LAT], HighLatitude.AUTO),
                 adjustments = adjustments,
             ),

@@ -2,3 +2,5 @@
 # city(IST|ERZ|BER), date, imsak, gunes, ogle, ikindi, aksam, yatsi
 # Example (fill in real values, then remove the leading '#'):
 # IST, 2026-01-15, 06:50, 08:20, 13:18, 15:46, 18:07, 19:32
+# Diyanet, Gölbaşı (Ankara), read off the official-calendar app screenshot the user sent on 2026-12-03:
+ANK_GOLBASI, 2026-12-03, 06:16, 07:46, 12:43, 15:09, 17:31, 18:55

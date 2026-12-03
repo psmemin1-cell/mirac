@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -23,16 +24,18 @@ import kotlin.time.Instant
 data class TimeRow(
     val prayer: Prayer,
     val at: Instant,
-    val isNext: Boolean,
+    /** The period we are in now (e.g. Güneş between sunrise and dhuhr). */
+    val isCurrent: Boolean,
     val isPast: Boolean,
-    /** null for Güneş, which has no reminder. */
-    val reminderOn: Boolean?,
+    val reminderOn: Boolean,
 )
 
 data class HomeState(
+    val now: Instant,
+    val date: LocalDate,
     val rows: List<TimeRow>,
     val next: Prayer,
-    val minutesLeft: Int,
+    val nextAt: Instant,
     val locationLabel: String,
     val hijri: HijriDate,
     val zone: TimeZone,
@@ -41,7 +44,7 @@ data class HomeState(
 
 class HomeViewModel(private val container: AppContainer) : ViewModel() {
 
-    val state: StateFlow<HomeState?> = combine(container.settings.settings, minuteTicks(container.clock)) { s, now ->
+    val state: StateFlow<HomeState?> = combine(container.settings.settings, secondTicks(container.clock)) { s, now ->
         build(s, now)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
@@ -59,24 +62,28 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
     private fun build(s: Settings, now: Instant): HomeState? {
         val location = s.location ?: return null
         val schedule: PrayerSchedule = container.scheduler.scheduleFor(s, location)
-        val today = schedule.day(schedule.localDate(now))
+        val date = schedule.localDate(now)
+        val today = schedule.day(date)
         val next = schedule.next(now)
+        // Before today's İmsak we are still in last night's Yatsı period.
+        val current = Prayer.entries.lastOrNull { today[it] <= now } ?: Prayer.ISHA
         val rows = Prayer.entries.map { p ->
-            val at = today[p]
             TimeRow(
                 prayer = p,
-                at = at,
-                isNext = p == next.prayer && at == next.at,
-                isPast = at <= now,
-                reminderOn = if (p.hasReminder) s.reminder(p).isOn() else null,
+                at = today[p],
+                isCurrent = p == current,
+                isPast = today[p] <= now && p != current,
+                reminderOn = s.reminder(p).isOn(),
             )
         }
         return HomeState(
+            now = now,
+            date = date,
             rows = rows,
             next = next.prayer,
-            minutesLeft = next.minutesLeft(now),
+            nextAt = next.at,
             locationLabel = location.label,
-            hijri = HijriDate.from(today.date),
+            hijri = HijriDate.from(date),
             zone = schedule.zone,
             use24h = s.use24h,
         )
@@ -86,18 +93,18 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
 
     private companion object {
         const val STOP_TIMEOUT_MS = 5_000L
-        const val MINUTE_MS = 60_000L
+        const val SECOND_MS = 1_000L
 
         /**
-         * Emits now, then at each wall-clock minute boundary. coroutine delay() runs on uptime,
-         * which stops while the device sleeps, so the flow is restarted on every resume
-         * (WhileSubscribed) to resync instead of trusting a long delay.
+         * Emits now, then on each wall-clock second while the screen is visible (the countdown
+         * shows seconds). delay() runs on uptime, which stops in deep sleep, so the flow is
+         * restarted on every resume (WhileSubscribed) to resync instead of trusting it.
          */
-        fun minuteTicks(clock: Clock): Flow<Instant> = flow {
+        fun secondTicks(clock: Clock): Flow<Instant> = flow {
             while (true) {
                 val now = clock.now()
                 emit(now)
-                delay(MINUTE_MS - now.toEpochMilliseconds() % MINUTE_MS + 50)
+                delay(SECOND_MS - now.toEpochMilliseconds() % SECOND_MS + 10)
             }
         }
     }

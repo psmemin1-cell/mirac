@@ -64,7 +64,7 @@ fun LocationSetupScreen(
     }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        if (onBack != null) BackTopBar(stringResource(R.string.location_title), onBack)
+        BackTopBar(stringResource(R.string.location_title), onBack)
         Column(
             Modifier.fillMaxSize().padding(24.dp),
             verticalArrangement = Arrangement.Center,

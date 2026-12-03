@@ -116,8 +116,8 @@ private fun LazyListScope.calculationSection(vm: SettingsViewModel, settings: Se
         ChoiceRow(
             stringResource(R.string.calc_asr),
             listOf(
-                AsrSchool.HANAFI to stringResource(R.string.asr_hanafi),
                 AsrSchool.STANDARD to stringResource(R.string.asr_shafi),
+                AsrSchool.HANAFI to stringResource(R.string.asr_hanafi),
             ),
             settings.calculation.asrSchool,
         ) { a -> vm.updateCalc { it.copy(asrSchool = a) } }

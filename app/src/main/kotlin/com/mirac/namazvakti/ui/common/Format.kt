@@ -16,15 +16,15 @@ object Format {
         return DateTimeFormatter.ofPattern(pattern, locale).format(zdt)
     }
 
-    /** "47 dakika" below one hour, "3 sa 12 dk" above. */
-    fun remaining(context: Context, minutes: Int): String {
-        val h = minutes / 60
-        val m = minutes % 60
-        return if (h == 0) {
-            context.resources.getQuantityString(R.plurals.remaining_minutes, m, m)
-        } else {
-            context.getString(R.string.remaining_hours_minutes, h, m)
-        }
+    /** "3 Aralık 2026" in the device language. */
+    fun gregorian(date: kotlinx.datetime.LocalDate, locale: Locale = Locale.getDefault()): String =
+        DateTimeFormatter.ofPattern("d MMMM yyyy", locale)
+            .format(java.time.LocalDate.of(date.year, date.month.ordinal + 1, date.day))
+
+    /** Countdown as HH:MM:SS, never negative. */
+    fun hms(d: kotlin.time.Duration): String {
+        val total = d.inWholeSeconds.coerceAtLeast(0)
+        return "%02d:%02d:%02d".format(Locale.ROOT, total / 3600, total / 60 % 60, total % 60)
     }
 
     fun hijri(context: Context, date: HijriDate): String {

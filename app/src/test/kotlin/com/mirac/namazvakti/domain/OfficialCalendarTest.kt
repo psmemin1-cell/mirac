@@ -29,6 +29,7 @@ class OfficialCalendarTest {
                 "IST" -> TestPlaces.ISTANBUL
                 "ERZ" -> TestPlaces.ERZURUM
                 "BER" -> TestPlaces.BERLIN
+                "ANK_GOLBASI" -> TestPlaces.ANKARA_GOLBASI
                 else -> error("unknown city ${cols[0]}")
             }
             val date = LocalDate.parse(cols[1])

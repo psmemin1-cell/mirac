@@ -52,7 +52,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Every screen starts with the dark teal bar, so status bar icons stay light.
+        enableEdgeToEdge(
+            statusBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
             val s = settings
@@ -137,6 +140,7 @@ private fun Home(container: AppContainer, settings: Settings, onNavigate: (Scree
     val scope = rememberCoroutineScope()
     val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(container) } })
     val state by vm.state.collectAsStateWithLifecycle()
+    val dark = com.mirac.namazvakti.ui.theme.isDark(settings.theme)
     var exactMissing by remember { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         exactMissing = !PlatformAlarmSink(context).canScheduleExact()
@@ -158,6 +162,11 @@ private fun Home(container: AppContainer, settings: Settings, onNavigate: (Scree
         state = state,
         exactAlarmMissing = exactMissing,
         onToggleReminder = vm::toggleReminder,
+        onToggleTheme = {
+            val next = if (dark) ThemeMode.LIGHT else ThemeMode.DARK
+            scope.launch { container.settings.update { it.copy(theme = next) } }
+        },
+        onOpenReliability = { onNavigate(Screen.RELIABILITY) },
         onOpenSettings = { onNavigate(Screen.SETTINGS) },
         onOpenLocation = { onNavigate(Screen.LOCATION) },
         onFixExactAlarm = { Reliability.requestExactAlarm(context) },

@@ -35,14 +35,22 @@ import com.mirac.namazvakti.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BackTopBar(title: String, onBack: () -> Unit) {
+fun BackTopBar(title: String, onBack: (() -> Unit)?) {
+    val app = com.mirac.namazvakti.ui.theme.LocalAppColors.current
     TopAppBar(
-        title = { Text(title) },
+        title = { Text(title, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
         navigationIcon = {
-            IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.back))
+            if (onBack != null) {
+                IconButton(onClick = onBack) {
+                    Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.back))
+                }
             }
         },
+        colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+            containerColor = app.bar,
+            titleContentColor = app.onBar,
+            navigationIconContentColor = app.onBar,
+        ),
     )
 }
 

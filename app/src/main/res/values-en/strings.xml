@@ -7,13 +7,6 @@
     <string name="time_maghrib">Maghrib</string>
     <string name="time_isha">Isha</string>
     <string name="prayer_fajr">Fajr</string>
-
-    <string name="home_next">Until %1$s</string>
-    <plurals name="remaining_minutes">
-        <item quantity="one">%d minute</item>
-        <item quantity="other">%d minutes</item>
-    </plurals>
-    <string name="remaining_hours_minutes">%1$d h %2$d min</string>
     <string name="home_accuracy_note">Times are calculated on this device and may differ from the official calendar by 1–2 minutes. Tap to adjust.</string>
     <string name="home_exact_alarm_missing">Allow “Alarms &amp; reminders” so reminders fire exactly on time.</string>
     <string name="hijri_format">%1$d %2$s %3$d</string>
@@ -57,7 +50,7 @@
     <string name="method_karachi">Karachi</string>
     <string name="calc_asr">Asr school</string>
     <string name="asr_hanafi">Later Asr (Hanafi)</string>
-    <string name="asr_shafi">Standard Asr (Diyanet calendar, Shafi\'i)</string>
+    <string name="asr_shafi">Standard Asr (Diyanet calendar)</string>
     <string name="calc_high_lat">High latitude rule</string>
     <string name="high_lat_auto">Automatic</string>
     <string name="high_lat_middle">Middle of the night</string>
@@ -133,10 +126,6 @@
     <string name="countdown_title">Until %1$s</string>
     <string name="countdown_hide_today">Hide today</string>
     <string name="prayer_sunrise">Sunrise</string>
-    <string name="home_next_sunrise">Until sunrise (end of Fajr)</string>
-    <string name="morning_prayer">Fajr prayer</string>
-    <string name="morning_start">Time begins</string>
-    <string name="morning_end">Time ends</string>
     <string name="notif_sunrise_pre_title">Sunrise is near</string>
     <string name="notif_sunrise_pre_text">Time left until Fajr ends</string>
     <string name="notif_sunrise_at_title">The sun has risen</string>
@@ -152,7 +141,7 @@
         <item>Time left until the next prayer, minute by minute</item>
         <item>Separate early reminder (0–60 min) and on-time notification per prayer; optional sunrise warning</item>
         <item>Minutes left shown in the status bar during the last 59 minutes</item>
-        <item>Diyanet, MWL, ISNA, Umm al-Qura, Egypt, Karachi methods; Hanafi / standard Asr</item>
+        <item>Diyanet, MWL, ISNA, Umm al-Qura, Egypt, Karachi methods; Asr as in the Diyanet calendar (standard), later Hanafi Asr optional</item>
         <item>Per-time adjustment of −30…+30 minutes</item>
         <item>Use with location or pick a city without any permission; 81 provinces, districts and world cities</item>
         <item>Reminders re-arm themselves after reboot, clock or time zone changes</item>
@@ -160,7 +149,7 @@
         <item>Fully offline; works in airplane mode</item>
     </string-array>
     <string name="about_current_calc">Current calculation</string>
-    <string name="about_calc_note">Times are computed astronomically on the device and may differ from the official calendar by 1–2 minutes. Asr defaults to Hanafi; the Diyanet calendar uses the standard Asr, selectable in settings.</string>
+    <string name="about_calc_note">Times are computed astronomically on the device and may differ from the official calendar by 1–2 minutes. Asr matches the Turkish Diyanet calendar (standard Asr); the later Hanafi Asr can be chosen in settings.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_text">The app has no internet permission. It contains no ads, analytics or crash-reporting libraries and needs no account. Your location is stored on this device only and is not backed up.</string>
     <string name="about_sources">Sources and licenses</string>
@@ -168,4 +157,9 @@
     <string name="about_device">Device</string>
     <string name="about_android">Android</string>
     <string name="about_device_model">Model</string>
+    <string name="home_col_time">Prayer</string>
+    <string name="home_col_hour">Time</string>
+    <string name="countdown_label">Until %1$s</string>
+    <string name="countdown_label_sunrise">Until sunrise</string>
+    <string name="cd_toggle_theme">Light / dark theme</string>
 </resources>

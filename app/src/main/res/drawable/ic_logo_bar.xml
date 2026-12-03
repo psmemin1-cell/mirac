@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp" android:height="44dp"
+    android:viewportWidth="60" android:viewportHeight="60">
+    <!-- The launcher crescent and star, cropped for the home top bar. -->
+    <group android:translateX="-24" android:translateY="-22">
+        <path android:fillColor="@color/launcher_foreground"
+            android:pathData="M58,30A24,24 0,1 0,78 64A19,19 0,1 1,58 30Z" />
+        <path android:fillColor="@color/launcher_foreground"
+            android:pathData="M70,38l2.2,4.6l5,0.7l-3.6,3.5l0.9,5l-4.5,-2.4l-4.5,2.4l0.9,-5l-3.6,-3.5l5,-0.7z" />
+    </group>
+</vector>

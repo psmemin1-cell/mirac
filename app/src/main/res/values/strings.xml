@@ -10,13 +10,6 @@
     <string name="time_maghrib">Akşam</string>
     <string name="time_isha">Yatsı</string>
     <string name="prayer_fajr">Sabah</string>
-
-    <string name="home_next">%1$s vaktine</string>
-    <plurals name="remaining_minutes">
-        <item quantity="one">%d dakika</item>
-        <item quantity="other">%d dakika</item>
-    </plurals>
-    <string name="remaining_hours_minutes">%1$d sa %2$d dk</string>
     <string name="home_accuracy_note">Vakitler cihazda hesaplanıyor, resmi takvimden 1–2 dakika sapabilir. Düzeltmek için dokunun.</string>
     <string name="home_exact_alarm_missing">Hatırlatıcıların tam vaktinde çalması için “Alarm ve hatırlatıcılar” izni gerekli.</string>
     <string name="hijri_format">%1$d %2$s %3$d</string>
@@ -60,7 +53,7 @@
     <string name="method_karachi">Karaçi</string>
     <string name="calc_asr">İkindi hesabı</string>
     <string name="asr_hanafi">Asr-ı sani (Hanefi)</string>
-    <string name="asr_shafi">Asr-ı evvel (Diyanet takvimi, Şafii)</string>
+    <string name="asr_shafi">Asr-ı evvel (Diyanet takvimi)</string>
     <string name="calc_high_lat">Yüksek enlem kuralı</string>
     <string name="high_lat_auto">Otomatik</string>
     <string name="high_lat_middle">Gece ortası</string>
@@ -136,10 +129,6 @@
     <string name="countdown_title">%1$s vaktine</string>
     <string name="countdown_hide_today">Bugün gizle</string>
     <string name="prayer_sunrise">Güneş doğuşu</string>
-    <string name="home_next_sunrise">Güneş doğuşuna (sabah namazı bitişi)</string>
-    <string name="morning_prayer">Sabah namazı</string>
-    <string name="morning_start">Vakit başlar</string>
-    <string name="morning_end">Vakit çıkar</string>
     <string name="notif_sunrise_pre_title">Güneş doğmak üzere</string>
     <string name="notif_sunrise_pre_text">Sabah namazı vaktinin çıkmasına kalan süre</string>
     <string name="notif_sunrise_at_title">Güneş doğdu</string>
@@ -155,7 +144,7 @@
         <item>Sıradaki vakte kalan süre, dakika dakika</item>
         <item>Her vakit için ayrı ön hatırlatma (0–60 dk) ve vakit bildirimi; Güneş doğuşu için isteğe bağlı uyarı</item>
         <item>Durum çubuğunda son 59 dakikada kalan dakika rakamı</item>
-        <item>Diyanet, MWL, ISNA, Ümmü\'l-Kurâ, Mısır, Karaçi yöntemleri; Hanefi / asr-ı evvel ikindi</item>
+        <item>Diyanet, MWL, ISNA, Ümmü\'l-Kurâ, Mısır, Karaçi yöntemleri; ikindi Diyanet takvimine göre (asr-ı evvel), istenirse asr-ı sani</item>
         <item>Vakit başına −30…+30 dakika düzeltme</item>
         <item>Konumla veya izin vermeden şehir seçerek kullanım; 81 il, ilçeler ve yurt dışı şehirler</item>
         <item>Yeniden başlatma, saat ve saat dilimi değişikliğinden sonra hatırlatıcılar kendiliğinden yenilenir</item>
@@ -163,7 +152,7 @@
         <item>Tamamen çevrimdışı; uçak modunda çalışır</item>
     </string-array>
     <string name="about_current_calc">Geçerli hesaplama</string>
-    <string name="about_calc_note">Vakitler astronomik olarak cihazda hesaplanır ve resmi takvimden 1–2 dakika sapabilir. İkindi varsayılan olarak Hanefi (asr-ı sani) hesaplanır; Diyanet takvimindeki ikindi asr-ı evveldir ve ayarlardan seçilebilir.</string>
+    <string name="about_calc_note">Vakitler astronomik olarak cihazda hesaplanır ve resmi takvimden 1–2 dakika sapabilir. İkindi, Türkiye Diyanet İşleri takvimiyle aynı şekilde asr-ı evvel olarak hesaplanır; asr-ı sani (Hanefi ikinci vakit) ayarlardan seçilebilir.</string>
     <string name="about_privacy">Gizlilik</string>
     <string name="about_privacy_text">Uygulamanın internet izni yoktur. Reklam, analiz veya çökme raporlama kütüphanesi içermez; hesap istemez. Konumunuz yalnızca bu cihazda saklanır ve yedeklenmez.</string>
     <string name="about_sources">Kaynaklar ve lisanslar</string>
@@ -171,4 +160,9 @@
     <string name="about_device">Cihaz</string>
     <string name="about_android">Android</string>
     <string name="about_device_model">Model</string>
+    <string name="home_col_time">Vakit</string>
+    <string name="home_col_hour">Saat</string>
+    <string name="countdown_label">%1$s vakti</string>
+    <string name="countdown_label_sunrise">Güneşe kalan</string>
+    <string name="cd_toggle_theme">Açık / koyu tema</string>
 </resources>

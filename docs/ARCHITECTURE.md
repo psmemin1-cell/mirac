@@ -64,13 +64,14 @@ Kanallar asla silinmez; davranış değişikliği gerekirse `_v2` ekli yeni kana
 
 ## Kararlar ve sapmalar
 
-- **İkindi varsayılanı Hanefi (asr-ı sani, `AsrSchool.HANAFI`)** — ürün sahibinin kararı (v1.1.0).
-  Diyanet'in yayımladığı "İkindi" asr-ı evvel'dir (`AsrSchool.STANDARD`, ayarlardan seçilebilir); Hanefi
-  ikindi bundan ~30–45 dk sonradır. Bu yüzden resmi takvim karşılaştırması (`OfficialCalendarTest`) ikindiyi
-  asr-ı evvel ile kıyaslar.
-- **Sabah namazı bloğu**: ana ekranda İmsak (vakit başlar) ve Güneş (vakit çıkar) tek kart içinde, başlıkta
-  "Sabah namazı 06:32 – 08:03" aralığıyla ayrı satırlar olarak gösterilir. Güneş için ayrı, varsayılan olarak
-  kapalı ön hatırlatma / doğuş bildirimi vardır (`reminder_sunrise`, `adhan_sunrise` kanalları).
+- **İkindi varsayılanı asr-ı evvel (`AsrSchool.STANDARD`)** — Diyanet'in yayımladığı "İkindi" sütunu budur.
+  v1.1.0'da Hanefi (asr-ı sani) varsayılan yapılmıştı; ekrandaki ikindi resmi takvimden ~40 dk geç çıktığı
+  için v1.2.0'da geri alındı. Asr-ı sani ayarlardan seçilebilir. Gerçek referans: Gölbaşı/Ankara 3 Aralık 2026
+  Diyanet 12:43 / 15:09, uygulama 12:44 / 15:10.
+- **Ana ekran düzeni (v1.2.0)**: teal üst çubuk (tema, güvenilirlik, ayarlar), tarih + hicri şerit, konum,
+  büyük saat, VAKİT/SAAT tablosu ve saniyeli geri sayım kutusu. İmsak ve Güneş ayrı satırlardır; içinde
+  bulunulan vakit (son geçen vakit) çerçeveyle, geçmiş vakitler gri gösterilir. Güneş hatırlatıcısı varsayılan
+  kapalıdır.
 - **Hakkında** ekranı (Ayarlar → Hakkında): sürüm (kurulu paketten okunur), özellikler, geçerli hesaplama,
   gizlilik, kaynaklar/lisanslar, cihaz bilgisi.
 - **Manuel şehirde gösterim o şehrin saat diliminde**, otomatik konumda cihaz diliminde.

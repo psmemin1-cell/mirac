@@ -117,14 +117,14 @@ class PrayerTimesCalculatorTest {
     }
 
     @Test
-    fun `hanafi is the default and only moves asr`() {
-        assertEquals(AsrSchool.HANAFI, CalculationConfig().asrSchool)
+    fun `default matches the Diyanet calendar and hanafi only moves asr`() {
+        assertEquals(diyanetCalendar, CalculationConfig())
         val (point, zone) = TestPlaces.ISTANBUL
         val date = LocalDate(2026, 1, 15)
-        val def = PrayerTimesCalculator.calculate(point, date, zone, CalculationConfig())
+        val han = PrayerTimesCalculator.calculate(point, date, zone, CalculationConfig(asrSchool = AsrSchool.HANAFI))
         val std = PrayerTimesCalculator.calculate(point, date, zone, diyanetCalendar)
-        assertEquals("16:24", def[Prayer.ASR].toLocalDateTime(zone).time.let { "%02d:%02d".format(it.hour, it.minute) })
-        for (p in Prayer.entries - Prayer.ASR) assertEquals(std[p], def[p], p.name)
+        assertEquals("16:24", han[Prayer.ASR].toLocalDateTime(zone).time.let { "%02d:%02d".format(it.hour, it.minute) })
+        for (p in Prayer.entries - Prayer.ASR) assertEquals(std[p], han[p], p.name)
     }
 
     @Test
