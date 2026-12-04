@@ -71,13 +71,6 @@ fun LocationSetupScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(stringResource(R.string.location_heading), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.location_explain),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
             settings.location?.let {
                 Spacer(Modifier.height(12.dp))
                 Text(stringResource(R.string.location_current, it.label), style = MaterialTheme.typography.bodyLarge)

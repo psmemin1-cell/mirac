@@ -10,7 +10,6 @@
     <string name="time_maghrib">Akşam</string>
     <string name="time_isha">Yatsı</string>
     <string name="prayer_fajr">Sabah</string>
-    <string name="home_accuracy_note">Vakitler cihazda hesaplanıyor, resmi takvimden 1–2 dakika sapabilir. Düzeltmek için dokunun.</string>
     <string name="home_exact_alarm_missing">Hatırlatıcıların tam vaktinde çalması için “Alarm ve hatırlatıcılar” izni gerekli.</string>
     <string name="hijri_format">%1$d %2$s %3$d</string>
     <string-array name="hijri_months">
@@ -60,7 +59,6 @@
     <string name="high_lat_seventh">Gecenin yedide biri</string>
 
     <string name="section_adjustments">Vakit düzeltmeleri</string>
-    <string name="adjustments_desc">Resmi takvimle eşleştir: bir vakit takvimden farklıysa farkı dakika olarak girin. Ekrana ve hatırlatıcılara hemen yansır.</string>
 
     <string name="section_reminders">Hatırlatıcılar</string>
     <string name="pre_default">Varsayılan ön hatırlatma</string>
@@ -69,16 +67,12 @@
     <string name="pre_use_default">Varsayılanı kullan</string>
     <string name="at_time_notification">Vakit girince bildir</string>
     <string name="notification_sound">Bildirim sesi</string>
-    <string name="notification_sound_desc">Ses, titreşim ve rahatsız etmeyin ayarı sistem ayarlarında</string>
 
-    <string name="section_status_bar">Durum çubuğu</string>
-    <string name="countdown_setting">Durum çubuğunda geri sayım</string>
-    <string name="countdown_setting_desc">Vakte 60 dakikadan az kalınca kalan dakika durum çubuğunda görünür</string>
+    <string name="section_status_bar">Geri sayım</string>
+    <string name="countdown_setting">Geri sayım bildirimi</string>
 
     <string name="section_reliability">Güvenilirlik</string>
     <string name="reliability_title">Güvenilirlik kontrolü</string>
-    <string name="reliability_desc">Bildirimlerin kaçmasına yol açan sistem ayarlarını kontrol edin</string>
-    <string name="reliability_intro">Bazı telefonlar pil tasarrufu için uygulamaların bildirimlerini geciktirir veya engeller. Kırmızı satırları düzeltmek hatırlatıcıların zamanında gelmesini sağlar.</string>
     <string name="rel_ok">Sorun yok</string>
     <string name="rel_notifications">Bildirim izni</string>
     <string name="rel_notifications_detail">Bildirimler kapalı; hiçbir hatırlatıcı gösterilemez.</string>
@@ -100,13 +94,11 @@
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
     <string name="language">Dil</string>
-    <string name="language_desc">Türkçe veya İngilizce, sistem dil ayarından</string>
 
     <string name="section_about">Hakkında</string>
 
     <string name="location_title">Konum</string>
     <string name="location_heading">Vakitleri nereye göre hesaplayalım?</string>
-    <string name="location_explain">Konum yalnızca bu cihazda saklanır. Şehir seçerseniz hiçbir izin gerekmez.</string>
     <string name="location_current">Şu anki konum: %1$s</string>
     <string name="location_use_mine">Konumumu kullan</string>
     <string name="location_pick_city">Şehir seç</string>
@@ -117,7 +109,7 @@
     <string name="channel_reminder_desc">%1$s vaktinden önce gelen hatırlatma</string>
     <string name="channel_adhan">%1$s vakti</string>
     <string name="channel_adhan_desc">%1$s vakti girdiğinde gelen bildirim</string>
-    <string name="channel_countdown">Durum çubuğu geri sayımı</string>
+    <string name="channel_countdown">Geri sayım</string>
     <string name="channel_countdown_desc">Sıradaki vakte kalan süre</string>
     <string name="group_reminder">Ön hatırlatmalar</string>
     <string name="group_adhan">Vakit bildirimleri</string>
@@ -135,7 +127,7 @@
     <string name="notif_sunrise_at_text">Sabah namazı vakti çıktı.</string>
 
     <string name="about_title">Hakkında</string>
-    <string name="about_row_desc">Sürüm %1$s · özellikler, gizlilik, kaynaklar</string>
+    <string name="about_row_desc">Sürüm %1$s</string>
     <string name="about_version">Sürüm %1$s (%2$d)</string>
     <string name="about_tagline">Reklamsız, hesapsız, internetsiz namaz vakti. Tek işi: vakitleri doğru göstermek ve zamanında hatırlatmak.</string>
     <string name="about_features">Özellikler</string>
@@ -143,12 +135,14 @@
         <item>Altı vakit: İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı; sabah namazı başlangıç ve bitişiyle ayrı gösterilir</item>
         <item>Sıradaki vakte kalan süre, dakika dakika</item>
         <item>Her vakit için ayrı ön hatırlatma (0–60 dk) ve vakit bildirimi; Güneş doğuşu için isteğe bağlı uyarı</item>
+        <item>Kilit ekranında ve bildirimde büyük geri sayım; Android 16+ cihazlarda canlı güncelleme</item>
+        <item>Ana ekran ve (destekleyen cihazlarda) kilit ekranı widget\'ı</item>
         <item>Durum çubuğunda son 59 dakikada kalan dakika rakamı</item>
         <item>Diyanet, MWL, ISNA, Ümmü\'l-Kurâ, Mısır, Karaçi yöntemleri; ikindi Diyanet takvimine göre (asr-ı evvel), istenirse asr-ı sani</item>
         <item>Vakit başına −30…+30 dakika düzeltme</item>
         <item>Konumla veya izin vermeden şehir seçerek kullanım; 81 il, ilçeler ve yurt dışı şehirler</item>
         <item>Yeniden başlatma, saat ve saat dilimi değişikliğinden sonra hatırlatıcılar kendiliğinden yenilenir</item>
-        <item>Hicri tarih, açık/koyu tema, 12/24 saat, Türkçe ve İngilizce</item>
+        <item>Hicri tarih, açık/koyu tema ve 8 renk paleti, 12/24 saat, Türkçe ve İngilizce</item>
         <item>Tamamen çevrimdışı; uçak modunda çalışır</item>
     </string-array>
     <string name="about_current_calc">Geçerli hesaplama</string>
@@ -165,4 +159,14 @@
     <string name="countdown_label">%1$s vakti</string>
     <string name="countdown_label_sunrise">Güneşe kalan</string>
     <string name="cd_toggle_theme">Açık / koyu tema</string>
+    <string name="palette_teal">Turkuaz</string>
+    <string name="palette_ocean">Okyanus</string>
+    <string name="palette_emerald">Zümrüt</string>
+    <string name="palette_night">Gece</string>
+    <string name="palette_lavender">Lavanta</string>
+    <string name="palette_amber">Kehribar</string>
+    <string name="palette_rose">Gül</string>
+    <string name="palette_graphite">Grafit</string>
+    <string name="widget_desc">Sıradaki vakte kalan süre ve günün vakitleri</string>
+    <string name="widget_no_location">Konum seçmek için dokunun</string>
 </resources>

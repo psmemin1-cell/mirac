@@ -30,6 +30,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.mirac.namazvakti.data.Settings
+import com.mirac.namazvakti.data.ColorPalette
 import com.mirac.namazvakti.data.ThemeMode
 import com.mirac.namazvakti.schedule.PlatformAlarmSink
 import com.mirac.namazvakti.ui.home.HomeScreen
@@ -44,7 +45,7 @@ import com.mirac.namazvakti.ui.settings.SettingsViewModel
 import com.mirac.namazvakti.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 
-private enum class Screen { HOME, SETTINGS, ADJUSTMENTS, RELIABILITY, ABOUT, LOCATION, CITY_PICKER }
+private enum class Screen { HOME, SETTINGS, RELIABILITY, ABOUT, LOCATION, CITY_PICKER }
 
 class MainActivity : ComponentActivity() {
 
@@ -59,7 +60,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
             val s = settings
-            AppTheme(s?.theme ?: ThemeMode.SYSTEM) {
+            AppTheme(s?.theme ?: ThemeMode.SYSTEM, s?.palette ?: ColorPalette.TEAL) {
                 // Surface (not a plain Box) so LocalContentColor follows the theme in dark mode.
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     if (s != null) AppRoot(container, s)
@@ -95,12 +96,11 @@ private fun AppRoot(container: AppContainer, settings: Settings) {
 
     when (stack.last()) {
         Screen.HOME -> Home(container, settings, onNavigate = ::push)
-        Screen.SETTINGS, Screen.ADJUSTMENTS -> {
+        Screen.SETTINGS -> {
             val vm: SettingsViewModel = viewModel(factory = viewModelFactory { initializer { SettingsViewModel(container) } })
             SettingsScreen(
                 vm,
                 settings,
-                scrollToAdjustments = stack.last() == Screen.ADJUSTMENTS,
                 onBack = ::pop,
                 onOpenLocation = { push(Screen.LOCATION) },
                 onOpenReliability = { push(Screen.RELIABILITY) },
@@ -170,6 +170,5 @@ private fun Home(container: AppContainer, settings: Settings, onNavigate: (Scree
         onOpenSettings = { onNavigate(Screen.SETTINGS) },
         onOpenLocation = { onNavigate(Screen.LOCATION) },
         onFixExactAlarm = { Reliability.requestExactAlarm(context) },
-        onOpenAdjustments = { onNavigate(Screen.ADJUSTMENTS) },
     )
 }

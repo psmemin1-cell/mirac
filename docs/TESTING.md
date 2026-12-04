@@ -56,7 +56,7 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 5. Kalan süre: 1 saatin altında "47 dakika", üstünde "3 sa 12 dk". Dakika sınırında (saniye 00) değişiyor mu?
 6. Gece 23:58'de uygulamayı açık bırak; 00:00'da tarih/hicri tarih ve liste yeni güne geçmeli.
 7. Sabah namazı kartı: başlıkta "Sabah namazı İmsak – Güneş" aralığı, altında İmsak "Vakit başlar" ve Güneş "Vakit çıkar" satırları var mı? İmsak ile Güneş arasında üstte "Güneş doğuşuna (sabah namazı bitişi)" yazmalı.
-8. Ayarlar > Hakkında: sürüm 1.2.0 (3), özellik listesi ve geçerli hesaplama (asr-ı evvel) görünüyor mu?
+8. Ayarlar > Hakkında: sürüm 1.3.0 (4), özellik listesi ve geçerli hesaplama (asr-ı evvel) görünüyor mu?
 9. Zil ikonuna dokun → Ayarlar > Hatırlatıcılar'da o namazın iki anahtarı da kapanmalı.
 
 ### Bildirimler
@@ -92,3 +92,10 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 ### Agresif pil yönetimi (Xiaomi / Huawei / Samsung)
 25. Güvenilirlik kontrolündeki her kırmızı satırın "Düzelt" butonu doğru sistem sayfasını açıyor mu?
 26. Pil optimizasyonu açıkken bir gece bekle; sabah bildirimleri geldi mi? Muaf tutunca tekrar et.
+
+### 1.3.0 elle kontrol
+
+1. Ana ekrana uzun bas > Widget'lar > Miraç Vakit: 4×2 widget sıradaki vakti vurgulu, geri sayım saniyeli işliyor mu?
+   Widget'ı 2×1'e küçült: yalnızca geri sayım kalıyor mu? Vakit girince vurgu ve hedef kendiliğinden değişiyor mu?
+2. Kilit ekranı: geri sayım bildirimi görünüyor mu? Android 16+: durum çubuğunda geri sayım çipi var mı?
+3. Ayarlar > Tema: Sistem/Açık/Koyu ve 8 palet; seçim uygulamaya, widget'a ve bildirime hemen yansıyor mu?

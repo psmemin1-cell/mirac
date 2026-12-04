@@ -57,7 +57,6 @@ fun HomeScreen(
     onOpenReliability: () -> Unit,
     onOpenLocation: () -> Unit,
     onFixExactAlarm: () -> Unit,
-    onOpenAdjustments: () -> Unit,
 ) {
     val app = LocalAppColors.current
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -84,16 +83,6 @@ fun HomeScreen(
                 Countdown(state)
                 Spacer(Modifier.height(20.dp))
             }
-            Text(
-                stringResource(R.string.home_accuracy_note),
-                Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onOpenAdjustments)
-                    .padding(horizontal = 8.dp, vertical = 12.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
         }
     }
 }

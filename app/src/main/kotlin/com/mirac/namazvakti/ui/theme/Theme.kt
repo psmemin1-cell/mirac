@@ -5,48 +5,48 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import com.mirac.namazvakti.data.ColorPalette
 import com.mirac.namazvakti.data.ThemeMode
 
-// Fixed teal palette rather than wallpaper-derived dynamic color: the look is part of the product.
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF26A9AC),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFE3F5F5),
-    onPrimaryContainer = Color(0xFF0E3B3C),
-    secondary = Color(0xFF3B8686),
-    onSecondary = Color.White,
-    background = Color(0xFFE6F2F2),
-    onBackground = Color(0xFF16282E),
-    surface = Color.White,
-    onSurface = Color(0xFF16282E),
-    surfaceVariant = Color(0xFFF1F8F8),
-    onSurfaceVariant = Color(0xFF5B6E74),
-    surfaceContainer = Color(0xFFF4FAFA),
-    outline = Color(0xFF9CC8C8),
-    outlineVariant = Color(0xFFD2E8E8),
-    error = Color(0xFFB3261E),
-    errorContainer = Color(0xFFFBE1DE),
-    onErrorContainer = Color(0xFF5C1410),
+// Fixed palettes rather than wallpaper-derived dynamic color: the look is part of the product.
+private fun scheme(t: Tones, dark: Boolean) = base(t, dark).copy(
+    // Slots Material would otherwise fill from its purple baseline (segmented buttons, dialogs).
+    secondaryContainer = Color(t.primaryContainer),
+    onSecondaryContainer = Color(t.onPrimaryContainer),
+    tertiary = Color(t.primary),
+    surfaceContainerLowest = Color(t.surface),
+    surfaceContainerLow = Color(t.surfaceContainer),
+    surfaceContainerHigh = Color(Palettes.mix(t.surface, t.primary, 0.08f)),
+    surfaceContainerHighest = Color(Palettes.mix(t.surface, t.primary, 0.12f)),
+    surfaceTint = Color(t.primary),
 )
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFF4FCFD1),
-    onPrimary = Color(0xFF003738),
-    primaryContainer = Color(0xFF173E40),
-    onPrimaryContainer = Color(0xFFC9F1F1),
-    secondary = Color(0xFF1E4C4D),
-    onSecondary = Color.White,
-    background = Color(0xFF0C1618),
-    onBackground = Color(0xFFE3EEEE),
-    surface = Color(0xFF132124),
-    onSurface = Color(0xFFE3EEEE),
-    surfaceVariant = Color(0xFF1A2C30),
-    onSurfaceVariant = Color(0xFF9DB3B6),
-    surfaceContainer = Color(0xFF172729),
-    outline = Color(0xFF3F6669),
-    outlineVariant = Color(0xFF26403F),
-)
+private fun base(t: Tones, dark: Boolean) = if (dark) {
+    darkColorScheme(
+        primary = Color(t.primary), onPrimary = Color(t.onPrimary),
+        primaryContainer = Color(t.primaryContainer), onPrimaryContainer = Color(t.onPrimaryContainer),
+        secondary = Color(t.bar), onSecondary = Color.White,
+        background = Color(t.background), onBackground = Color(t.ink),
+        surface = Color(t.surface), onSurface = Color(t.ink),
+        surfaceVariant = Color(t.surfaceVariant), onSurfaceVariant = Color(t.onSurfaceVariant),
+        surfaceContainer = Color(t.surfaceContainer),
+        outline = Color(t.outline), outlineVariant = Color(t.outlineVariant),
+    )
+} else {
+    lightColorScheme(
+        primary = Color(t.primary), onPrimary = Color(t.onPrimary),
+        primaryContainer = Color(t.primaryContainer), onPrimaryContainer = Color(t.onPrimaryContainer),
+        secondary = Color(t.bar), onSecondary = Color.White,
+        background = Color(t.background), onBackground = Color(t.ink),
+        surface = Color(t.surface), onSurface = Color(t.ink),
+        surfaceVariant = Color(t.surfaceVariant), onSurfaceVariant = Color(t.onSurfaceVariant),
+        surfaceContainer = Color(t.surfaceContainer),
+        outline = Color(t.outline), outlineVariant = Color(t.outlineVariant),
+        error = Color(0xFFB3261E), errorContainer = Color(0xFFFBE1DE), onErrorContainer = Color(0xFF5C1410),
+    )
+}
 
 @Composable
 fun isDark(mode: ThemeMode): Boolean = when (mode) {
@@ -56,14 +56,11 @@ fun isDark(mode: ThemeMode): Boolean = when (mode) {
 }
 
 @Composable
-fun AppTheme(mode: ThemeMode, content: @Composable () -> Unit) {
+fun AppTheme(mode: ThemeMode, palette: ColorPalette = ColorPalette.TEAL, content: @Composable () -> Unit) {
     val dark = isDark(mode)
-    val app = if (dark) {
-        AppColors(Color(0xFF1E4C4D), Color.White, Color(0x26FFFFFF), Color(0xFFEAF4F4), dark = true)
-    } else {
-        AppColors(Color(0xFF3B8686), Color.White, Color(0x33FFFFFF), Color(0xFF16282E), dark = false)
-    }
-    androidx.compose.runtime.CompositionLocalProvider(LocalAppColors provides app) {
-        MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, content = content)
+    val t = Palettes.tones(palette, dark)
+    val app = AppColors(Color(t.bar), Color(t.onBar), Color(t.barButton), Color(t.ink), dark)
+    CompositionLocalProvider(LocalAppColors provides app) {
+        MaterialTheme(colorScheme = scheme(t, dark), content = content)
     }
 }

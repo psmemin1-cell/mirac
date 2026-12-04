@@ -118,12 +118,7 @@ fun ReliabilityScreen(onBack: () -> Unit) {
     val checks = remember(refresh) { Reliability.checks(context) }
     Scaffold(topBar = { com.mirac.namazvakti.ui.common.BackTopBar(stringResource(R.string.reliability_title), onBack) }) { p ->
         Column(Modifier.fillMaxSize().padding(p).verticalScroll(rememberScrollState())) {
-            Text(
-                stringResource(R.string.reliability_intro),
-                Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
             checks.forEach { c -> CheckRow(c) { c.fix(context) } }
         }
     }

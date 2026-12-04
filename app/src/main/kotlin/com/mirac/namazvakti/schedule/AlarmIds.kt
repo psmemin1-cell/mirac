@@ -16,8 +16,11 @@ object AlarmIds {
     /** Not derived from a prayer; outside the 0..52 range used by prayer codes. */
     const val REFRESH_CODE = 99
 
+    /** Redraws home/lock screen widgets when the next time arrives. */
+    const val WIDGET_CODE = 98
+
     fun code(prayer: Prayer, type: Int): Int = prayer.ordinal * 10 + type
 
     val allCodes: List<Int> =
-        Prayer.entries.flatMap { p -> listOf(TYPE_PRE, TYPE_AT, TYPE_TICK).map { code(p, it) } } + REFRESH_CODE
+        Prayer.entries.flatMap { p -> listOf(TYPE_PRE, TYPE_AT, TYPE_TICK).map { code(p, it) } } + REFRESH_CODE + WIDGET_CODE
 }

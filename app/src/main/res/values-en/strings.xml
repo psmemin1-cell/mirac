@@ -7,7 +7,6 @@
     <string name="time_maghrib">Maghrib</string>
     <string name="time_isha">Isha</string>
     <string name="prayer_fajr">Fajr</string>
-    <string name="home_accuracy_note">Times are calculated on this device and may differ from the official calendar by 1–2 minutes. Tap to adjust.</string>
     <string name="home_exact_alarm_missing">Allow “Alarms &amp; reminders” so reminders fire exactly on time.</string>
     <string name="hijri_format">%1$d %2$s %3$d</string>
     <string-array name="hijri_months">
@@ -57,7 +56,6 @@
     <string name="high_lat_seventh">Seventh of the night</string>
 
     <string name="section_adjustments">Time adjustments</string>
-    <string name="adjustments_desc">Match the official calendar: if a time differs, enter the difference in minutes. Applies to the screen and reminders at once.</string>
 
     <string name="section_reminders">Reminders</string>
     <string name="pre_default">Default early reminder</string>
@@ -66,16 +64,12 @@
     <string name="pre_use_default">Use default</string>
     <string name="at_time_notification">Notify when time begins</string>
     <string name="notification_sound">Notification sound</string>
-    <string name="notification_sound_desc">Sound, vibration and Do Not Disturb live in system settings</string>
 
-    <string name="section_status_bar">Status bar</string>
-    <string name="countdown_setting">Status bar countdown</string>
-    <string name="countdown_setting_desc">Shows the minutes left in the status bar during the last hour</string>
+    <string name="section_status_bar">Countdown</string>
+    <string name="countdown_setting">Countdown notification</string>
 
     <string name="section_reliability">Reliability</string>
     <string name="reliability_title">Reliability check</string>
-    <string name="reliability_desc">Check system settings that can make notifications go missing</string>
-    <string name="reliability_intro">Some phones delay or block notifications to save battery. Fixing the red rows makes reminders arrive on time.</string>
     <string name="rel_ok">All good</string>
     <string name="rel_notifications">Notification permission</string>
     <string name="rel_notifications_detail">Notifications are off; no reminder can be shown.</string>
@@ -97,13 +91,11 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="language">Language</string>
-    <string name="language_desc">Turkish or English, via system language settings</string>
 
     <string name="section_about">About</string>
 
     <string name="location_title">Location</string>
     <string name="location_heading">Where should times be calculated for?</string>
-    <string name="location_explain">Your location is stored on this device only. Picking a city needs no permission.</string>
     <string name="location_current">Current: %1$s</string>
     <string name="location_use_mine">Use my location</string>
     <string name="location_pick_city">Choose a city</string>
@@ -114,7 +106,7 @@
     <string name="channel_reminder_desc">Reminder before %1$s begins</string>
     <string name="channel_adhan">%1$s time</string>
     <string name="channel_adhan_desc">Notification when %1$s begins</string>
-    <string name="channel_countdown">Status bar countdown</string>
+    <string name="channel_countdown">Countdown</string>
     <string name="channel_countdown_desc">Time left until the next prayer</string>
     <string name="group_reminder">Early reminders</string>
     <string name="group_adhan">Prayer time notifications</string>
@@ -132,7 +124,7 @@
     <string name="notif_sunrise_at_text">Fajr time has ended.</string>
 
     <string name="about_title">About</string>
-    <string name="about_row_desc">Version %1$s · features, privacy, sources</string>
+    <string name="about_row_desc">Version %1$s</string>
     <string name="about_version">Version %1$s (%2$d)</string>
     <string name="about_tagline">Prayer times with no ads, no account and no internet. One job: show the times correctly and remind on time.</string>
     <string name="about_features">Features</string>
@@ -140,12 +132,14 @@
         <item>Six times: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha; the Fajr prayer is shown with its start and end</item>
         <item>Time left until the next prayer, minute by minute</item>
         <item>Separate early reminder (0–60 min) and on-time notification per prayer; optional sunrise warning</item>
+        <item>Large countdown on the lock screen and in the notification; Live Update on Android 16+</item>
+        <item>Home screen widget, and lock screen widget on devices that support it</item>
         <item>Minutes left shown in the status bar during the last 59 minutes</item>
         <item>Diyanet, MWL, ISNA, Umm al-Qura, Egypt, Karachi methods; Asr as in the Diyanet calendar (standard), later Hanafi Asr optional</item>
         <item>Per-time adjustment of −30…+30 minutes</item>
         <item>Use with location or pick a city without any permission; 81 provinces, districts and world cities</item>
         <item>Reminders re-arm themselves after reboot, clock or time zone changes</item>
-        <item>Hijri date, light/dark theme, 12/24-hour clock, Turkish and English</item>
+        <item>Hijri date, light/dark theme and 8 color palettes, 12/24-hour clock, Turkish and English</item>
         <item>Fully offline; works in airplane mode</item>
     </string-array>
     <string name="about_current_calc">Current calculation</string>
@@ -162,4 +156,14 @@
     <string name="countdown_label">Until %1$s</string>
     <string name="countdown_label_sunrise">Until sunrise</string>
     <string name="cd_toggle_theme">Light / dark theme</string>
+    <string name="palette_teal">Teal</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_emerald">Emerald</string>
+    <string name="palette_night">Night</string>
+    <string name="palette_lavender">Lavender</string>
+    <string name="palette_amber">Amber</string>
+    <string name="palette_rose">Rose</string>
+    <string name="palette_graphite">Graphite</string>
+    <string name="widget_desc">Time left to the next prayer and today\'s times</string>
+    <string name="widget_no_location">Tap to choose a location</string>
 </resources>

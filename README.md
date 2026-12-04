@@ -9,6 +9,9 @@ Tek işi var: beş vakti doğru göstermek ve zamanında hatırlatmak.
 - İkindi varsayılanı Türkiye Diyanet takvimiyle aynı (asr-ı evvel); asr-ı sani (Hanefi) ayarlardan seçilebilir.
 - Ana ekran: teal başlık, miladi/hicri tarih, büyük saat, VAKİT/SAAT tablosu (içinde bulunulan vakit vurgulu), saniyeli geri sayım.
 - Durum çubuğunda son 59 dakikada kalan dakika rakam olarak görünür.
+- Kilit ekranında ve bildirimde büyük geri sayım; Android 16+ cihazlarda Live Update (durum çubuğu çipi).
+- Ana ekran widget'ı (4×2 tam, küçük boyutta yalnızca geri sayım); destekleyen cihazlarda kilit ekranına da eklenir.
+- Tema: Sistem/Açık/Koyu ve 8 renk paleti.
 - Ayarlar → Hakkında: sürüm, özellikler, gizlilik ve lisanslar.
 - Türkçe birincil, İngilizce ikincil arayüz.
 
@@ -51,7 +54,7 @@ aapt2 dump permissions app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
 Beklenen izinler: `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`,
-`ACCESS_COARSE_LOCATION`, `VIBRATE` (+ AndroidX'in uygulamaya özel
+`ACCESS_COARSE_LOCATION`, `VIBRATE`, `POST_PROMOTED_NOTIFICATIONS` (Android 16 Live Update, normal izin) (+ AndroidX'in uygulamaya özel
 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` imza izni). `ManifestTest` bunu her test koşusunda doğrular.
 
 ## Belgeler

@@ -41,7 +41,7 @@ class AlarmReceiver : BroadcastReceiver() {
     }
 
     private suspend fun handleAlarm(context: Context, code: Int) {
-        if (code < 0 || code == AlarmIds.REFRESH_CODE) return
+        if (code < 0 || code == AlarmIds.REFRESH_CODE || code == AlarmIds.WIDGET_CODE) return
         val prayer = Prayer.entries.getOrNull(code / 10) ?: return
         val container = App.container(context)
         val settings = container.settings.current()

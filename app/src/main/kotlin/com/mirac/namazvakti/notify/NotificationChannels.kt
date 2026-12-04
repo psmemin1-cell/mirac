@@ -14,7 +14,9 @@ import com.mirac.namazvakti.ui.common.prayerLabel
  * id with a `_v2` suffix instead of editing these.
  */
 object NotificationChannels {
-    const val COUNTDOWN = "ongoing_countdown"
+    /** v2: default importance and public on the lock screen (v1 was low importance). */
+    const val COUNTDOWN = "ongoing_countdown_v2"
+    private const val COUNTDOWN_V1 = "ongoing_countdown"
 
     fun reminder(prayer: Prayer) = "reminder_${prayer.key}"
     fun adhan(prayer: Prayer) = "adhan_${prayer.key}"
@@ -53,9 +55,10 @@ object NotificationChannels {
                 NotificationChannel(
                     COUNTDOWN,
                     context.getString(R.string.channel_countdown),
-                    NotificationManager.IMPORTANCE_LOW,
+                    NotificationManager.IMPORTANCE_DEFAULT,
                 ).apply {
                     description = context.getString(R.string.channel_countdown_desc)
+                    lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
                     setSound(null, null)
                     enableVibration(false)
                     setShowBadge(false)
@@ -69,6 +72,7 @@ object NotificationChannels {
             ),
         )
         nm.createNotificationChannels(channels)
+        nm.deleteNotificationChannel(COUNTDOWN_V1)
     }
 
     /** Channels the user switched off in system settings. */

@@ -46,10 +46,17 @@ Tam zamanlı alarm izni yoksa `setAndAllowWhileIdle` (gevşek) kullanılır ve a
 
 Geç teslim edilen alarm (cihaz kapalıydı, Doze erteledi) 15 dakikadan fazla gecikmişse bildirim gösterilmez; yine de zincir yeniden kurulur.
 
-## Durum çubuğu geri sayımı
+## Geri sayım bildirimi (durum çubuğu ve kilit ekranı)
 
-- Foreground service yok. `ongoing_countdown` kanalında (IMPORTANCE_LOW) `setOngoing/ setSilent/ setShowWhen(false)/ setLocalOnly` bildirim.
-- Bildirim gövdesi `setUsesChronometer(true) + setChronometerCountDown(true) + setWhen(vakit)`: gölgedeki saniyeli geri sayımı sistem çizer.
+- Foreground service yok. `ongoing_countdown_v2` kanalında (IMPORTANCE_DEFAULT, sessiz, kilit ekranında
+  `VISIBILITY_PUBLIC`) `setOngoing/ setSilent/ setLocalOnly` bildirim. v1 kanalı (LOW) açılışta silinir.
+- `setUsesChronometer(true) + setChronometerCountDown(true) + setWhen(vakit)`: saniyeli geri sayımı sistem çizer.
+- **Android 16+**: Live Update — `setRequestPromotedOngoing(true)` + `ProgressStyle` (önceki vakitten sıradakine
+  ilerleme çubuğu, hilal izleyici ikon). Sistem durum çubuğunda geri sayım çipi gösterir ve kilit ekranında üstte
+  tutar. `POST_PROMOTED_NOTIFICATIONS` normal izindir; kullanıcı kapatırsa aynı bildirim normal ProgressStyle olarak kalır.
+- **Android 8–15**: `DecoratedCustomViewStyle` + özel RemoteViews. Kapalı halde en büyük öğe kalan süre (28 sp),
+  açık halde 40 sp süre, vakit ilerleme çubuğu ve günün altı vakti (sıradaki vurgulu).
+- Renkler seçilen paletten, sistem gece moduna göre (`Palettes.tones`).
 - Kalan süre `ceil(dakika)`. **≤ 59** ise `CountdownIconFactory` rakamı 24 dp ARGB_8888 bitmap'e beyaz çizer (sistem alfa kanalından boyar),
   `LruCache(60)`'da tutar ve bir sonraki dakika sınırına (saniye = 0) tek bir exact alarm kurulur → zincir.
 - 60+ dakikada ikon sabit hilal; tek alarm, zinciri başlatacak olan `vakit − 59 dk` anıdır.
@@ -57,9 +64,24 @@ Geç teslim edilen alarm (cihaz kapalıydı, Doze erteledi) 15 dakikadan fazla g
   Not: bu alıcı yalnızca süreç canlıyken çalışır.
 - "Bugün gizle" → `countdownHiddenUntil = bir sonraki İmsak`; o an için bir uyanma alarmı kurulur.
 
+## Widget (ana ekran ve kilit ekranı)
+
+- `PrayerWidgetProvider` + `PrayerWidgets` (RemoteViews, Glance yok: APK küçük kalır). `widgetCategory="home_screen|keyguard"`.
+- 4×2 düzen: "ÖĞLE VAKTİNE", saniyeli geri sayım (Chronometer, kendisi işler), konum, vakit saati ve altı vakit
+  (sıradaki palet renginde hap içinde, geçenler soluk). Dar boyutta ve kilit ekranında yalnızca geri sayım.
+- Polling yok (`updatePeriodMillis=0`). `rescheduleAll()` widget'ları yeniden çizer ve widget varken sıradaki
+  vakte `WIDGET_CODE` (98) alarmı kurar; 00:01 yenilemesi ve ekran açılışı da çizer.
+- Android telefonlarda üçüncü taraf kilit ekranı widget'ı yalnızca destekleyen sürüm/cihazlarda yerleştirilebilir
+  (Android 16+ tablet "kilit ekranı widget'ları" gibi). Diğer telefonlarda kilit ekranındaki görünüm geri sayım bildirimidir.
+
+## Renk paletleri
+
+`ColorPalette` (Turkuaz, Okyanus, Zümrüt, Gece, Lavanta, Kehribar, Gül, Grafit). Her palet 4 tohum renkten
+(`Palettes`) türetilir; Compose teması, widget ve bildirim aynı `Tones` değerlerini kullanır.
+
 ## Bildirim kanalları
 
-`reminder_<fajr|dhuhr|asr|maghrib|isha>` ve `adhan_<...>` (IMPORTANCE_HIGH), `ongoing_countdown` (LOW).
+`reminder_<fajr|dhuhr|asr|maghrib|isha>` ve `adhan_<...>` (IMPORTANCE_HIGH), `ongoing_countdown_v2` (DEFAULT, sessiz).
 Kanallar asla silinmez; davranış değişikliği gerekirse `_v2` ekli yeni kanal açılır.
 
 ## Kararlar ve sapmalar

@@ -9,6 +9,7 @@ import com.mirac.namazvakti.notify.CountdownIconFactory
 import com.mirac.namazvakti.notify.OngoingCountdown
 import com.mirac.namazvakti.notify.ReminderNotifier
 import com.mirac.namazvakti.schedule.PrayerScheduler
+import com.mirac.namazvakti.widget.PrayerWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,5 +29,5 @@ class AppContainer(context: Context, val clock: Clock = Clock.System) {
     val location = LocationRepository(app, cities, settings)
     val notifier = ReminderNotifier(app)
     val countdown = OngoingCountdown(app, CountdownIconFactory(app.resources.displayMetrics.density))
-    val scheduler = PrayerScheduler(app, settings, clock, countdown)
+    val scheduler = PrayerScheduler(app, settings, clock, countdown, widgets = PrayerWidgets(app))
 }

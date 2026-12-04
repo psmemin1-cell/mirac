@@ -12,6 +12,7 @@ import com.mirac.namazvakti.data.SettingsRepository
 import com.mirac.namazvakti.domain.Prayer
 import com.mirac.namazvakti.domain.PrayerSchedule
 import com.mirac.namazvakti.notify.OngoingCountdown
+import com.mirac.namazvakti.widget.PrayerWidgets
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.DatePeriod
@@ -38,6 +39,7 @@ class PrayerScheduler(
     private val clock: Clock,
     private val countdown: OngoingCountdown,
     private val alarms: AlarmSink = PlatformAlarmSink(context),
+    private val widgets: PrayerWidgets? = null,
 ) {
     private val mutex = Mutex()
 
@@ -49,6 +51,7 @@ class PrayerScheduler(
         val location = s.location
         if (location == null) {
             countdown.cancel()
+            widgets?.update(s, null, now)
             return SchedulePlan(emptyMap(), null)
         }
         val plan = plan(s, location, now)
@@ -81,6 +84,11 @@ class PrayerScheduler(
         // 00:01 rather than 00:00 so the local date has unambiguously rolled over.
         val tomorrow = schedule.localDate(now).plus(DatePeriod(days = 1))
         armed[AlarmIds.REFRESH_CODE] = tomorrow.atTime(LocalTime(0, 1)).toInstant(schedule.zone)
+
+        if (widgets?.update(s, schedule, now) == true) {
+            // Switch the widget's highlighted time and countdown target exactly on time.
+            armed[AlarmIds.WIDGET_CODE] = schedule.next(now).at
+        }
 
         val tick = countdown.update(s, schedule, now)
         if (tick != null) armed[AlarmIds.code(tick.prayer, AlarmIds.TYPE_TICK)] = tick.at

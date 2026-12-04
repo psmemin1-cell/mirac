@@ -10,7 +10,7 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class ManifestTest {
     @Test
-    fun `permission set is exactly the allowed five`() {
+    fun `permission set is exactly the allowed six`() {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         val info = ctx.packageManager.getPackageInfo(ctx.packageName, PackageManager.GET_PERMISSIONS)
         val system = info.requestedPermissions.orEmpty().filter { it.startsWith("android.permission.") }.toSet()
@@ -21,6 +21,7 @@ class ManifestTest {
                 "android.permission.RECEIVE_BOOT_COMPLETED",
                 "android.permission.ACCESS_COARSE_LOCATION",
                 "android.permission.VIBRATE",
+                "android.permission.POST_PROMOTED_NOTIFICATIONS",
             ),
             system,
         )

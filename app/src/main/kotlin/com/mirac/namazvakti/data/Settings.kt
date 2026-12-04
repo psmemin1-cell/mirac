@@ -8,6 +8,9 @@ enum class LocationMode { AUTO, MANUAL }
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** Color palettes; the order is the order shown in settings. Names are stored, never ordinals. */
+enum class ColorPalette { TEAL, OCEAN, EMERALD, NIGHT, LAVENDER, AMBER, ROSE, GRAPHITE }
+
 /** A resolved place. Coordinates never leave the device: there is no network code path at all. */
 data class SavedLocation(
     val mode: LocationMode,
@@ -43,6 +46,7 @@ data class Settings(
     val countdownHiddenUntil: Long = 0L,
     val use24h: Boolean = true,
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    val palette: ColorPalette = ColorPalette.TEAL,
     val locationPermissionAsked: Boolean = false,
     val notificationPermissionAsked: Boolean = false,
 ) {

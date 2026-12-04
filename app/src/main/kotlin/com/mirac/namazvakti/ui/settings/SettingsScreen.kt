@@ -40,38 +40,34 @@ import com.mirac.namazvakti.ui.common.SwitchRow
 import com.mirac.namazvakti.ui.common.prayerLabel
 import com.mirac.namazvakti.ui.common.timeLabel
 
-/** Index of the adjustments header in the list, for the home screen's accuracy shortcut. */
-const val ADJUSTMENTS_ITEM_INDEX = 6
-
 @Composable
 fun SettingsScreen(
     vm: SettingsViewModel,
     settings: Settings,
-    scrollToAdjustments: Boolean,
     onBack: () -> Unit,
     onOpenLocation: () -> Unit,
     onOpenReliability: () -> Unit,
     onOpenAbout: () -> Unit,
 ) {
     val context = LocalContext.current
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = if (scrollToAdjustments) ADJUSTMENTS_ITEM_INDEX else 0)
+    val listState = rememberLazyListState()
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding), state = listState) {
-            locationSection(settings, onOpenLocation) // items 0..1
-            calculationSection(vm, settings) // items 2..5
-            adjustmentsSection(vm, settings) // header is item 6
+            locationSection(settings, onOpenLocation)
+            themeSection(vm, settings)
+            calculationSection(vm, settings)
+            adjustmentsSection(vm, settings)
             remindersSection(vm, settings, context)
             item {
                 SectionHeader(stringResource(R.string.section_status_bar))
                 SwitchRow(
                     stringResource(R.string.countdown_setting),
                     settings.countdownEnabled,
-                    stringResource(R.string.countdown_setting_desc),
                 ) { on -> vm.update { it.copy(countdownEnabled = on, countdownHiddenUntil = 0L) } }
             }
             item {
                 SectionHeader(stringResource(R.string.section_reliability))
-                ClickRow(stringResource(R.string.reliability_title), stringResource(R.string.reliability_desc), onOpenReliability)
+                ClickRow(stringResource(R.string.reliability_title), onClick = onOpenReliability)
             }
             appearanceSection(vm, settings, context)
             item {
@@ -93,6 +89,14 @@ private fun LazyListScope.locationSection(settings: Settings, onOpenLocation: ()
             null -> ""
         }
         ClickRow(stringResource(R.string.location_change), listOfNotNull(loc?.label, mode).joinToString(" · "), onOpenLocation)
+    }
+}
+
+private fun LazyListScope.themeSection(vm: SettingsViewModel, settings: Settings) {
+    item {
+        SectionHeader(stringResource(R.string.theme))
+        ThemeModePicker(settings.theme) { t -> vm.update { it.copy(theme = t) } }
+        PalettePicker(settings.palette) { p -> vm.update { it.copy(palette = p) } }
     }
 }
 
@@ -137,15 +141,7 @@ private fun LazyListScope.calculationSection(vm: SettingsViewModel, settings: Se
 
 private fun LazyListScope.adjustmentsSection(vm: SettingsViewModel, settings: Settings) {
     item {
-        Column {
-            SectionHeader(stringResource(R.string.section_adjustments))
-            Text(
-                stringResource(R.string.adjustments_desc),
-                Modifier.padding(horizontal = 16.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        SectionHeader(stringResource(R.string.section_adjustments))
     }
     Prayer.entries.forEach { p ->
         item {
@@ -203,7 +199,7 @@ private fun LazyListScope.remindersSection(vm: SettingsViewModel, settings: Sett
             SwitchRow(stringResource(R.string.at_time_notification), r.atTimeEnabled) { on ->
                 vm.updateReminder(p) { it.copy(atTimeEnabled = on) }
             }
-            ClickRow(stringResource(R.string.notification_sound), stringResource(R.string.notification_sound_desc)) {
+            ClickRow(stringResource(R.string.notification_sound)) {
                 openChannelSettings(context, NotificationChannels.adhan(p))
             }
         }
@@ -218,17 +214,8 @@ private fun LazyListScope.appearanceSection(vm: SettingsViewModel, settings: Set
             listOf(true to stringResource(R.string.clock_24h), false to stringResource(R.string.clock_12h)),
             settings.use24h,
         ) { v -> vm.update { it.copy(use24h = v) } }
-        ChoiceRow(
-            stringResource(R.string.theme),
-            listOf(
-                ThemeMode.SYSTEM to stringResource(R.string.theme_system),
-                ThemeMode.LIGHT to stringResource(R.string.theme_light),
-                ThemeMode.DARK to stringResource(R.string.theme_dark),
-            ),
-            settings.theme,
-        ) { t -> vm.update { it.copy(theme = t) } }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ClickRow(stringResource(R.string.language), stringResource(R.string.language_desc)) {
+            ClickRow(stringResource(R.string.language)) {
                 val intent = Intent(AndroidSettings.ACTION_APP_LOCALE_SETTINGS)
                     .setData(Uri.fromParts("package", context.packageName, null))
                 context.startActivity(intent)

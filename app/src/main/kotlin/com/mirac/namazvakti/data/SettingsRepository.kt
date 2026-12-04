@@ -71,6 +71,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             countdownHiddenUntil = p[K.HIDDEN_UNTIL] ?: 0L,
             use24h = p[K.USE_24H] ?: true,
             theme = enumOr(p[K.THEME], ThemeMode.SYSTEM),
+            palette = enumOr(p[K.PALETTE], ColorPalette.TEAL),
             locationPermissionAsked = p[K.PERM_ASKED] ?: false,
             notificationPermissionAsked = p[K.NOTIF_ASKED] ?: false,
         )
@@ -103,6 +104,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[K.HIDDEN_UNTIL] = s.countdownHiddenUntil
         p[K.USE_24H] = s.use24h
         p[K.THEME] = s.theme.name
+        p[K.PALETTE] = s.palette.name
         p[K.PERM_ASKED] = s.locationPermissionAsked
         p[K.NOTIF_ASKED] = s.notificationPermissionAsked
     }
@@ -124,6 +126,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val HIDDEN_UNTIL = longPreferencesKey("countdown_hidden_until")
         val USE_24H = booleanPreferencesKey("use_24h")
         val THEME = stringPreferencesKey("theme")
+        val PALETTE = stringPreferencesKey("palette")
         val PERM_ASKED = booleanPreferencesKey("loc_perm_asked")
         val NOTIF_ASKED = booleanPreferencesKey("notif_perm_asked")
         fun adjust(p: Prayer) = intPreferencesKey("adjust_${p.key}")

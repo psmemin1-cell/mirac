@@ -3,15 +3,21 @@ package com.mirac.namazvakti.notify
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import com.mirac.namazvakti.R
 import com.mirac.namazvakti.data.Settings
 import com.mirac.namazvakti.domain.NextPrayer
 import com.mirac.namazvakti.domain.Prayer
 import com.mirac.namazvakti.domain.PrayerSchedule
 import com.mirac.namazvakti.schedule.AlarmReceiver
+import com.mirac.namazvakti.ui.common.Format
 import com.mirac.namazvakti.ui.common.timeLabel
+import com.mirac.namazvakti.ui.theme.Palettes
+import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
@@ -19,13 +25,17 @@ import kotlin.time.Instant
 data class CountdownTick(val prayer: Prayer, val at: Instant, val minutesShown: Int?)
 
 /**
- * The persistent "time to next prayer" notification. Deliberately not a foreground service
- * (Android 14+ requires an FGS type and none fits a countdown).
+ * The persistent "time to next prayer" notification, public on the lock screen. Deliberately not
+ * a foreground service (Android 14+ requires an FGS type and none fits a countdown).
  *
- * The shade text is a system-drawn chronometer, so it ticks by itself. Only the small status-bar
- * icon needs our help: inside the last [DIGIT_WINDOW_MIN] minutes we draw the number into the
+ * Android 16+: a Live Update (promoted ongoing notification with ProgressStyle): the system
+ * shows a countdown chip in the status bar and keeps it prominent on the lock screen.
+ * Older versions: a custom layout whose largest element is the remaining time, with a progress
+ * bar through the current period and the day's times when expanded.
+ *
+ * Remaining time is drawn by a system chronometer, so it ticks by itself. Only the small
+ * status-bar icon needs help: in the last [DIGIT_WINDOW_MIN] minutes we draw the number into the
  * icon and ask for a wake-up at the next minute boundary (a chained exact alarm, not a timer).
- * Outside that window the icon is static and the only alarm is the one that starts the chain.
  */
 class OngoingCountdown(
     private val context: Context,
@@ -42,15 +52,14 @@ class OngoingCountdown(
             // Wake up when "Hide today" expires so the countdown returns without user action.
             return CountdownTick(Prayer.FAJR, Instant.fromEpochMilliseconds(s.countdownHiddenUntil), null)
         }
-        val next = schedule.next(now)
-        val minutes = next.minutesLeft(now)
+        val snap = PrayerSnapshot.of(schedule, now, s.location?.label.orEmpty())
+        val minutes = snap.next.minutesLeft(now)
         val digit = minutes.takeIf { it in 1..DIGIT_WINDOW_MIN }
-        if (!context.canPostNotifications()) {
-            // Nothing to draw, but keep the chain armed so it resumes when permission is granted.
-            return nextWake(next, now, digit)
+        if (context.canPostNotifications()) {
+            context.postSafely(NOTIFICATION_ID, build(s, snap, digit))
         }
-        context.postSafely(NOTIFICATION_ID, build(next, digit))
-        return nextWake(next, now, digit)
+        // Without permission nothing is drawn, but the chain stays armed so it resumes when granted.
+        return nextWake(snap.next, now, digit)
     }
 
     fun cancel() {
@@ -68,8 +77,12 @@ class OngoingCountdown(
         return CountdownTick(next.prayer, minOf(at, next.at), digit)
     }
 
-    private fun build(next: NextPrayer, digit: Int?): NotificationCompat.Builder {
-        val name = context.getString(next.prayer.timeLabel())
+    private fun build(s: Settings, snap: PrayerSnapshot, digit: Int?): NotificationCompat.Builder {
+        val tones = Palettes.tones(s.palette, context.isSystemDark())
+        val title = context.getString(R.string.countdown_title, context.getString(snap.next.prayer.timeLabel()))
+        val sub = listOf(Format.time(snap.next.at, snap.day.timeZone, s.use24h), snap.place)
+            .filter { it.isNotBlank() }
+            .joinToString(" · ")
         val hide = PendingIntent.getBroadcast(
             context,
             HIDE_REQUEST,
@@ -77,21 +90,66 @@ class OngoingCountdown(
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val builder = NotificationCompat.Builder(context, NotificationChannels.COUNTDOWN)
-            .setContentTitle(context.getString(R.string.countdown_title, name))
+            .setContentTitle(title)
+            .setContentText(sub)
             .setOngoing(true)
             .setSilent(true)
             .setOnlyAlertOnce(true)
-            .setShowWhen(false)
             .setLocalOnly(true)
+            .setShowWhen(true)
             .setUsesChronometer(true)
             .setChronometerCountDown(true)
-            .setWhen(next.at.toEpochMilliseconds())
+            .setWhen(snap.next.at.toEpochMilliseconds())
+            .setColor(tones.primary)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(context.openAppIntent())
             .addAction(0, context.getString(R.string.countdown_hide_today), hide)
         if (digit != null) builder.setSmallIcon(icons.icon(digit)) else builder.setSmallIcon(R.drawable.ic_stat_crescent)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+            val total = (snap.next.at - snap.previous.at).inWholeMinutes.toInt().coerceAtLeast(1)
+            val done = (snap.now - snap.previous.at).inWholeMinutes.toInt().coerceIn(0, total)
+            builder
+                .setRequestPromotedOngoing(true)
+                .setStyle(
+                    NotificationCompat.ProgressStyle()
+                        .setStyledByProgress(false)
+                        .addProgressSegment(NotificationCompat.ProgressStyle.Segment(total).setColor(tones.primary))
+                        .setProgress(done)
+                        .setProgressTrackerIcon(IconCompat.createWithResource(context, R.drawable.ic_stat_crescent)),
+                )
+        } else {
+            builder
+                .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+                .setCustomContentView(collapsed(snap, tones.primary, title, sub))
+                .setCustomBigContentView(expanded(s, snap, title, sub))
+        }
         return builder
+    }
+
+    private fun collapsed(snap: PrayerSnapshot, accent: Int, title: String, sub: String) =
+        RemoteViews(context.packageName, R.layout.notif_countdown).apply {
+            countdown(R.id.n_chrono, snap.now, snap.next.at)
+            setTextColor(R.id.n_chrono, accent)
+            setTextViewText(R.id.n_label, title)
+            setTextViewText(R.id.n_sub, sub)
+        }
+
+    private fun expanded(s: Settings, snap: PrayerSnapshot, title: String, sub: String): RemoteViews {
+        val tones = Palettes.tones(s.palette, context.isSystemDark())
+        return RemoteViews(context.packageName, R.layout.notif_countdown_big).apply {
+            countdown(R.id.n_chrono, snap.now, snap.next.at)
+            setTextColor(R.id.n_chrono, tones.primary)
+            setTextViewText(R.id.n_label, title.uppercase(Locale.getDefault()))
+            setTextViewText(R.id.n_sub, sub)
+            setProgressBar(R.id.n_progress, PROGRESS_MAX, (snap.progress * PROGRESS_MAX).toInt(), false)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                setColorStateList(R.id.n_progress, "setProgressTintList", android.content.res.ColorStateList.valueOf(tones.primary))
+            }
+            fillTimes(context, TimeCellIds.NOTIFICATION, snap, tones, s.use24h)
+        }
     }
 
     companion object {
@@ -99,5 +157,6 @@ class OngoingCountdown(
         const val DIGIT_WINDOW_MIN = 59
         private const val MINUTE_MS = 60_000L
         private const val HIDE_REQUEST = 200
+        private const val PROGRESS_MAX = 1000
     }
 }

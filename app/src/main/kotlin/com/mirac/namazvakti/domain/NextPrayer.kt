@@ -44,6 +44,14 @@ class PrayerSchedule(
         Prayer.entries.firstOrNull { day[it] > now }?.let { NextPrayer(it, day[it]) }
     }
 
+    /** The latest displayed time at or before [now]: where the current period started. */
+    fun previous(now: Instant): NextPrayer {
+        val today = localDate(now)
+        return listOf(day(today.minus(DatePeriod(days = 1))), day(today))
+            .flatMap { d -> Prayer.entries.map { NextPrayer(it, d[it]) } }
+            .last { it.at <= now }
+    }
+
     /** Of yesterday's, today's and tomorrow's [prayer] (minus [offset]), the one nearest [now]. */
     fun closestOccurrence(prayer: Prayer, now: Instant, offset: Duration = Duration.ZERO): Instant {
         val yesterday = localDate(now).minus(DatePeriod(days = 1))
