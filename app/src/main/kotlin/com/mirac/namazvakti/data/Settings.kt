@@ -44,6 +44,7 @@ data class Settings(
     val countdownEnabled: Boolean = true,
     /** Epoch millis; "Hide today" sets it to the next İmsak. Kept < 48 h ahead by construction. */
     val countdownHiddenUntil: Long = 0L,
+    val countdownStyle: CountdownStyle = CountdownStyle.LARGE,
     val use24h: Boolean = true,
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val palette: ColorPalette = ColorPalette.TEAL,
@@ -65,3 +66,10 @@ data class Settings(
         const val PRE_MINUTES_STEP = 5
     }
 }
+
+/**
+ * How the countdown notification looks. [LARGE] is our own layout with the remaining time as its
+ * biggest element. [LIVE] is Android 16's Live Update (status-bar chip); the system draws it, so
+ * custom layouts are not allowed there and the time is shown smaller.
+ */
+enum class CountdownStyle { LARGE, LIVE }

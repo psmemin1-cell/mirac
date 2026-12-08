@@ -9,7 +9,7 @@ Altta iki sekme var: **Namaz Vakti** ve **Kur'an-ı Kerim**; seçilen sekme bir 
 - İkindi varsayılanı Türkiye Diyanet takvimiyle aynı (asr-ı evvel); asr-ı sani (Hanefi) ayarlardan seçilebilir.
 - Ana ekran: teal başlık, miladi/hicri tarih, büyük saat, VAKİT/SAAT tablosu (içinde bulunulan vakit vurgulu), saniyeli geri sayım.
 - Durum çubuğunda son 59 dakikada kalan dakika rakam olarak görünür.
-- Kilit ekranında ve bildirimde büyük geri sayım; Android 16+ cihazlarda Live Update (durum çubuğu çipi).
+- Kilit ekranında ve bildirimde büyük geri sayım (süre en büyük öğe); Android 16+ cihazlarda isteğe bağlı Live Update (durum çubuğu çipi).
 - Ana ekran widget'ı (4×2 tam, küçük boyutta yalnızca geri sayım); destekleyen cihazlarda kilit ekranına da eklenir.
 - Tema: Sistem/Açık/Koyu ve 8 renk paleti.
 - Ayarlar → Hakkında: sürüm, özellikler, gizlilik ve lisanslar.

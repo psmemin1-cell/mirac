@@ -18,6 +18,7 @@ class SettingsRepositoryTest {
         assertEquals(false, s.reminder(Prayer.SUNRISE).atTimeEnabled)
         assertEquals(15, s.preMinutes(Prayer.DHUHR))
         assertEquals(true, s.countdownEnabled)
+        assertEquals(CountdownStyle.LARGE, s.countdownStyle)
         assertEquals(null, s.location)
     }
 
@@ -33,10 +34,12 @@ class SettingsRepositoryTest {
                 reminders = mapOf(Prayer.ASR to ReminderConfig(preEnabled = true, atTimeEnabled = false, preMinutesOverride = 0)),
                 use24h = false,
                 theme = ThemeMode.DARK,
+                countdownStyle = CountdownStyle.LIVE,
             )
         }
         val s = repo.current()
         assertEquals(loc, s.location)
+        assertEquals(CountdownStyle.LIVE, s.countdownStyle)
         assertEquals(CalcMethod.MWL, s.calculation.method)
         assertEquals(-4, s.calculation.adjustment(Prayer.ISHA))
         assertEquals(0, s.preMinutes(Prayer.ASR))

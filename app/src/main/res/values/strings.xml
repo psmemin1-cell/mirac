@@ -253,4 +253,7 @@
     <string name="delete">Sil</string>
     <string name="edit">Düzenle</string>
     <string name="go">Git</string>
+    <string name="countdown_style">Bildirim görünümü</string>
+    <string name="countdown_style_large">Büyük sayaç</string>
+    <string name="countdown_style_live">Canlı güncelleme (durum çubuğu)</string>
 </resources>

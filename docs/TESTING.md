@@ -114,6 +114,14 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 9. Hatim menüsü: Düzenle / Tamamlandı / Yeniden başlat / Sil. Silinen hatmin kayıtları tarihçede "Serbest okuma" olarak kalıyor mu?
 10. Koyu tema ve farklı paletlerde okuyucu okunaklı mı? Uçak modunda her şey çalışıyor mu?
 
+### 1.6.0 elle kontrol (geri sayım bildirimi)
+
+1. Kilit ekranında bildirimde en büyük öğe kalan süre mi (saniyeler akıyor mu), yanında vakit adı ve "saat · şehir" var mı? Büyük ilerleme çubuğu artık yok mu?
+2. Bildirimi genişletince: 48 sp süre, sağda hedef saat ve şehir, ince ilerleme çizgisi, altı vakit (sıradaki vurgulu) görünüyor mu? Başlık satırında ikinci, küçük bir sayaç çıkmıyor mu?
+3. Açık/koyu sistem temasında ve farklı paletlerde renkler okunaklı mı?
+4. Android 16+: Ayarlar → Geri sayım → "Bildirim görünümü: Canlı güncelleme" seçilince durum çubuğunda sayaç çipi çıkıyor mu, "Büyük sayaç"a dönünce özel görünüm geri geliyor mu? Android 15 ve altında bu seçenek gizli mi?
+5. "Bugün gizle" hâlâ çalışıyor mu?
+
 ### 1.5.0 elle kontrol (okuyucu görünümü)
 
 1. Okuyucuda üst çubuktaki "Aa" düğmesi "Görünüm" panelini açıyor mu?

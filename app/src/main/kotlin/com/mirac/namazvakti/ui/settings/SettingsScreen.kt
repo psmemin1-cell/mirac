@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mirac.namazvakti.R
+import com.mirac.namazvakti.data.CountdownStyle
 import com.mirac.namazvakti.data.LocationMode
 import com.mirac.namazvakti.data.Settings
 import com.mirac.namazvakti.data.ThemeMode
@@ -64,6 +65,16 @@ fun SettingsScreen(
                     stringResource(R.string.countdown_setting),
                     settings.countdownEnabled,
                 ) { on -> vm.update { it.copy(countdownEnabled = on, countdownHiddenUntil = 0L) } }
+                if (settings.countdownEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                    ChoiceRow(
+                        stringResource(R.string.countdown_style),
+                        listOf(
+                            CountdownStyle.LARGE to stringResource(R.string.countdown_style_large),
+                            CountdownStyle.LIVE to stringResource(R.string.countdown_style_live),
+                        ),
+                        settings.countdownStyle,
+                    ) { v -> vm.update { it.copy(countdownStyle = v) } }
+                }
             }
             item {
                 SectionHeader(stringResource(R.string.section_reliability))

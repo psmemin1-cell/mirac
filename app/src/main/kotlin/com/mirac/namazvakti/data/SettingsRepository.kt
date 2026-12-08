@@ -69,6 +69,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             reminders = reminders,
             countdownEnabled = p[K.COUNTDOWN] ?: true,
             countdownHiddenUntil = p[K.HIDDEN_UNTIL] ?: 0L,
+            countdownStyle = enumOr(p[K.COUNTDOWN_STYLE], CountdownStyle.LARGE),
             use24h = p[K.USE_24H] ?: true,
             theme = enumOr(p[K.THEME], ThemeMode.SYSTEM),
             palette = enumOr(p[K.PALETTE], ColorPalette.TEAL),
@@ -102,6 +103,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         }
         p[K.COUNTDOWN] = s.countdownEnabled
         p[K.HIDDEN_UNTIL] = s.countdownHiddenUntil
+        p[K.COUNTDOWN_STYLE] = s.countdownStyle.name
         p[K.USE_24H] = s.use24h
         p[K.THEME] = s.theme.name
         p[K.PALETTE] = s.palette.name
@@ -124,6 +126,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val DEFAULT_PRE = intPreferencesKey("pre_default_min")
         val COUNTDOWN = booleanPreferencesKey("countdown_enabled")
         val HIDDEN_UNTIL = longPreferencesKey("countdown_hidden_until")
+        val COUNTDOWN_STYLE = stringPreferencesKey("countdown_style")
         val USE_24H = booleanPreferencesKey("use_24h")
         val THEME = stringPreferencesKey("theme")
         val PALETTE = stringPreferencesKey("palette")

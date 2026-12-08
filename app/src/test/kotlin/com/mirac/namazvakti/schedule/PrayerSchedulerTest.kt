@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.mirac.namazvakti.FakeClock
 import com.mirac.namazvakti.RecordingAlarms
+import com.mirac.namazvakti.data.CountdownStyle
 import com.mirac.namazvakti.data.LocationMode
 import com.mirac.namazvakti.data.SavedLocation
 import com.mirac.namazvakti.data.SettingsRepository
@@ -166,6 +167,26 @@ class PrayerSchedulerTest {
         assertNull(plan.countdownMinutes)
         assertTrue(Prayer.entries.none { AlarmIds.code(it, AlarmIds.TYPE_TICK) in alarms.armed })
         assertTrue(shadowOf(nm).allNotifications.none { it.channelId == NotificationChannels.COUNTDOWN })
+    }
+
+    @Test
+    fun `countdown leads with a large chronometer and live style drops the custom views`() = runBlocking {
+        clock.current = day[Prayer.DHUHR] - 10.minutes
+        reschedule()
+        val large = shadowOf(nm).allNotifications.single { it.channelId == NotificationChannels.COUNTDOWN }
+        // Both layouts inflate (catches RemoteViews calls a view does not support).
+        val parent = android.widget.FrameLayout(context)
+        large.contentView.apply(context, parent)
+        large.bigContentView.apply(context, parent)
+        assertFalse(large.extras.getBoolean(android.app.Notification.EXTRA_SHOW_CHRONOMETER))
+
+        settings.update { it.copy(countdownStyle = CountdownStyle.LIVE) }
+        reschedule()
+        val live = shadowOf(nm).allNotifications.single { it.channelId == NotificationChannels.COUNTDOWN }
+        // Robolectric runs SDK 36 (Android 16): promoted, system template, no ProgressStyle.
+        assertNull(live.contentView)
+        assertTrue(live.extras.getBoolean(android.app.Notification.EXTRA_SHOW_CHRONOMETER))
+        assertNull(live.extras.getString(android.app.Notification.EXTRA_TEMPLATE))
     }
 
     @Test

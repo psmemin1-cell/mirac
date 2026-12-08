@@ -250,4 +250,7 @@
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
     <string name="go">Go</string>
+    <string name="countdown_style">Notification look</string>
+    <string name="countdown_style_large">Large countdown</string>
+    <string name="countdown_style_live">Live Update (status bar)</string>
 </resources>

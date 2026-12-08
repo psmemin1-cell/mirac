@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Expanded countdown: big remaining time, progress through the current period, today's times. -->
+<!-- Expanded countdown: a large remaining time with the target time beside it, a hairline of
+     progress through the current period, then today's times. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,18 +8,20 @@
 
     <TextView
         android:id="@+id/n_label"
-        style="@style/TextAppearance.Compat.Notification.Title"
+        style="@style/TextAppearance.Compat.Notification"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.12"
+        android:letterSpacing="0.14"
         android:maxLines="1"
+        android:textSize="11sp"
         android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="bottom"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <Chronometer
@@ -26,27 +29,46 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-black"
+            android:fontFeatureSettings="tnum"
             android:includeFontPadding="false"
-            android:textSize="40sp" />
+            android:maxLines="1"
+            android:textSize="48sp" />
 
-        <TextView
-            android:id="@+id/n_sub"
-            style="@style/TextAppearance.Compat.Notification"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:layout_marginBottom="4dp"
             android:layout_weight="1"
             android:gravity="end"
-            android:maxLines="1" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/n_target"
+                style="@style/TextAppearance.Compat.Notification.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/n_sub"
+                style="@style/TextAppearance.Compat.Notification"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1" />
+        </LinearLayout>
     </LinearLayout>
 
     <ProgressBar
         android:id="@+id/n_progress"
         style="@android:style/Widget.Material.ProgressBar.Horizontal"
         android:layout_width="match_parent"
-        android:layout_height="8dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="12dp"
         android:max="1000" />
 
     <LinearLayout

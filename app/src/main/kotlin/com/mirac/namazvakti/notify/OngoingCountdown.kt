@@ -3,12 +3,14 @@ package com.mirac.namazvakti.notify
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Build
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.graphics.drawable.IconCompat
 import com.mirac.namazvakti.R
+import com.mirac.namazvakti.data.CountdownStyle
 import com.mirac.namazvakti.data.Settings
 import com.mirac.namazvakti.domain.NextPrayer
 import com.mirac.namazvakti.domain.Prayer
@@ -17,6 +19,7 @@ import com.mirac.namazvakti.schedule.AlarmReceiver
 import com.mirac.namazvakti.ui.common.Format
 import com.mirac.namazvakti.ui.common.timeLabel
 import com.mirac.namazvakti.ui.theme.Palettes
+import com.mirac.namazvakti.ui.theme.Tones
 import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -28,10 +31,10 @@ data class CountdownTick(val prayer: Prayer, val at: Instant, val minutesShown: 
  * The persistent "time to next prayer" notification, public on the lock screen. Deliberately not
  * a foreground service (Android 14+ requires an FGS type and none fits a countdown).
  *
- * Android 16+: a Live Update (promoted ongoing notification with ProgressStyle): the system
- * shows a countdown chip in the status bar and keeps it prominent on the lock screen.
- * Older versions: a custom layout whose largest element is the remaining time, with a progress
- * bar through the current period and the day's times when expanded.
+ * By default a custom layout whose largest element is the remaining time (also on the lock
+ * screen), with the target time, a hairline of progress through the current period and the
+ * day's times when expanded. On Android 16+ the user may choose a Live Update instead (promoted
+ * ongoing notification, status-bar chip); custom layouts disqualify promotion, so it is plain.
  *
  * Remaining time is drawn by a system chronometer, so it ticks by itself. Only the small
  * status-bar icon needs help: in the last [DIGIT_WINDOW_MIN] minutes we draw the number into the
@@ -80,9 +83,8 @@ class OngoingCountdown(
     private fun build(s: Settings, snap: PrayerSnapshot, digit: Int?): NotificationCompat.Builder {
         val tones = Palettes.tones(s.palette, context.isSystemDark())
         val title = context.getString(R.string.countdown_title, context.getString(snap.next.prayer.timeLabel()))
-        val sub = listOf(Format.time(snap.next.at, snap.day.timeZone, s.use24h), snap.place)
-            .filter { it.isNotBlank() }
-            .joinToString(" · ")
+        val time = Format.time(snap.next.at, snap.day.timeZone, s.use24h)
+        val sub = listOf(time, snap.place).filter { it.isNotBlank() }.joinToString(" · ")
         val hide = PendingIntent.getBroadcast(
             context,
             HIDE_REQUEST,
@@ -96,9 +98,6 @@ class OngoingCountdown(
             .setSilent(true)
             .setOnlyAlertOnce(true)
             .setLocalOnly(true)
-            .setShowWhen(true)
-            .setUsesChronometer(true)
-            .setChronometerCountDown(true)
             .setWhen(snap.next.at.toEpochMilliseconds())
             .setColor(tones.primary)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -108,49 +107,49 @@ class OngoingCountdown(
             .addAction(0, context.getString(R.string.countdown_hide_today), hide)
         if (digit != null) builder.setSmallIcon(icons.icon(digit)) else builder.setSmallIcon(R.drawable.ic_stat_crescent)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
-            val total = (snap.next.at - snap.previous.at).inWholeMinutes.toInt().coerceAtLeast(1)
-            val done = (snap.now - snap.previous.at).inWholeMinutes.toInt().coerceIn(0, total)
+        if (s.countdownStyle == CountdownStyle.LIVE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+            // Live Update: the system draws it and shows the chronometer as a status-bar chip.
+            // No ProgressStyle: its full-width bar outweighed the remaining time on the lock screen.
             builder
+                .setShowWhen(true)
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
                 .setRequestPromotedOngoing(true)
-                .setStyle(
-                    NotificationCompat.ProgressStyle()
-                        .setStyledByProgress(false)
-                        .addProgressSegment(NotificationCompat.ProgressStyle.Segment(total).setColor(tones.primary))
-                        .setProgress(done)
-                        .setProgressTrackerIcon(IconCompat.createWithResource(context, R.drawable.ic_stat_crescent)),
-                )
         } else {
+            // Our own big chronometer replaces the small one the header would otherwise repeat.
             builder
+                .setShowWhen(false)
                 .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-                .setCustomContentView(collapsed(snap, tones.primary, title, sub))
-                .setCustomBigContentView(expanded(s, snap, title, sub))
+                .setCustomContentView(collapsed(snap, tones, title, sub))
+                .setCustomBigContentView(expanded(s, snap, tones, title, time))
         }
         return builder
     }
 
-    private fun collapsed(snap: PrayerSnapshot, accent: Int, title: String, sub: String) =
+    private fun collapsed(snap: PrayerSnapshot, tones: Tones, title: String, sub: String) =
         RemoteViews(context.packageName, R.layout.notif_countdown).apply {
             countdown(R.id.n_chrono, snap.now, snap.next.at)
-            setTextColor(R.id.n_chrono, accent)
+            setTextColor(R.id.n_chrono, tones.primary)
+            setInt(R.id.n_rule, "setColorFilter", tones.primary)
             setTextViewText(R.id.n_label, title)
             setTextViewText(R.id.n_sub, sub)
         }
 
-    private fun expanded(s: Settings, snap: PrayerSnapshot, title: String, sub: String): RemoteViews {
-        val tones = Palettes.tones(s.palette, context.isSystemDark())
-        return RemoteViews(context.packageName, R.layout.notif_countdown_big).apply {
+    private fun expanded(s: Settings, snap: PrayerSnapshot, tones: Tones, title: String, time: String) =
+        RemoteViews(context.packageName, R.layout.notif_countdown_big).apply {
             countdown(R.id.n_chrono, snap.now, snap.next.at)
             setTextColor(R.id.n_chrono, tones.primary)
             setTextViewText(R.id.n_label, title.uppercase(Locale.getDefault()))
-            setTextViewText(R.id.n_sub, sub)
+            setTextColor(R.id.n_label, tones.primary)
+            setTextViewText(R.id.n_target, time)
+            setTextViewText(R.id.n_sub, snap.place)
+            setViewVisibility(R.id.n_sub, if (snap.place.isBlank()) View.GONE else View.VISIBLE)
             setProgressBar(R.id.n_progress, PROGRESS_MAX, (snap.progress * PROGRESS_MAX).toInt(), false)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setColorStateList(R.id.n_progress, "setProgressTintList", android.content.res.ColorStateList.valueOf(tones.primary))
+                setColorStateList(R.id.n_progress, "setProgressTintList", ColorStateList.valueOf(tones.primary))
             }
             fillTimes(context, TimeCellIds.NOTIFICATION, snap, tones, s.use24h)
         }
-    }
 
     companion object {
         const val NOTIFICATION_ID = 1

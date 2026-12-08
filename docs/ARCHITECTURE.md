@@ -52,12 +52,16 @@ Geç teslim edilen alarm (cihaz kapalıydı, Doze erteledi) 15 dakikadan fazla g
 
 - Foreground service yok. `ongoing_countdown_v2` kanalında (IMPORTANCE_DEFAULT, sessiz, kilit ekranında
   `VISIBILITY_PUBLIC`) `setOngoing/ setSilent/ setLocalOnly` bildirim. v1 kanalı (LOW) açılışta silinir.
-- `setUsesChronometer(true) + setChronometerCountDown(true) + setWhen(vakit)`: saniyeli geri sayımı sistem çizer.
-- **Android 16+**: Live Update — `setRequestPromotedOngoing(true)` + `ProgressStyle` (önceki vakitten sıradakine
-  ilerleme çubuğu, hilal izleyici ikon). Sistem durum çubuğunda geri sayım çipi gösterir ve kilit ekranında üstte
-  tutar. `POST_PROMOTED_NOTIFICATIONS` normal izindir; kullanıcı kapatırsa aynı bildirim normal ProgressStyle olarak kalır.
-- **Android 8–15**: `DecoratedCustomViewStyle` + özel RemoteViews. Kapalı halde en büyük öğe kalan süre (28 sp),
-  açık halde 40 sp süre, vakit ilerleme çubuğu ve günün altı vakti (sıradaki vurgulu).
+- **Varsayılan ("Büyük sayaç", tüm sürümler)**: `DecoratedCustomViewStyle` + özel RemoteViews; saniyeli geri
+  sayımı RemoteViews içindeki `Chronometer` (geri sayım modu) çizer. Kapalı halde (kilit ekranında da görünen)
+  en büyük öğe kalan süre (32 sp, `tnum`), yanında ince renkli çizgi, vakit adı ve "saat · şehir". Açık halde 48 sp
+  süre + sağda hedef saat ve şehir, 3 dp ilerleme çizgisi ve günün altı vakti. Başlıktaki küçük kronometre
+  (`setShowWhen(false)`) tekrar etmesin diye kapalıdır.
+- **Android 16+ "Canlı güncelleme" (ayardan seçilir)**: `setRequestPromotedOngoing(true)` +
+  `setUsesChronometer/ setChronometerCountDown/ setWhen(vakit)`, stil yok. Sistem durum çubuğunda geri sayım çipi
+  gösterir. Özel görünüm promotion'ı engellediği için bu mod sistem şablonundadır. 1.6.0'dan önce burada
+  `ProgressStyle` vardı; tam genişlik çubuk kilit ekranında kalan süreden baskın olduğu için kaldırıldı.
+  `POST_PROMOTED_NOTIFICATIONS` normal izindir.
 - Renkler seçilen paletten, sistem gece moduna göre (`Palettes.tones`).
 - Kalan süre `ceil(dakika)`. **≤ 59** ise `CountdownIconFactory` rakamı 24 dp ARGB_8888 bitmap'e beyaz çizer (sistem alfa kanalından boyar),
   `LruCache(60)`'da tutar ve bir sonraki dakika sınırına (saniye = 0) tek bir exact alarm kurulur → zincir.
