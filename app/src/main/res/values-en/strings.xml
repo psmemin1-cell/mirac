@@ -126,7 +126,7 @@
     <string name="about_title">About</string>
     <string name="about_row_desc">Version %1$s</string>
     <string name="about_version">Version %1$s (%2$d)</string>
-    <string name="about_tagline">Prayer times with no ads, no account and no internet. One job: show the times correctly and remind on time.</string>
+    <string name="about_tagline">Prayer times and the Holy Quran with no ads, no account and no internet. One job: show the times correctly and remind on time.</string>
     <string name="about_features">Features</string>
     <string-array name="about_feature_list">
         <item>Six times: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha; the Fajr prayer is shown with its start and end</item>
@@ -140,6 +140,9 @@
         <item>Use with location or pick a city without any permission; 81 provinces, districts and world cities</item>
         <item>Reminders re-arm themselves after reboot, clock or time zone changes</item>
         <item>Hijri date, light/dark theme and 8 color palettes, 12/24-hour clock, Turkish and English</item>
+        <item>Holy Quran: reader in the 604-page Medina mushaf layout, with the Diyanet Turkish translation for every page</item>
+        <item>Bookmark at the page\'s top-right or at the end of an ayah; several khatms tracked separately by color and label</item>
+        <item>Reading time and pages logged; today, last 7 days, this month and total history</item>
         <item>Fully offline; works in airplane mode</item>
     </string-array>
     <string name="about_current_calc">Current calculation</string>
@@ -147,7 +150,7 @@
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_text">The app has no internet permission. It contains no ads, analytics or crash-reporting libraries and needs no account. Your location is stored on this device only and is not backed up.</string>
     <string name="about_sources">Sources and licenses</string>
-    <string name="about_sources_text">Prayer time calculation: Adhan (batoulapps, MIT). City coordinates: GeoNames (CC BY 4.0). Province and district names: memleketim-tr-cities (MIT). UI: Jetpack Compose and AndroidX (Apache 2.0).</string>
+    <string name="about_sources_text">Prayer time calculation: Adhan (batoulapps, MIT). City coordinates: GeoNames (CC BY 4.0). Province and district names: memleketim-tr-cities (MIT). Quran text: QuranEnc (The Noble Qur\'an Encyclopedia). Turkish translation: Diyanet İşleri Başkanlığı, via Tanzil.net (quran-json, CC BY-SA 4.0). Page and juz boundaries: quran-meta (MIT). Quran font: Amiri Quran (SIL OFL 1.1). UI: Jetpack Compose and AndroidX (Apache 2.0).</string>
     <string name="about_device">Device</string>
     <string name="about_android">Android</string>
     <string name="about_device_model">Model</string>
@@ -166,4 +169,71 @@
     <string name="palette_graphite">Graphite</string>
     <string name="widget_desc">Time left to the next prayer and today\'s times</string>
     <string name="widget_no_location">Tap to choose a location</string>
+    <!-- Quran -->
+    <string name="tab_prayer">Prayer Times</string>
+    <string name="tab_quran">Holy Quran</string>
+    <string name="quran_title">Holy Quran</string>
+    <string name="quran_continue">Continue where I left off</string>
+    <string name="quran_today">Today</string>
+    <string name="quran_week">Last 7 days</string>
+    <string name="quran_month">This month</string>
+    <string name="quran_total">Total</string>
+    <string name="quran_streak">%1$d days in a row</string>
+    <string name="quran_hatims">My khatms</string>
+    <string name="quran_completed_hatims">Completed khatms</string>
+    <string name="quran_no_hatim">No khatm yet. Add one to track several khatms separately.</string>
+    <string name="quran_new_hatim">New khatm</string>
+    <string name="quran_edit_hatim">Edit khatm</string>
+    <string name="quran_hatim_name">Name</string>
+    <string name="quran_hatim_default_name">Khatm %1$d</string>
+    <string name="quran_hatim_label">Label (optional)</string>
+    <string name="quran_hatim_label_hint">e.g. Ramadan, For my mother</string>
+    <string name="quran_hatim_color">Color</string>
+    <string name="quran_hatim_page">Page %1$d / %2$d</string>
+    <string name="quran_hatim_mark">Bookmark: %1$s</string>
+    <string name="quran_hatim_mark_ayah">end of %1$s %2$d</string>
+    <string name="quran_hatim_mark_page">top of page</string>
+    <string name="quran_hatim_done_on">Completed on %1$s</string>
+    <string name="quran_hatim_time">Reading: %1$s</string>
+    <string name="quran_read">Read</string>
+    <string name="quran_mark_complete">Mark as completed</string>
+    <string name="quran_restart">Start again</string>
+    <string name="quran_delete_hatim">Delete khatm</string>
+    <string name="quran_delete_hatim_q">Delete \"%1$s\"? Its reading log stays in the history.</string>
+    <string name="quran_surahs">Surahs</string>
+    <string name="quran_surah_row">%1$d ayahs · page %2$d</string>
+    <string name="quran_page_number">Page (1–604)</string>
+    <string name="quran_history">Reading history</string>
+    <string name="quran_all">All</string>
+    <string name="quran_free_reading">Free reading</string>
+    <string name="quran_no_sessions">No reading logged yet. Time spent in the reader and the pages read are recorded automatically.</string>
+    <string name="quran_session_pages">%1$d pages</string>
+    <string name="quran_session_range">p. %1$d–%2$d</string>
+    <string name="quran_delete_session_q">Delete this reading entry?</string>
+    <string name="quran_last_14">Last 14 days</string>
+    <string name="quran_page">Page %1$d</string>
+    <string name="quran_juz">Juz %1$d</string>
+    <string name="quran_meal">Translation</string>
+    <string name="quran_mushaf">Mushaf</string>
+    <string name="quran_text_size">Text size</string>
+    <string name="quran_bookmark_here">Bookmark here</string>
+    <string name="quran_bookmark_page_for">Bookmark this page</string>
+    <string name="quran_bookmark_set">Bookmark set for %1$s</string>
+    <string name="quran_ayah_title">%1$s %2$d</string>
+    <string name="quran_need_hatim">Create a khatm first to place a bookmark.</string>
+    <string name="quran_create_and_mark">Create khatm and bookmark</string>
+    <string name="quran_session_timer">Reading time %1$s</string>
+    <string name="quran_meal_source">Turkish translation: Diyanet İşleri Başkanlığı</string>
+    <string name="duration_h_m">%1$d h %2$d min</string>
+    <string name="duration_m">%1$d min</string>
+    <string name="duration_s">%1$d s</string>
+    <string name="cd_bookmark">Page bookmark</string>
+    <string name="cd_history">Reading history</string>
+    <string name="cd_more">More</string>
+    <string name="cd_surahs">Surah list</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="go">Go</string>
 </resources>

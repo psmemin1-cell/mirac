@@ -56,7 +56,7 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 5. Kalan süre: 1 saatin altında "47 dakika", üstünde "3 sa 12 dk". Dakika sınırında (saniye 00) değişiyor mu?
 6. Gece 23:58'de uygulamayı açık bırak; 00:00'da tarih/hicri tarih ve liste yeni güne geçmeli.
 7. Sabah namazı kartı: başlıkta "Sabah namazı İmsak – Güneş" aralığı, altında İmsak "Vakit başlar" ve Güneş "Vakit çıkar" satırları var mı? İmsak ile Güneş arasında üstte "Güneş doğuşuna (sabah namazı bitişi)" yazmalı.
-8. Ayarlar > Hakkında: sürüm 1.3.0 (4), özellik listesi ve geçerli hesaplama (asr-ı evvel) görünüyor mu?
+8. Ayarlar > Hakkında: sürüm 1.4.0 (5), özellik listesi ve geçerli hesaplama (asr-ı evvel) görünüyor mu?
 9. Zil ikonuna dokun → Ayarlar > Hatırlatıcılar'da o namazın iki anahtarı da kapanmalı.
 
 ### Bildirimler
@@ -99,3 +99,17 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
    Widget'ı 2×1'e küçült: yalnızca geri sayım kalıyor mu? Vakit girince vurgu ve hedef kendiliğinden değişiyor mu?
 2. Kilit ekranı: geri sayım bildirimi görünüyor mu? Android 16+: durum çubuğunda geri sayım çipi var mı?
 3. Ayarlar > Tema: Sistem/Açık/Koyu ve 8 palet; seçim uygulamaya, widget'a ve bildirime hemen yansıyor mu?
+
+### 1.4.0 elle kontrol (Kur'an-ı Kerim)
+
+1. Alttaki "Namaz Vakti" / "Kur'an-ı Kerim" sekmeleri seçilen ekranı açıyor mu? Uygulamayı kapatıp açınca son sekme geliyor mu?
+   Namaz Vakti sekmesinde geri sayım kutusu alt çubuğun altında kalmadan görünüyor mu?
+2. Yeni hatim: ad, etiket ve renk seç. Kartta renk şeridi, etiket ve %0 ilerleme var mı? İkinci bir hatim ekle.
+3. Oku > sayfayı sağa sürükle: bir sonraki sayfa (sola doğru) geliyor mu? Sure listesinden ve sayfa numarasıyla atlama çalışıyor mu?
+4. Sağ üstteki şeride dokun: "… işareti konuldu" ve şerit hatmin renginde mi? Uzun bas: hatim listesi açılıyor mu?
+5. Ayet sonundaki numaraya dokun: ayetin meali ve hatim listesi geliyor mu? Seçince ayet sonunda renkli şerit çıkıyor mu?
+6. "Meal" düğmesi: sayfa ayet ayet Arapça + Türkçe görünüyor mu? Yazı boyutu düğmesi 4 boyut arasında dönüyor mu?
+7. Okuyucuda 1–2 dk kal, birkaç sayfa çevir, geri çık: Tarihçede süre ve sayfa sayısı doğru mu? Altta canlı sayaç işliyor mu?
+8. Okurken ekran kendiliğinden kapanmıyor mu? Ana ekrana çıkıp 1 dk içinde dönünce kayıt tek oturum olarak birleşiyor mu?
+9. Hatim menüsü: Düzenle / Tamamlandı / Yeniden başlat / Sil. Silinen hatmin kayıtları tarihçede "Serbest okuma" olarak kalıyor mu?
+10. Koyu tema ve farklı paletlerde okuyucu okunaklı mı? Uçak modunda her şey çalışıyor mu?

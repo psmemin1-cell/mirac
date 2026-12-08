@@ -9,7 +9,9 @@ com.mirac.namazvakti/
   domain/    Prayer, CalculationConfig, PrayerTimesCalculator, PrayerDay, PrayerSchedule/NextPrayer, HijriDate
   schedule/  PrayerScheduler, AlarmIds, AlarmReceiver, BootReceiver, RefreshWorker
   notify/    NotificationChannels, ReminderNotifier, OngoingCountdown, CountdownIconFactory
-  ui/        home/, settings/ (Settings + Reliability + About), location/ (LocationSetup + CityPicker), theme/, common/
+  quran/     QuranText + QuranRepository (assets/quran), QuranStore (DataStore "quran"), ReadingTracker, ReadingStats
+  ui/        home/, quran/ (QuranHome, Reader, History, SurahList), settings/ (Settings + Reliability + About),
+             location/ (LocationSetup + CityPicker), theme/, common/
 ```
 
 ## Kurallar
@@ -73,6 +75,20 @@ Geç teslim edilen alarm (cihaz kapalıydı, Doze erteledi) 15 dakikadan fazla g
   vakte `WIDGET_CODE` (98) alarmı kurar; 00:01 yenilemesi ve ekran açılışı da çizer.
 - Android telefonlarda üçüncü taraf kilit ekranı widget'ı yalnızca destekleyen sürüm/cihazlarda yerleştirilebilir
   (Android 16+ tablet "kilit ekranı widget'ları" gibi). Diğer telefonlarda kilit ekranındaki görünüm geri sayım bildirimidir.
+
+## Kur'an-ı Kerim
+
+- **Gezinme:** `MainActivity` kök ekranında iki sekme (Namaz Vakti, Kur'an-ı Kerim); seçili sekme `QuranPrefs.tab`
+  olarak saklanır. Okuyucu, tarihçe ve sure listesi yığına itilen tam ekranlardır (alt çubuk yok).
+- **Metin:** `QuranText` 6236 ayeti, 604 sayfa ve 30 cüz sınırını bellekte tutar (~2,3 MB asset, ilk kullanımda
+  IO iş parçacığında bir kez yüklenir). Sayfa/cüz/sure araması ikili arama.
+- **Kalıcılık:** Hatimler, okuma kayıtları ve okuyucu tercihleri ayrı `quran` DataStore dosyasında JSON dizisi
+  olarak durur; namaz ayarlarına dokunulmadığı için okuma etkinliği alarmları yeniden kurdurmaz.
+- **İşaret:** `Hatim.page` + `Hatim.ayah` (0 = sayfa başı/sağ üst şerit, >0 = o ayetin sonu, global indeks).
+  Hatim için açılan okuyucuda şeride tek dokunuş o hatmi işaretler; uzun basma veya ayet numarası tüm hatimleri listeler.
+- **Süre kaydı:** `ReadingTracker` okuyucu RESUMED iken çalışır. Bir sayfa en az 10 sn kalınca "okundu" sayılır;
+  sayfa başına en çok 15 dk sayılır (açık unutulan ekran); 15 sn altı oturum atılır. Aynı hatme 3 dk içinde dönülürse
+  `QuranStore.addSession` önceki kayda ekler. Okuyucu açıkken ekran kapanmaz (`keepScreenOn`).
 
 ## Renk paletleri
 

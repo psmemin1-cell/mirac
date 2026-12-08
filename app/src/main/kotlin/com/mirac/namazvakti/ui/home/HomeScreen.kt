@@ -332,4 +332,4 @@ private fun Countdown(state: HomeState) {
 private fun String.upper(): String = uppercase(Locale.getDefault())
 
 private val BELL_SLOT = 40.dp
-private const val SMALL_SCREEN_DP = 700
+private const val SMALL_SCREEN_DP = 760

@@ -10,6 +10,40 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import com.mirac.namazvakti.quran.QuranText
+import com.mirac.namazvakti.ui.quran.HistoryScreen
+import com.mirac.namazvakti.ui.quran.QuranHomeActions
+import com.mirac.namazvakti.ui.quran.QuranHomeScreen
+import com.mirac.namazvakti.ui.quran.ReaderActions
+import com.mirac.namazvakti.ui.quran.ReaderScreen
+import com.mirac.namazvakti.ui.quran.SurahListScreen
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -45,7 +79,10 @@ import com.mirac.namazvakti.ui.settings.SettingsViewModel
 import com.mirac.namazvakti.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 
-private enum class Screen { HOME, SETTINGS, RELIABILITY, ABOUT, LOCATION, CITY_PICKER }
+private enum class Screen { HOME, SETTINGS, RELIABILITY, ABOUT, LOCATION, CITY_PICKER, READER, HISTORY, SURAHS }
+
+/** Where the reader opens: for a hatim (its sessions and bookmarks) or free reading (null). */
+private data class ReaderArgs(val hatimId: Long?, val page: Int)
 
 class MainActivity : ComponentActivity() {
 
@@ -82,6 +119,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun AppRoot(container: AppContainer, settings: Settings) {
     val stack = remember { mutableStateListOf(Screen.HOME) }
+    var reader by remember { mutableStateOf(ReaderArgs(null, 1)) }
     fun push(s: Screen) = stack.add(s)
     fun pop() {
         if (stack.size > 1) stack.removeAt(stack.lastIndex)
@@ -93,9 +131,31 @@ private fun AppRoot(container: AppContainer, settings: Settings) {
         return
     }
     BackHandler(enabled = stack.size > 1) { pop() }
+    val quran by container.quran.data.collectAsStateWithLifecycle(initialValue = null)
+    val q = quran ?: return
+    val quranText by produceState<QuranText?>(null) { value = container.quranText.text() }
+    fun openReader(hatimId: Long?, page: Int) {
+        reader = ReaderArgs(hatimId, page)
+        container.scope.launch { container.quran.updatePrefs { it.copy(lastHatimId = hatimId) } }
+        push(Screen.READER)
+    }
 
     when (stack.last()) {
-        Screen.HOME -> Home(container, settings, onNavigate = ::push)
+        Screen.HOME -> Tabs(container, q.prefs.tab) { tab ->
+            if (tab == 0) {
+                Home(container, settings, onNavigate = ::push)
+            } else {
+                QuranHomeScreen(q, quranText, quranActions(container, ::openReader, ::push))
+            }
+        }
+        Screen.READER -> ReaderScreen(quranText, q, reader.hatimId, reader.page, readerActions(container, reader.hatimId, ::pop))
+        Screen.HISTORY -> HistoryScreen(q, settings.use24h, onBack = ::pop) { start ->
+            container.scope.launch { container.quran.deleteSession(start) }
+        }
+        Screen.SURAHS -> SurahListScreen(quranText, onBack = ::pop) { page ->
+            pop()
+            openReader(null, page)
+        }
         Screen.SETTINGS -> {
             val vm: SettingsViewModel = viewModel(factory = viewModelFactory { initializer { SettingsViewModel(container) } })
             SettingsScreen(
@@ -121,6 +181,106 @@ private fun AppRoot(container: AppContainer, settings: Settings) {
             while (stack.size > 1 && stack.last() in setOf(Screen.CITY_PICKER, Screen.LOCATION)) pop()
         }
     }
+}
+
+/** The two root tabs. The choice is saved, so the app reopens on the tab last used. */
+@Composable
+private fun Tabs(container: AppContainer, tab: Int, content: @Composable (Int) -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        // The bar below takes the navigation-bar inset, so the tab content must not add it again.
+        Box(Modifier.weight(1f).consumeWindowInsets(WindowInsets.navigationBars)) { content(tab) }
+        // A slimmer bar than Material's 80 dp one, so the prayer screen keeps its countdown in view.
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .navigationBarsPadding()
+                .height(64.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            listOf(
+                Triple(0, R.drawable.ic_clock, R.string.tab_prayer),
+                Triple(1, R.drawable.ic_book, R.string.tab_quran),
+            ).forEach { (i, icon, label) ->
+                val selected = tab == i
+                val color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .selectable(selected, role = Role.Tab) {
+                            container.scope.launch { container.quran.updatePrefs { it.copy(tab = i) } }
+                        },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                            .padding(horizontal = 20.dp, vertical = 3.dp),
+                    ) {
+                        Icon(painterResource(icon), contentDescription = null, Modifier.size(22.dp), tint = color)
+                    }
+                    Text(
+                        stringResource(label),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        color = color,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun quranActions(container: AppContainer, open: (Long?, Int) -> Unit, push: (Screen) -> Unit) = object : QuranHomeActions {
+    private val store = container.quran
+    private fun io(block: suspend () -> Unit) {
+        container.scope.launch { block() }
+    }
+
+    override fun openReader(hatimId: Long?, page: Int) = open(hatimId, page)
+    override fun openHistory() {
+        push(Screen.HISTORY)
+    }
+    override fun openSurahs() {
+        push(Screen.SURAHS)
+    }
+    override fun addHatim(name: String, color: Int, label: String) = io {
+        store.addHatim(name, color, label, System.currentTimeMillis())
+    }
+    override fun editHatim(id: Long, name: String, color: Int, label: String) = io {
+        store.updateHatim(id) { it.copy(name = name.trim(), color = color, label = label.trim()) }
+    }
+    override fun setCompleted(id: Long, completed: Boolean) = io {
+        store.updateHatim(id) {
+            if (completed) it.copy(completedAt = System.currentTimeMillis()) else it.copy(completedAt = null, page = 1, ayah = 0)
+        }
+    }
+    override fun deleteHatim(id: Long) = io { store.deleteHatim(id) }
+}
+
+private fun readerActions(container: AppContainer, hatimId: Long?, back: () -> Unit): ReaderActions {
+    val store = container.quran
+    fun io(block: suspend () -> Unit) {
+        container.scope.launch { block() }
+    }
+    return ReaderActions(
+        back = back,
+        pageSettled = { page -> if (hatimId == null) io { store.updatePrefs { it.copy(lastPage = page) } } },
+        bookmark = { id, page, ayah -> io { store.setBookmark(id, page, ayah, System.currentTimeMillis()) } },
+        createAndBookmark = { page, ayah ->
+            io {
+                val now = System.currentTimeMillis()
+                val name = container.appContext.getString(R.string.quran_hatim_default_name, 1)
+                val id = store.addHatim(name, 0, "", now)
+                store.setBookmark(id, page, ayah, now)
+            }
+        },
+        session = { s -> io { store.addSession(s) } },
+        prefs = { t -> io { store.updatePrefs(t) } },
+    )
 }
 
 @Composable

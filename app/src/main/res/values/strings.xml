@@ -129,7 +129,7 @@
     <string name="about_title">Hakkında</string>
     <string name="about_row_desc">Sürüm %1$s</string>
     <string name="about_version">Sürüm %1$s (%2$d)</string>
-    <string name="about_tagline">Reklamsız, hesapsız, internetsiz namaz vakti. Tek işi: vakitleri doğru göstermek ve zamanında hatırlatmak.</string>
+    <string name="about_tagline">Reklamsız, hesapsız, internetsiz namaz vakti ve Kur\'an-ı Kerim. Tek işi: vakitleri doğru göstermek ve zamanında hatırlatmak.</string>
     <string name="about_features">Özellikler</string>
     <string-array name="about_feature_list">
         <item>Altı vakit: İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı; sabah namazı başlangıç ve bitişiyle ayrı gösterilir</item>
@@ -143,6 +143,9 @@
         <item>Konumla veya izin vermeden şehir seçerek kullanım; 81 il, ilçeler ve yurt dışı şehirler</item>
         <item>Yeniden başlatma, saat ve saat dilimi değişikliğinden sonra hatırlatıcılar kendiliğinden yenilenir</item>
         <item>Hicri tarih, açık/koyu tema ve 8 renk paleti, 12/24 saat, Türkçe ve İngilizce</item>
+        <item>Kur\'an-ı Kerim: 604 sayfalık Medine mushafı düzeninde okuyucu, her sayfa için Diyanet meali</item>
+        <item>Sayfanın sağ üstüne veya ayet sonuna işaret; renk ve etiketle ayrılan birden fazla hatim takibi</item>
+        <item>Okuma süresi ve sayfa kaydı; bugün, son 7 gün, bu ay ve toplam tarihçe</item>
         <item>Tamamen çevrimdışı; uçak modunda çalışır</item>
     </string-array>
     <string name="about_current_calc">Geçerli hesaplama</string>
@@ -150,7 +153,7 @@
     <string name="about_privacy">Gizlilik</string>
     <string name="about_privacy_text">Uygulamanın internet izni yoktur. Reklam, analiz veya çökme raporlama kütüphanesi içermez; hesap istemez. Konumunuz yalnızca bu cihazda saklanır ve yedeklenmez.</string>
     <string name="about_sources">Kaynaklar ve lisanslar</string>
-    <string name="about_sources_text">Vakit hesabı: Adhan (batoulapps, MIT). Şehir koordinatları: GeoNames (CC BY 4.0). İl ve ilçe adları: memleketim-tr-cities (MIT). Arayüz: Jetpack Compose ve AndroidX (Apache 2.0).</string>
+    <string name="about_sources_text">Vakit hesabı: Adhan (batoulapps, MIT). Şehir koordinatları: GeoNames (CC BY 4.0). İl ve ilçe adları: memleketim-tr-cities (MIT). Kur\'an metni: QuranEnc (Kur\'an-ı Kerim Ansiklopedisi). Meal: Diyanet İşleri Başkanlığı, Tanzil.net aracılığıyla (quran-json, CC BY-SA 4.0). Sayfa ve cüz sınırları: quran-meta (MIT). Kur\'an yazı tipi: Amiri Quran (SIL OFL 1.1). Arayüz: Jetpack Compose ve AndroidX (Apache 2.0).</string>
     <string name="about_device">Cihaz</string>
     <string name="about_android">Android</string>
     <string name="about_device_model">Model</string>
@@ -169,4 +172,71 @@
     <string name="palette_graphite">Grafit</string>
     <string name="widget_desc">Sıradaki vakte kalan süre ve günün vakitleri</string>
     <string name="widget_no_location">Konum seçmek için dokunun</string>
+    <!-- Kur'an-ı Kerim -->
+    <string name="tab_prayer">Namaz Vakti</string>
+    <string name="tab_quran">Kur\'an-ı Kerim</string>
+    <string name="quran_title">Kur\'an-ı Kerim</string>
+    <string name="quran_continue">Kaldığım yerden devam</string>
+    <string name="quran_today">Bugün</string>
+    <string name="quran_week">Son 7 gün</string>
+    <string name="quran_month">Bu ay</string>
+    <string name="quran_total">Toplam</string>
+    <string name="quran_streak">%1$d gün üst üste</string>
+    <string name="quran_hatims">Hatimlerim</string>
+    <string name="quran_completed_hatims">Tamamlanan hatimler</string>
+    <string name="quran_no_hatim">Henüz hatim yok. Birden fazla hatmi ayrı ayrı takip etmek için yeni hatim ekleyin.</string>
+    <string name="quran_new_hatim">Yeni hatim</string>
+    <string name="quran_edit_hatim">Hatmi düzenle</string>
+    <string name="quran_hatim_name">Ad</string>
+    <string name="quran_hatim_default_name">Hatim %1$d</string>
+    <string name="quran_hatim_label">Etiket (isteğe bağlı)</string>
+    <string name="quran_hatim_label_hint">Ör. Ramazan, Annem için</string>
+    <string name="quran_hatim_color">Renk</string>
+    <string name="quran_hatim_page">Sayfa %1$d / %2$d</string>
+    <string name="quran_hatim_mark">İşaret: %1$s</string>
+    <string name="quran_hatim_mark_ayah">%1$s %2$d. ayetin sonu</string>
+    <string name="quran_hatim_mark_page">sayfa başı</string>
+    <string name="quran_hatim_done_on">%1$s tarihinde tamamlandı</string>
+    <string name="quran_hatim_time">Okuma: %1$s</string>
+    <string name="quran_read">Oku</string>
+    <string name="quran_mark_complete">Tamamlandı olarak işaretle</string>
+    <string name="quran_restart">Yeniden başlat</string>
+    <string name="quran_delete_hatim">Hatmi sil</string>
+    <string name="quran_delete_hatim_q">\"%1$s\" silinsin mi? Okuma kayıtları tarihçede kalır.</string>
+    <string name="quran_surahs">Sureler</string>
+    <string name="quran_surah_row">%1$d ayet · sayfa %2$d</string>
+    <string name="quran_page_number">Sayfa (1–604)</string>
+    <string name="quran_history">Okuma tarihçesi</string>
+    <string name="quran_all">Tümü</string>
+    <string name="quran_free_reading">Serbest okuma</string>
+    <string name="quran_no_sessions">Henüz okuma kaydı yok. Okuyucu açıkken geçen süre ve okunan sayfalar kendiliğinden kaydedilir.</string>
+    <string name="quran_session_pages">%1$d sayfa</string>
+    <string name="quran_session_range">s. %1$d–%2$d</string>
+    <string name="quran_delete_session_q">Bu okuma kaydı silinsin mi?</string>
+    <string name="quran_last_14">Son 14 gün</string>
+    <string name="quran_page">Sayfa %1$d</string>
+    <string name="quran_juz">%1$d. cüz</string>
+    <string name="quran_meal">Meal</string>
+    <string name="quran_mushaf">Mushaf</string>
+    <string name="quran_text_size">Yazı boyutu</string>
+    <string name="quran_bookmark_here">Buraya işaret koy</string>
+    <string name="quran_bookmark_page_for">Bu sayfaya işaret koy</string>
+    <string name="quran_bookmark_set">%1$s işareti konuldu</string>
+    <string name="quran_ayah_title">%1$s %2$d</string>
+    <string name="quran_need_hatim">İşaret koymak için önce bir hatim oluşturun.</string>
+    <string name="quran_create_and_mark">Hatim oluştur ve işaretle</string>
+    <string name="quran_session_timer">Okuma süresi %1$s</string>
+    <string name="quran_meal_source">Meal: Diyanet İşleri Başkanlığı</string>
+    <string name="duration_h_m">%1$d sa %2$d dk</string>
+    <string name="duration_m">%1$d dk</string>
+    <string name="duration_s">%1$d sn</string>
+    <string name="cd_bookmark">Sayfa işareti</string>
+    <string name="cd_history">Okuma tarihçesi</string>
+    <string name="cd_more">Diğer</string>
+    <string name="cd_surahs">Sure listesi</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="delete">Sil</string>
+    <string name="edit">Düzenle</string>
+    <string name="go">Git</string>
 </resources>

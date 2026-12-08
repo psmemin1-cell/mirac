@@ -1,7 +1,7 @@
 # Miraç Vakit
 
-Reklamsız, satın alımsız, hesapsız ve **internet izni olmayan** bir namaz vakti uygulaması.
-Tek işi var: beş vakti doğru göstermek ve zamanında hatırlatmak.
+Reklamsız, satın alımsız, hesapsız ve **internet izni olmayan** bir namaz vakti ve Kur'an-ı Kerim uygulaması.
+Altta iki sekme var: **Namaz Vakti** ve **Kur'an-ı Kerim**; seçilen sekme bir sonraki açılışta hatırlanır.
 
 - Vakitler cihazda hesaplanır ([adhan2](https://github.com/batoulapps/adhan-kotlin), Diyanet = `TURKEY` yöntemi).
 - Uçak modunda tam çalışır; konum cihazdan çıkmaz (manifestte `INTERNET` yok).
@@ -13,6 +13,10 @@ Tek işi var: beş vakti doğru göstermek ve zamanında hatırlatmak.
 - Ana ekran widget'ı (4×2 tam, küçük boyutta yalnızca geri sayım); destekleyen cihazlarda kilit ekranına da eklenir.
 - Tema: Sistem/Açık/Koyu ve 8 renk paleti.
 - Ayarlar → Hakkında: sürüm, özellikler, gizlilik ve lisanslar.
+- Kur'an-ı Kerim: 604 sayfalık Medine mushafı düzeninde okuyucu (sayfa sola çevrilir), sayfanın meal görünümü (Diyanet).
+- İşaret: sayfanın sağ üstündeki şerit (sayfa) veya ayet sonundaki numaraya dokunma (ayet); her hatim kendi renginde.
+- Birden fazla hatim: ad, renk ve etiket (ör. "Ramazan"); ilerleme çubuğu, tamamlama ve yeniden başlatma.
+- Okuma kaydı: okuyucu açıkken geçen etkin süre ve okunan sayfalar; tarihçede bugün / 7 gün / ay / toplam ve 14 günlük grafik.
 - Türkçe birincil, İngilizce ikincil arayüz.
 
 | | |
@@ -21,7 +25,7 @@ Tek işi var: beş vakti doğru göstermek ve zamanında hatırlatmak.
 | minSdk / targetSdk | 26 / 37 (Android 17) |
 | compileSdk | 37.2 (Compose 1.13 en az 37.1 istiyor) |
 | Araçlar | AGP 9.5.3, Gradle 9.9.3, Kotlin 2.5.0, JDK 17+ |
-| Release APK | ~1,6 MB (R8 + kaynak küçültme) |
+| Release APK | ~2,5 MB (R8 + kaynak küçültme; Kur'an metni, meali ve yazı tipi dahil) |
 
 ## Derleme
 
@@ -69,3 +73,8 @@ Beklenen izinler: `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_CO
   koordinat ve saat dilimleri [GeoNames](https://www.geonames.org/) (CC BY 4.0, `geonamescache` paketi üzerinden).
   GeoNames'te bulunmayan ~50 ilçe için yaklaşık koordinatlar betikte elle tanımlıdır; 17 ilçe il merkezine düşer (betik çıktısında listelenir).
 - Vakit hesabı: adhan-kotlin (MIT).
+- Kur'an verisi `app/src/main/assets/quran/` (ar.txt, tr.txt, meta.txt), `tools/build_quran.py` ile npm paketlerinden üretilir:
+  metin [QuranEnc](https://quranenc.com) ve Diyanet meali (Tanzil.net `tr.diyanet`) [quran-json](https://www.npmjs.com/package/quran-json) (CC BY-SA 4.0) üzerinden;
+  sayfa ve cüz sınırları [quran-meta](https://www.npmjs.com/package/quran-meta) (MIT).
+  Tanzil meal metinlerini ticari olmayan kullanım ve kaynak gösterme şartıyla dağıtır; uygulama ücretsizdir ve kaynak Hakkında ekranında yazılıdır.
+- Kur'an yazı tipi `res/font/amiri_quran.ttf`: [Amiri Quran](https://github.com/aliftype/amiri) (SIL OFL 1.1).
