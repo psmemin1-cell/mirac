@@ -83,6 +83,9 @@ class QuranStore(private val store: DataStore<Preferences>) {
             p[MEAL] = n.showMeal
             p[TEXT_SIZE] = n.textSize
             p[LAST_PAGE] = n.lastPage
+            p[THEME] = n.theme.key
+            p[FONT] = n.font.key
+            p[SPACING] = n.spacing.key
             if (n.lastHatimId == null) p.remove(LAST_HATIM) else p[LAST_HATIM] = n.lastHatimId
         }
     }
@@ -92,9 +95,13 @@ class QuranStore(private val store: DataStore<Preferences>) {
     private fun prefs(p: Preferences) = QuranPrefs(
         tab = p[TAB] ?: 0,
         showMeal = p[MEAL] ?: false,
-        textSize = p[TEXT_SIZE] ?: QuranPrefs.DEFAULT_TEXT_SIZE,
+        textSize = (p[TEXT_SIZE] ?: QuranPrefs.DEFAULT_TEXT_SIZE)
+            .coerceIn(QuranPrefs.MIN_TEXT_SIZE, QuranPrefs.MAX_TEXT_SIZE),
         lastPage = p[LAST_PAGE] ?: 1,
         lastHatimId = p[LAST_HATIM],
+        theme = ReaderTheme.of(p[THEME]),
+        font = QuranFontChoice.of(p[FONT]),
+        spacing = LineSpacing.of(p[SPACING]),
     )
 
     private fun hatims(p: Preferences): List<Hatim> = parseArray(p[HATIMS]) { o ->
@@ -160,5 +167,8 @@ class QuranStore(private val store: DataStore<Preferences>) {
         private val TEXT_SIZE = intPreferencesKey("text_size")
         private val LAST_PAGE = intPreferencesKey("last_page")
         private val LAST_HATIM = longPreferencesKey("last_hatim")
+        private val THEME = stringPreferencesKey("reader_theme")
+        private val FONT = stringPreferencesKey("reader_font")
+        private val SPACING = stringPreferencesKey("reader_spacing")
     }
 }

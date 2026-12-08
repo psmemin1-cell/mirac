@@ -14,6 +14,8 @@ Altta iki sekme var: **Namaz Vakti** ve **Kur'an-ı Kerim**; seçilen sekme bir 
 - Tema: Sistem/Açık/Koyu ve 8 renk paleti.
 - Ayarlar → Hakkında: sürüm, özellikler, gizlilik ve lisanslar.
 - Kur'an-ı Kerim: 604 sayfalık Medine mushafı düzeninde okuyucu (sayfa sola çevrilir), sayfanın meal görünümü (Diyanet).
+- Okuyucu görünümü (üst çubuktaki "Aa"): 7 sayfa teması (Uygulama, Beyaz, Krem, Sepya, Yeşil, Gece, Siyah),
+  3 hat/yazı tipi (Amiri Quran, Scheherazade New, Noto Naskh Arabic), 18–44 arası yazı boyutu ve satır aralığı; değişiklik sayfada anında görünür.
 - İşaret: sayfanın sağ üstündeki şerit (sayfa) veya ayet sonundaki numaraya dokunma (ayet); her hatim kendi renginde.
 - Birden fazla hatim: ad, renk ve etiket (ör. "Ramazan"); ilerleme çubuğu, tamamlama ve yeniden başlatma.
 - Okuma kaydı: okuyucu açıkken geçen etkin süre ve okunan sayfalar; tarihçede bugün / 7 gün / ay / toplam ve 14 günlük grafik.
@@ -77,4 +79,6 @@ Beklenen izinler: `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_CO
   metin [QuranEnc](https://quranenc.com) ve Diyanet meali (Tanzil.net `tr.diyanet`) [quran-json](https://www.npmjs.com/package/quran-json) (CC BY-SA 4.0) üzerinden;
   sayfa ve cüz sınırları [quran-meta](https://www.npmjs.com/package/quran-meta) (MIT).
   Tanzil meal metinlerini ticari olmayan kullanım ve kaynak gösterme şartıyla dağıtır; uygulama ücretsizdir ve kaynak Hakkında ekranında yazılıdır.
-- Kur'an yazı tipi `res/font/amiri_quran.ttf`: [Amiri Quran](https://github.com/aliftype/amiri) (SIL OFL 1.1).
+- Kur'an yazı tipleri `res/font/`: [Amiri Quran](https://github.com/aliftype/amiri),
+  [Scheherazade New](https://software.sil.org/scheherazade/) ve [Noto Naskh Arabic](https://github.com/notofonts/arabic) (hepsi SIL OFL 1.1).
+  Son ikisi `@fontsource` npm paketlerinin Arapça alt kümesinden (woff → ttf, fontTools) alınmıştır.

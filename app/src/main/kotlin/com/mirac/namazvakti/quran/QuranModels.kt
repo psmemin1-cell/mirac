@@ -44,10 +44,42 @@ data class QuranPrefs(
     /** Last page open in the reader without a hatim, for "continue". */
     val lastPage: Int = 1,
     val lastHatimId: Long? = null,
+    val theme: ReaderTheme = ReaderTheme.AUTO,
+    val font: QuranFontChoice = QuranFontChoice.AMIRI,
+    val spacing: LineSpacing = LineSpacing.NORMAL,
 ) {
     companion object {
         const val DEFAULT_TEXT_SIZE = 26
-        val TEXT_SIZES = listOf(22, 26, 30, 34)
+        const val MIN_TEXT_SIZE = 18
+        const val MAX_TEXT_SIZE = 44
+        const val TEXT_SIZE_STEP = 2
+    }
+}
+
+/** The reader's page color scheme. [AUTO] follows the app's light/dark theme. */
+enum class ReaderTheme(val key: String) {
+    AUTO("auto"), WHITE("white"), CREAM("cream"), SEPIA("sepia"), GREEN("green"), NIGHT("night"), BLACK("black");
+
+    companion object {
+        fun of(key: String?) = entries.firstOrNull { it.key == key } ?: AUTO
+    }
+}
+
+/** Bundled Arabic typefaces for the mushaf text, all SIL OFL 1.1. */
+enum class QuranFontChoice(val key: String) {
+    AMIRI("amiri"), SCHEHERAZADE("scheherazade"), NOTO_NASKH("noto_naskh");
+
+    companion object {
+        fun of(key: String?) = entries.firstOrNull { it.key == key } ?: AMIRI
+    }
+}
+
+/** Line height of the mushaf text, in ems. */
+enum class LineSpacing(val key: String, val em: Float) {
+    TIGHT("tight", 1.8f), NORMAL("normal", 2.1f), WIDE("wide", 2.5f);
+
+    companion object {
+        fun of(key: String?) = entries.firstOrNull { it.key == key } ?: NORMAL
     }
 }
 

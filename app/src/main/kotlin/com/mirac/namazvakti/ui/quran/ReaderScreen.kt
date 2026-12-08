@@ -60,6 +60,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -75,7 +76,6 @@ import com.mirac.namazvakti.R
 import com.mirac.namazvakti.quran.Ayah
 import com.mirac.namazvakti.quran.Hatim
 import com.mirac.namazvakti.quran.QuranData
-import com.mirac.namazvakti.quran.QuranPrefs
 import com.mirac.namazvakti.quran.QuranText
 import com.mirac.namazvakti.quran.ReadingTracker
 import com.mirac.namazvakti.ui.theme.LocalAppColors
@@ -97,6 +97,9 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
     val showMeal = data.prefs.showMeal
     var target by remember { mutableStateOf<MarkTarget?>(null) }
     var picking by remember { mutableStateOf(false) }
+    var styling by remember { mutableStateOf(false) }
+    val colors = readerColors(data.prefs.theme)
+    val family = data.prefs.font.family()
 
     val tracker = remember(hatimId) { ReadingTracker(hatimId) }
     TrackReading(tracker, pager.settledPage + 1, actions)
@@ -107,8 +110,8 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
 
     val page = pager.currentPage + 1
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        ReaderTopBar(text, page, showMeal, actions, onSurahs = { picking = true })
-        Box(Modifier.weight(1f)) {
+        ReaderTopBar(text, page, showMeal, actions, onSurahs = { picking = true }, onStyle = { styling = true })
+        Box(Modifier.weight(1f).background(colors.paper)) {
             if (text != null) {
                 // Mushaf order: the next page lies to the left, as in a printed Qur'an.
                 HorizontalPager(pager, Modifier.fillMaxSize(), reverseLayout = true, beyondViewportPageCount = 1) { index ->
@@ -117,7 +120,7 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
                         page = index + 1,
                         hatims = active,
                         showMeal = showMeal,
-                        textSize = data.prefs.textSize,
+                        style = PageStyle(colors, family, data.prefs.textSize, data.prefs.spacing.em),
                         onAyah = { target = MarkTarget(index + 1, it) },
                         onRibbon = {
                             if (hatim != null && !hatim.completed) {
@@ -137,10 +140,15 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
 
     target?.let { t ->
         ModalBottomSheet(onDismissRequest = { target = null }) {
-            MarkSheet(text, t, active, hatimId) { h ->
+            MarkSheet(text, t, active, hatimId, family) { h ->
                 if (h == null) actions.createAndBookmark(t.page, t.ayah) else actions.bookmark(h.id, t.page, t.ayah)
                 target = null
             }
+        }
+    }
+    if (styling) {
+        ModalBottomSheet(onDismissRequest = { styling = false }) {
+            AppearanceSheet(data.prefs, actions.prefs)
         }
     }
     if (picking && text != null) {
@@ -189,7 +197,14 @@ private fun KeepScreenOn() {
 }
 
 @Composable
-private fun ReaderTopBar(text: QuranText?, page: Int, showMeal: Boolean, actions: ReaderActions, onSurahs: () -> Unit) {
+private fun ReaderTopBar(
+    text: QuranText?,
+    page: Int,
+    showMeal: Boolean,
+    actions: ReaderActions,
+    onSurahs: () -> Unit,
+    onStyle: () -> Unit,
+) {
     val app = LocalAppColors.current
     Column(Modifier.fillMaxWidth().background(app.bar)) {
         Row(
@@ -217,13 +232,8 @@ private fun ReaderTopBar(text: QuranText?, page: Int, showMeal: Boolean, actions
             BarChip(stringResource(if (showMeal) R.string.quran_mushaf else R.string.quran_meal)) {
                 actions.prefs { it.copy(showMeal = !it.showMeal) }
             }
-            IconButton(onClick = {
-                actions.prefs {
-                    val sizes = QuranPrefs.TEXT_SIZES
-                    it.copy(textSize = sizes[(sizes.indexOf(it.textSize) + 1).mod(sizes.size)])
-                }
-            }) {
-                Icon(painterResource(R.drawable.ic_text_size), stringResource(R.string.quran_text_size), tint = app.onBar)
+            IconButton(onClick = onStyle) {
+                Icon(painterResource(R.drawable.ic_text_size), stringResource(R.string.reader_appearance), tint = app.onBar)
             }
             IconButton(onClick = onSurahs) {
                 Icon(painterResource(R.drawable.ic_list), stringResource(R.string.cd_surahs), tint = app.onBar)
@@ -290,7 +300,7 @@ private fun PageView(
     page: Int,
     hatims: List<Hatim>,
     showMeal: Boolean,
-    textSize: Int,
+    style: PageStyle,
     onAyah: (Int) -> Unit,
     onRibbon: () -> Unit,
     onRibbonLong: () -> Unit,
@@ -308,29 +318,29 @@ private fun PageView(
         ) {
             if (showMeal) {
                 ayahs.forEach { a ->
-                    if (a.number == 1) SurahHeader(text, a)
-                    MealAyah(text, a, marks[a.index], textSize, onAyah)
+                    if (a.number == 1) SurahHeader(text, a, style)
+                    MealAyah(text, a, marks[a.index], style, onAyah)
                 }
                 Text(
                     stringResource(R.string.quran_meal_source),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = style.colors.muted,
                 )
             } else {
                 // Split the page at surah starts; each run of ayahs flows as one paragraph.
                 val runs = mutableListOf<MutableList<Ayah>>()
                 ayahs.forEach { a -> if (a.number == 1 || runs.isEmpty()) runs += mutableListOf(a) else runs.last() += a }
                 runs.forEach { run ->
-                    if (run.first().number == 1) SurahHeader(text, run.first())
-                    MushafText(run, marks, textSize, onAyah)
+                    if (run.first().number == 1) SurahHeader(text, run.first(), style)
+                    MushafText(run, marks, style, onAyah)
                 }
             }
             Text(
                 arabicDigits(page),
                 Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
-                fontFamily = QuranFont,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontFamily = style.family,
+                color = style.colors.muted,
             )
         }
         // The page ribbon at the top-right: filled in each hatim's color that stopped here.
@@ -347,7 +357,7 @@ private fun PageView(
                     painterResource(R.drawable.ic_bookmark_border),
                     stringResource(R.string.cd_bookmark),
                     Modifier.size(32.dp),
-                    tint = MaterialTheme.colorScheme.outline,
+                    tint = style.colors.muted,
                 )
             } else {
                 pageMarks.forEach { h ->
@@ -359,27 +369,28 @@ private fun PageView(
 }
 
 @Composable
-private fun SurahHeader(text: QuranText, first: Ayah) {
+private fun SurahHeader(text: QuranText, first: Ayah, style: PageStyle) {
     val surah = text.surahs[first.surah - 1]
+    val c = style.colors
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer)
-            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), RoundedCornerShape(16.dp))
+            .background(c.card)
+            .border(1.dp, c.cardBorder, RoundedCornerShape(16.dp))
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             "سورة " + surah.arabicName,
-            fontFamily = QuranFont,
+            fontFamily = style.family,
             fontSize = 24.sp,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = c.accent,
         )
         Text(
             "${surah.number}. ${surah.name}",
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+            color = c.muted,
         )
     }
     // Al-Fatiha's first ayah is the basmala itself; At-Tawba has none.
@@ -388,26 +399,29 @@ private fun SurahHeader(text: QuranText, first: Ayah) {
             text.ayah(1).arabic,
             Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
-            fontFamily = QuranFont,
-            fontSize = 24.sp,
-            color = MaterialTheme.colorScheme.onBackground,
+            fontFamily = style.family,
+            fontSize = (style.textSize - 2).sp,
+            color = c.ink,
         )
     }
 }
 
-private fun quranStyle(size: Int, color: Color) = TextStyle(
-    fontFamily = QuranFont,
+/** How the reading page is drawn: colors, typeface, size (sp) and line height (em). */
+private data class PageStyle(val colors: ReaderColors, val family: FontFamily, val textSize: Int, val lineHeight: Float)
+
+private fun quranStyle(size: Int, color: Color, family: FontFamily, lineHeight: Float = 2.1f) = TextStyle(
+    fontFamily = family,
     fontSize = size.sp,
-    lineHeight = 2.1.em,
+    lineHeight = lineHeight.em,
     color = color,
     textDirection = TextDirection.Rtl,
     textAlign = TextAlign.Justify,
 )
 
 @Composable
-private fun MushafText(run: List<Ayah>, marks: Map<Int, Hatim>, textSize: Int, onAyah: (Int) -> Unit) {
-    val ink = MaterialTheme.colorScheme.onBackground
-    val accent = MaterialTheme.colorScheme.primary
+private fun MushafText(run: List<Ayah>, marks: Map<Int, Hatim>, style: PageStyle, onAyah: (Int) -> Unit) {
+    val ink = style.colors.ink
+    val accent = style.colors.accent
     val annotated = buildAnnotatedString {
         run.forEach { a ->
             append(a.arabic)
@@ -431,18 +445,24 @@ private fun MushafText(run: List<Ayah>, marks: Map<Int, Hatim>, textSize: Int, o
             Icon(painterResource(R.drawable.ic_bookmark), h.name, Modifier.fillMaxSize(), tint = h.uiColor)
         }
     }.toMap()
-    Text(annotated, Modifier.fillMaxWidth(), style = quranStyle(textSize, ink), inlineContent = inline)
+    Text(
+        annotated,
+        Modifier.fillMaxWidth(),
+        style = quranStyle(style.textSize, ink, style.family, style.lineHeight),
+        inlineContent = inline,
+    )
 }
 
 @Composable
-private fun MealAyah(text: QuranText, a: Ayah, mark: Hatim?, textSize: Int, onAyah: (Int) -> Unit) {
+private fun MealAyah(text: QuranText, a: Ayah, mark: Hatim?, style: PageStyle, onAyah: (Int) -> Unit) {
     val shape = RoundedCornerShape(16.dp)
+    val c = style.colors
     Column(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(if (mark != null) 2.dp else 1.dp, mark?.uiColor ?: MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(c.card)
+            .border(if (mark != null) 2.dp else 1.dp, mark?.uiColor ?: c.cardBorder, shape)
             .clickable { onAyah(a.index) }
             .padding(12.dp),
     ) {
@@ -451,10 +471,10 @@ private fun MealAyah(text: QuranText, a: Ayah, mark: Hatim?, textSize: Int, onAy
                 "${a.surah}:${a.number}",
                 Modifier
                     .clip(CircleShape)
-                    .background(mark?.uiColor ?: MaterialTheme.colorScheme.primaryContainer)
+                    .background(mark?.uiColor ?: c.accent)
                     .padding(horizontal = 10.dp, vertical = 2.dp),
                 style = MaterialTheme.typography.labelMedium,
-                color = if (mark != null) Color.White else MaterialTheme.colorScheme.onPrimaryContainer,
+                color = if (mark != null || !c.dark) Color.White else c.paper,
             )
             if (mark != null) {
                 Spacer(Modifier.width(6.dp))
@@ -465,13 +485,13 @@ private fun MealAyah(text: QuranText, a: Ayah, mark: Hatim?, textSize: Int, onAy
         Text(
             a.arabic + " ۝" + arabicDigits(a.number),
             Modifier.fillMaxWidth().padding(top = 6.dp),
-            style = quranStyle(textSize - 2, MaterialTheme.colorScheme.onSurface),
+            style = quranStyle(style.textSize - 2, c.ink, style.family, style.lineHeight),
         )
         Text(
             a.meal,
             Modifier.padding(top = 4.dp),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = c.ink,
         )
     }
     if (a.index == text.ayahCount) Spacer(Modifier.height(4.dp))
@@ -479,7 +499,14 @@ private fun MealAyah(text: QuranText, a: Ayah, mark: Hatim?, textSize: Int, onAy
 
 /** Bottom sheet: the ayah (with its meal) or page, and one row per hatim to bookmark it for. */
 @Composable
-private fun MarkSheet(text: QuranText?, t: MarkTarget, hatims: List<Hatim>, current: Long?, onPick: (Hatim?) -> Unit) {
+private fun MarkSheet(
+    text: QuranText?,
+    t: MarkTarget,
+    hatims: List<Hatim>,
+    current: Long?,
+    family: FontFamily,
+    onPick: (Hatim?) -> Unit,
+) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
         if (t.ayah > 0 && text != null) {
             val a = text.ayah(t.ayah)
@@ -491,7 +518,7 @@ private fun MarkSheet(text: QuranText?, t: MarkTarget, hatims: List<Hatim>, curr
             Text(
                 a.arabic,
                 Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                style = quranStyle(22, MaterialTheme.colorScheme.onSurface),
+                style = quranStyle(22, MaterialTheme.colorScheme.onSurface, family),
             )
             Text(a.meal, style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(16.dp))

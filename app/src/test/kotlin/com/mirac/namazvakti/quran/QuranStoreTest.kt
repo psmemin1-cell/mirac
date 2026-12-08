@@ -65,4 +65,18 @@ class QuranStoreTest {
         store.updatePrefs { it.copy(tab = 1, showMeal = true, textSize = 30, lastPage = 77) }
         assertEquals(QuranPrefs(1, true, 30, 77, null), data().prefs)
     }
+
+    @Test
+    fun `reader appearance persists and unknown keys fall back`() = runBlocking {
+        store.updatePrefs {
+            it.copy(theme = ReaderTheme.SEPIA, font = QuranFontChoice.SCHEHERAZADE, spacing = LineSpacing.WIDE, textSize = 40)
+        }
+        val p = data().prefs
+        assertEquals(ReaderTheme.SEPIA, p.theme)
+        assertEquals(QuranFontChoice.SCHEHERAZADE, p.font)
+        assertEquals(LineSpacing.WIDE, p.spacing)
+        assertEquals(40, p.textSize)
+        assertEquals(ReaderTheme.AUTO, ReaderTheme.of("removed"))
+        assertEquals(QuranFontChoice.AMIRI, QuranFontChoice.of(null))
+    }
 }

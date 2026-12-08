@@ -108,8 +108,16 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 3. Oku > sayfayı sağa sürükle: bir sonraki sayfa (sola doğru) geliyor mu? Sure listesinden ve sayfa numarasıyla atlama çalışıyor mu?
 4. Sağ üstteki şeride dokun: "… işareti konuldu" ve şerit hatmin renginde mi? Uzun bas: hatim listesi açılıyor mu?
 5. Ayet sonundaki numaraya dokun: ayetin meali ve hatim listesi geliyor mu? Seçince ayet sonunda renkli şerit çıkıyor mu?
-6. "Meal" düğmesi: sayfa ayet ayet Arapça + Türkçe görünüyor mu? Yazı boyutu düğmesi 4 boyut arasında dönüyor mu?
+6. "Meal" düğmesi: sayfa ayet ayet Arapça + Türkçe görünüyor mu? Meal görünümü seçilen sayfa temasının renklerini kullanıyor mu?
 7. Okuyucuda 1–2 dk kal, birkaç sayfa çevir, geri çık: Tarihçede süre ve sayfa sayısı doğru mu? Altta canlı sayaç işliyor mu?
 8. Okurken ekran kendiliğinden kapanmıyor mu? Ana ekrana çıkıp 1 dk içinde dönünce kayıt tek oturum olarak birleşiyor mu?
 9. Hatim menüsü: Düzenle / Tamamlandı / Yeniden başlat / Sil. Silinen hatmin kayıtları tarihçede "Serbest okuma" olarak kalıyor mu?
 10. Koyu tema ve farklı paletlerde okuyucu okunaklı mı? Uçak modunda her şey çalışıyor mu?
+
+### 1.5.0 elle kontrol (okuyucu görünümü)
+
+1. Okuyucuda üst çubuktaki "Aa" düğmesi "Görünüm" panelini açıyor mu?
+2. 7 sayfa temasının her biri: arka plan, yazı, ayet numaraları, sure başlığı ve sayfa şeridi okunaklı mı? "Uygulama" teması uygulamanın açık/koyu ayarını izliyor mu?
+3. Üç hat (Amiri Quran, Scheherazade New, Noto Naskh Arabic): harekeler, uzatma ve ayet sonu işaretleri (۝ ve Arapça rakamlar) doğru çiziliyor mu?
+4. A− / A+: 18–44 arasında 2'şer değişiyor, sınırlarda düğme pasifleşiyor mu? Satır aralığı Sık/Normal/Geniş uygulanıyor mu?
+5. Seçimler panel açıkken sayfaya anında yansıyor ve uygulama kapatılıp açılınca korunuyor mu?
