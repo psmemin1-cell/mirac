@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.mirac.namazvakti.FakeClock
 import com.mirac.namazvakti.RecordingAlarms
+import com.mirac.namazvakti.R
 import com.mirac.namazvakti.data.CountdownStyle
 import com.mirac.namazvakti.data.LocationMode
 import com.mirac.namazvakti.data.SavedLocation
@@ -187,6 +188,32 @@ class PrayerSchedulerTest {
         assertNull(live.contentView)
         assertTrue(live.extras.getBoolean(android.app.Notification.EXTRA_SHOW_CHRONOMETER))
         assertNull(live.extras.getString(android.app.Notification.EXTRA_TEMPLATE))
+    }
+
+    @Test
+    fun `more than an hour ahead names the prayer time instead of counting, then counts down`() = runBlocking {
+        clock.current = day[Prayer.DHUHR] - 2.hours
+        val far = reschedule()
+        assertNull(far.countdownMinutes)
+        val n = shadowOf(nm).allNotifications.single { it.channelId == NotificationChannels.COUNTDOWN }
+        val parent = android.widget.FrameLayout(context)
+        val view = n.contentView.apply(context, parent)
+        assertEquals(android.view.View.GONE, view.findViewById<android.view.View>(R.id.n_chrono).visibility)
+        val time = view.findViewById<android.widget.TextView>(R.id.n_time)
+        assertEquals(android.view.View.VISIBLE, time.visibility)
+        assertTrue(time.text.isNotBlank())
+        assertEquals(0L, n.timeoutAfter)
+        // Woken when 59 minutes remain, the moment the countdown takes over.
+        assertEquals(day[Prayer.DHUHR] - 59.minutes, alarms.armed[AlarmIds.code(Prayer.DHUHR, AlarmIds.TYPE_TICK)])
+
+        clock.current = day[Prayer.DHUHR] - 30.minutes
+        assertEquals(30, reschedule().countdownMinutes)
+        val near = shadowOf(nm).allNotifications.single { it.channelId == NotificationChannels.COUNTDOWN }
+        val nearView = near.contentView.apply(context, parent)
+        assertEquals(android.view.View.VISIBLE, nearView.findViewById<android.view.View>(R.id.n_chrono).visibility)
+        assertEquals(android.view.View.GONE, nearView.findViewById<android.view.View>(R.id.n_time).visibility)
+        // Never counts upward past the prayer if a wake-up is withheld.
+        assertTrue("timeout=${near.timeoutAfter}", near.timeoutAfter in 1..(32 * 60_000L))
     }
 
     @Test

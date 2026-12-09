@@ -36,9 +36,13 @@ data class CountdownTick(val prayer: Prayer, val at: Instant, val minutesShown: 
  * day's times when expanded. On Android 16+ the user may choose a Live Update instead (promoted
  * ongoing notification, status-bar chip); custom layouts disqualify promotion, so it is plain.
  *
+ * While more than [DIGIT_WINDOW_MIN] minutes remain it simply names the next prayer and its time;
+ * only in the last [DIGIT_WINDOW_MIN] minutes does it count down, like the status-bar icon.
  * Remaining time is drawn by a system chronometer, so it ticks by itself. Only the small
- * status-bar icon needs help: in the last [DIGIT_WINDOW_MIN] minutes we draw the number into the
- * icon and ask for a wake-up at the next minute boundary (a chained exact alarm, not a timer).
+ * status-bar icon needs help: in that window we draw the number into the icon and ask for a
+ * wake-up at the next minute boundary (a chained exact alarm, not a timer). A chronometer never
+ * outlives its target: if the system withholds the wake-up, the notification times out rather
+ * than counting upward past the prayer.
  */
 class OngoingCountdown(
     private val context: Context,
@@ -82,9 +86,11 @@ class OngoingCountdown(
 
     private fun build(s: Settings, snap: PrayerSnapshot, digit: Int?): NotificationCompat.Builder {
         val tones = Palettes.tones(s.palette, context.isSystemDark())
-        val title = context.getString(R.string.countdown_title, context.getString(snap.next.prayer.timeLabel()))
+        val near = digit != null
+        val name = context.getString(snap.next.prayer.timeLabel())
+        val title = context.getString(if (near) R.string.countdown_title else R.string.countdown_label, name)
         val time = Format.time(snap.next.at, snap.day.timeZone, s.use24h)
-        val sub = listOf(time, snap.place).filter { it.isNotBlank() }.joinToString(" · ")
+        val sub = if (near) listOf(time, snap.place).filter { it.isNotBlank() }.joinToString(" · ") else snap.place
         val hide = PendingIntent.getBroadcast(
             context,
             HIDE_REQUEST,
@@ -93,7 +99,7 @@ class OngoingCountdown(
         )
         val builder = NotificationCompat.Builder(context, NotificationChannels.COUNTDOWN)
             .setContentTitle(title)
-            .setContentText(sub)
+            .setContentText(if (near) sub else listOf(time, snap.place).filter { it.isNotBlank() }.joinToString(" · "))
             .setOngoing(true)
             .setSilent(true)
             .setOnlyAlertOnce(true)
@@ -106,42 +112,62 @@ class OngoingCountdown(
             .setContentIntent(context.openAppIntent())
             .addAction(0, context.getString(R.string.countdown_hide_today), hide)
         if (digit != null) builder.setSmallIcon(icons.icon(digit)) else builder.setSmallIcon(R.drawable.ic_stat_crescent)
+        if (near) {
+            // Safety net: should the next wake-up be withheld (battery savers, force-stop), drop the
+            // notification shortly after the prayer instead of letting the chronometer run past 0.
+            builder.setTimeoutAfter((snap.next.at - snap.now).inWholeMilliseconds + TIMEOUT_GRACE_MS)
+        }
 
         if (s.countdownStyle == CountdownStyle.LIVE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
             // Live Update: the system draws it and shows the chronometer as a status-bar chip.
             // No ProgressStyle: its full-width bar outweighed the remaining time on the lock screen.
             builder
-                .setShowWhen(true)
-                .setUsesChronometer(true)
-                .setChronometerCountDown(true)
+                .setShowWhen(near)
+                .setUsesChronometer(near)
+                .setChronometerCountDown(near)
                 .setRequestPromotedOngoing(true)
         } else {
             // Our own big chronometer replaces the small one the header would otherwise repeat.
             builder
                 .setShowWhen(false)
                 .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-                .setCustomContentView(collapsed(snap, tones, title, sub))
-                .setCustomBigContentView(expanded(s, snap, tones, title, time))
+                .setCustomContentView(collapsed(snap, tones, near, title, time, sub))
+                .setCustomBigContentView(expanded(s, snap, tones, near, title, time))
         }
         return builder
     }
 
-    private fun collapsed(snap: PrayerSnapshot, tones: Tones, title: String, sub: String) =
-        RemoteViews(context.packageName, R.layout.notif_countdown).apply {
+    /** The large element: a running countdown when [near], otherwise the prayer's clock time. */
+    private fun RemoteViews.lead(snap: PrayerSnapshot, tones: Tones, near: Boolean, time: String) {
+        if (near) {
             countdown(R.id.n_chrono, snap.now, snap.next.at)
             setTextColor(R.id.n_chrono, tones.primary)
+        } else {
+            setChronometer(R.id.n_chrono, 0L, null, false)
+            setTextViewText(R.id.n_time, time)
+            setTextColor(R.id.n_time, tones.primary)
+        }
+        setViewVisibility(R.id.n_chrono, if (near) View.VISIBLE else View.GONE)
+        setViewVisibility(R.id.n_time, if (near) View.GONE else View.VISIBLE)
+    }
+
+    private fun collapsed(snap: PrayerSnapshot, tones: Tones, near: Boolean, title: String, time: String, sub: String) =
+        RemoteViews(context.packageName, R.layout.notif_countdown).apply {
+            lead(snap, tones, near, time)
             setInt(R.id.n_rule, "setColorFilter", tones.primary)
             setTextViewText(R.id.n_label, title)
             setTextViewText(R.id.n_sub, sub)
+            setViewVisibility(R.id.n_sub, if (sub.isBlank()) View.GONE else View.VISIBLE)
         }
 
-    private fun expanded(s: Settings, snap: PrayerSnapshot, tones: Tones, title: String, time: String) =
+    private fun expanded(s: Settings, snap: PrayerSnapshot, tones: Tones, near: Boolean, title: String, time: String) =
         RemoteViews(context.packageName, R.layout.notif_countdown_big).apply {
-            countdown(R.id.n_chrono, snap.now, snap.next.at)
-            setTextColor(R.id.n_chrono, tones.primary)
+            lead(snap, tones, near, time)
             setTextViewText(R.id.n_label, title.uppercase(Locale.getDefault()))
             setTextColor(R.id.n_label, tones.primary)
+            // The big text already shows the time when not counting down; don't repeat it.
             setTextViewText(R.id.n_target, time)
+            setViewVisibility(R.id.n_target, if (near) View.VISIBLE else View.GONE)
             setTextViewText(R.id.n_sub, snap.place)
             setViewVisibility(R.id.n_sub, if (snap.place.isBlank()) View.GONE else View.VISIBLE)
             setProgressBar(R.id.n_progress, PROGRESS_MAX, (snap.progress * PROGRESS_MAX).toInt(), false)
@@ -157,5 +183,6 @@ class OngoingCountdown(
         private const val MINUTE_MS = 60_000L
         private const val HIDE_REQUEST = 200
         private const val PROGRESS_MAX = 1000
+        private const val TIMEOUT_GRACE_MS = 90_000L
     }
 }

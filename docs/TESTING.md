@@ -129,3 +129,8 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 3. Üç hat (Amiri Quran, Scheherazade New, Noto Naskh Arabic): harekeler, uzatma ve ayet sonu işaretleri (۝ ve Arapça rakamlar) doğru çiziliyor mu?
 4. A− / A+: 18–44 arasında 2'şer değişiyor, sınırlarda düğme pasifleşiyor mu? Satır aralığı Sık/Normal/Geniş uygulanıyor mu?
 5. Seçimler panel açıkken sayfaya anında yansıyor ve uygulama kapatılıp açılınca korunuyor mu?
+
+### 1.6.1 elle kontrol (geri sayım yalnızca son saatte)
+- Sıradaki vakte 1 saatten fazla varken bildirim büyük harflerle vaktin saatini gösterir ("Öğle vakti · 12:38"), sayaç yoktur.
+- Kalan süre 59 dakikaya düşünce sayaç başlar; durum çubuğu simgesindeki dakika ile aynı anda.
+- Vakit girince sayaç eksiye geçmez: bildirim sıradaki vakte geçer. Uyandırma gecikirse bildirim vakitten ~1,5 dk sonra kendiliğinden kalkar, ileri doğru saymaz.

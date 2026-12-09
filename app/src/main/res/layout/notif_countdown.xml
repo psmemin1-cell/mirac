@@ -16,6 +16,16 @@
         android:maxLines="1"
         android:textSize="32sp" />
 
+    <TextView
+        android:id="@+id/n_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textSize="32sp" />
+
     <ImageView
         android:id="@+id/n_rule"
         android:layout_width="3dp"
