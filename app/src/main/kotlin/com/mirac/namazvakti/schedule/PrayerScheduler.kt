@@ -12,6 +12,7 @@ import com.mirac.namazvakti.data.SettingsRepository
 import com.mirac.namazvakti.domain.Prayer
 import com.mirac.namazvakti.domain.PrayerSchedule
 import com.mirac.namazvakti.notify.OngoingCountdown
+import com.mirac.namazvakti.wear.WearSync
 import com.mirac.namazvakti.widget.PrayerWidgets
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -39,8 +40,10 @@ class PrayerScheduler(
     private val clock: Clock,
     private val countdown: OngoingCountdown,
     private val alarms: AlarmSink = PlatformAlarmSink(context),
-    private val widgets: PrayerWidgets? = null,
+    private val mirrors: Mirrors = Mirrors(),
 ) {
+    private val widgets = mirrors.widgets
+    private val wear = mirrors.wear
     private val mutex = Mutex()
 
     suspend fun rescheduleAll(): SchedulePlan = mutex.withLock {
@@ -52,10 +55,12 @@ class PrayerScheduler(
         if (location == null) {
             countdown.cancel()
             widgets?.update(s, null, now)
+            wear?.push(null, null, now)
             return SchedulePlan(emptyMap(), null)
         }
         val plan = plan(s, location, now)
         plan.alarms.forEach { (code, at) -> alarms.set(code, at) }
+        wear?.push(location.label, scheduleFor(s, location), now)
         plan
     }
 
@@ -103,6 +108,9 @@ class PrayerScheduler(
             runCatching { TimeZone.of(location.zoneId) }.getOrElse { TimeZone.currentSystemDefault() }
         }
 }
+
+/** Places outside the app that show the times: home-screen widgets and a paired watch. */
+class Mirrors(val widgets: PrayerWidgets? = null, val wear: WearSync? = null)
 
 /** Seam over AlarmManager so the scheduler's decisions can be asserted in unit tests. */
 interface AlarmSink {

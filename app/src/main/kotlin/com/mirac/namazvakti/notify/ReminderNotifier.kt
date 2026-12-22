@@ -57,7 +57,7 @@ class ReminderNotifier(private val context: Context) {
         .setWhen(whenAt.toEpochMilliseconds())
         .setShowWhen(true)
         .setAutoCancel(true)
-        .setLocalOnly(true)
+        // Not local-only: the reminder is mirrored to a paired watch (Galaxy Watch, Wear OS).
         .setContentIntent(context.openAppIntent())
 
     private fun notificationId(prayer: Prayer, type: Int) = NOTIFICATION_BASE + AlarmIds.code(prayer, type)

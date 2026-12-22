@@ -134,3 +134,11 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 - Sıradaki vakte 1 saatten fazla varken bildirim büyük harflerle vaktin saatini gösterir ("Öğle vakti · 12:38"), sayaç yoktur.
 - Kalan süre 59 dakikaya düşünce sayaç başlar; durum çubuğu simgesindeki dakika ile aynı anda.
 - Vakit girince sayaç eksiye geçmez: bildirim sıradaki vakte geçer. Uyandırma gecikirse bildirim vakitten ~1,5 dk sonra kendiliğinden kalkar, ileri doğru saymaz.
+
+### 1.7.0 elle kontrol (Şeyh Hamdullah hattı ve Galaxy Watch)
+1. Okuyucu → Aa → Hat: "Şeyh Hamdullah" seçeneği görünüyor mu (yalnızca yazı tipiyle derlenen APK'da)? Seçince metin bu hatla, ayet sonları süslü dairede Arapça rakamla çiziliyor mu; boş kutu (tofu) çıkıyor mu?
+2. Telefon ve saatte aynı imzalı APK'lar kurulu iken saatte uygulama açılınca şehir ve günün vakitleri geliyor mu (sıradaki vurgulu)?
+3. Saatte kutucuk ekle → "Sıradaki vakit": vakit adı, büyük saat, "1 sa 20 dk" canlı geri sayım ve altı vakit görünüyor mu; vakit girince vurgu sıradakine geçiyor mu?
+4. Saat yüzünü düzenle → komplikasyon → Namaz Vakti "Sıradaki vakit": 1 saatten fazla varken "12:38 / Öğle", son saatte geri sayım gösteriyor mu?
+5. Vakit hatırlatması (telefon bildirimi) saate de düşüyor mu? Geri sayım bildirimi saate yansımamalı.
+6. Telefonda şehir değiştirilince saatteki kutucuk ve komplikasyon birkaç saniye içinde güncelleniyor mu?

@@ -1,9 +1,12 @@
 package com.mirac.namazvakti.ui.quran
 
+import android.content.res.AssetManager
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import com.mirac.namazvakti.R
@@ -49,9 +52,35 @@ private val amiri = FontFamily(Font(R.font.amiri_quran))
 private val scheherazade = FontFamily(Font(R.font.scheherazade_new))
 private val notoNaskh = FontFamily(Font(R.font.noto_naskh_arabic))
 
+/** Present only in personal builds; see [QuranFontChoice.HAMDULLAH]. */
+private const val HAMDULLAH_ASSET = "fonts/hamdullah.ttf"
+
+@Volatile private var hamdullah: FontFamily? = null
+
+private fun hamdullahFamily(assets: AssetManager): FontFamily? = hamdullah ?: run {
+    val present = runCatching { assets.list("fonts")?.contains("hamdullah.ttf") == true }.getOrDefault(false)
+    if (present) FontFamily(Font(HAMDULLAH_ASSET, assets)).also { hamdullah = it } else null
+}
+
+/** The typefaces this build can offer, in menu order. */
+@Composable
+fun availableQuranFonts(): List<QuranFontChoice> {
+    val assets = LocalContext.current.assets
+    return remember(assets) {
+        QuranFontChoice.entries.filter { it != QuranFontChoice.HAMDULLAH || hamdullahFamily(assets) != null }
+    }
+}
+
+/** The saved choice, or Amiri when it names a typeface this build does not ship. */
+@Composable
+fun QuranFontChoice.effective(): QuranFontChoice =
+    if (this in availableQuranFonts()) this else QuranFontChoice.AMIRI
+
+@Composable
 fun QuranFontChoice.family(): FontFamily = when (this) {
     QuranFontChoice.AMIRI -> amiri
     QuranFontChoice.SCHEHERAZADE -> scheherazade
     QuranFontChoice.NOTO_NASKH -> notoNaskh
+    QuranFontChoice.HAMDULLAH -> hamdullahFamily(LocalContext.current.assets) ?: amiri
 }
 

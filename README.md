@@ -37,7 +37,24 @@ Altta iki sekme var: **Namaz Vakti** ve **Kur'an-ı Kerim**; seçilen sekme bir 
 ./gradlew testDebugUnitTest         # JUnit 5 + Robolectric birim testleri
 ./gradlew assembleDebug             # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew assembleRelease           # imza ayarlanmamışsa imzasız release APK
+./gradlew :wear:assembleDebug       # Wear OS saat uygulaması: wear/build/outputs/apk/debug/wear-debug.apk
 ```
+
+### Saat uygulaması (Wear OS / Galaxy Watch4 ve sonrası)
+
+`wear/` modülü telefonla aynı `applicationId` ve imzayı kullanır (Wearable Data Layer bunu şart koşar).
+Telefon her yeniden planlamada dünden başlayarak 8 günlük vakitleri `/prayer-times` veri öğesiyle
+gönderir; saat hesap yapmaz, yalnızca gösterir: kutucuk (Tile; sıradaki vakit, canlı geri sayım,
+günün altı vakti), saat yüzü komplikasyonu (kısa/uzun metin; son saatte geri sayıma geçer) ve
+küçük bir liste ekranı. Vakit hatırlatmaları telefondan saate yansıtılır.
+
+### Şeyh Hamdullah hattı (kişisel derleme)
+
+Okuyucudaki dördüncü hat seçeneği "Şeyh Hamdullah" (Shaikh Hamdullah Mushaf, © Muhammet Abay)
+özel lisanslıdır ve **repoya girmez**. Dosyayı `app/src/main/assets/fonts/hamdullah.ttf` olarak
+koyup derleyen kişisel APK'da seçenek görünür; dosya yoksa seçenek gizlenir. Bu yazı tipi Türk mushaf
+imlasını izlediği için metin gösterilirken ٱ → ا ve açık tenvinler (ٗ ٖ ٞ) → ً ٍ ٌ olarak yazılır.
+Bu APK başkalarına dağıtılmamalıdır.
 
 ### Release imzası
 
@@ -62,6 +79,7 @@ aapt2 dump permissions app/build/outputs/apk/release/app-release-unsigned.apk
 Beklenen izinler: `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`,
 `ACCESS_COARSE_LOCATION`, `VIBRATE`, `POST_PROMOTED_NOTIFICATIONS` (Android 16 Live Update, normal izin) (+ AndroidX'in uygulamaya özel
 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` imza izni). `ManifestTest` bunu her test koşusunda doğrular.
+Tek `gms` bağımlılığı `play-services-wearable`'dır (yalnızca eşleşmiş saate vakit göndermek için; analiz/reklam yok).
 
 ## Belgeler
 

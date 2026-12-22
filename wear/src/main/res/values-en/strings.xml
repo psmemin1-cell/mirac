@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_name">Next prayer</string>
+    <string name="complication_name">Next prayer</string>
+    <string name="complication_preview">Next prayer time</string>
+    <string name="complication_description">%1$s at %2$s</string>
+    <string name="tile_label">%1$s</string>
+    <string name="unit_hour">h</string>
+    <string name="unit_minute">min</string>
+    <string name="no_data">Open the Namaz Vakti\napp on your phone</string>
+    <string-array name="prayer_names">
+        <item>Fajr</item>
+        <item>Sunrise</item>
+        <item>Dhuhr</item>
+        <item>Asr</item>
+        <item>Maghrib</item>
+        <item>Isha</item>
+    </string-array>
+</resources>

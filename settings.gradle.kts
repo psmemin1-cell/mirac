@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "namazvakti"
-include(":app")
+include(":app", ":wear")

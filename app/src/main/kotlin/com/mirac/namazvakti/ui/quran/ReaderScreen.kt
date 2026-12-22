@@ -76,6 +76,7 @@ import com.mirac.namazvakti.R
 import com.mirac.namazvakti.quran.Ayah
 import com.mirac.namazvakti.quran.Hatim
 import com.mirac.namazvakti.quran.QuranData
+import com.mirac.namazvakti.quran.QuranFontChoice
 import com.mirac.namazvakti.quran.QuranText
 import com.mirac.namazvakti.quran.ReadingTracker
 import com.mirac.namazvakti.ui.theme.LocalAppColors
@@ -99,7 +100,8 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
     var picking by remember { mutableStateOf(false) }
     var styling by remember { mutableStateOf(false) }
     val colors = readerColors(data.prefs.theme)
-    val family = data.prefs.font.family()
+    val font = data.prefs.font.effective()
+    val family = font.family()
 
     val tracker = remember(hatimId) { ReadingTracker(hatimId) }
     TrackReading(tracker, pager.settledPage + 1, actions)
@@ -120,7 +122,7 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
                         page = index + 1,
                         hatims = active,
                         showMeal = showMeal,
-                        style = PageStyle(colors, family, data.prefs.textSize, data.prefs.spacing.em),
+                        style = PageStyle(colors, family, font, data.prefs.textSize, data.prefs.spacing.em),
                         onAyah = { target = MarkTarget(index + 1, it) },
                         onRibbon = {
                             if (hatim != null && !hatim.completed) {
@@ -140,7 +142,7 @@ fun ReaderScreen(text: QuranText?, data: QuranData, hatimId: Long?, startPage: I
 
     target?.let { t ->
         ModalBottomSheet(onDismissRequest = { target = null }) {
-            MarkSheet(text, t, active, hatimId, family) { h ->
+            MarkSheet(text, t, active, hatimId, family, font) { h ->
                 if (h == null) actions.createAndBookmark(t.page, t.ayah) else actions.bookmark(h.id, t.page, t.ayah)
                 target = null
             }
@@ -382,7 +384,7 @@ private fun SurahHeader(text: QuranText, first: Ayah, style: PageStyle) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            "سورة " + surah.arabicName,
+            style.font.spell("سورة " + surah.arabicName),
             fontFamily = style.family,
             fontSize = 24.sp,
             color = c.accent,
@@ -396,7 +398,7 @@ private fun SurahHeader(text: QuranText, first: Ayah, style: PageStyle) {
     // Al-Fatiha's first ayah is the basmala itself; At-Tawba has none.
     if (surah.number != 1 && surah.number != 9) {
         Text(
-            text.ayah(1).arabic,
+            style.font.spell(text.ayah(1).arabic),
             Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
             fontFamily = style.family,
@@ -407,7 +409,13 @@ private fun SurahHeader(text: QuranText, first: Ayah, style: PageStyle) {
 }
 
 /** How the reading page is drawn: colors, typeface, size (sp) and line height (em). */
-private data class PageStyle(val colors: ReaderColors, val family: FontFamily, val textSize: Int, val lineHeight: Float)
+private data class PageStyle(
+    val colors: ReaderColors,
+    val family: FontFamily,
+    val font: QuranFontChoice,
+    val textSize: Int,
+    val lineHeight: Float,
+)
 
 private fun quranStyle(size: Int, color: Color, family: FontFamily, lineHeight: Float = 2.1f) = TextStyle(
     fontFamily = family,
@@ -424,7 +432,7 @@ private fun MushafText(run: List<Ayah>, marks: Map<Int, Hatim>, style: PageStyle
     val accent = style.colors.accent
     val annotated = buildAnnotatedString {
         run.forEach { a ->
-            append(a.arabic)
+            append(style.font.spell(a.arabic))
             append('\u00A0')
             val mark = marks[a.index]
             val style = SpanStyle(color = mark?.uiColor ?: accent, fontWeight = if (mark != null) FontWeight.Bold else null)
@@ -483,7 +491,7 @@ private fun MealAyah(text: QuranText, a: Ayah, mark: Hatim?, style: PageStyle, o
             }
         }
         Text(
-            a.arabic + " ۝" + arabicDigits(a.number),
+            style.font.spell(a.arabic) + " ۝" + arabicDigits(a.number),
             Modifier.fillMaxWidth().padding(top = 6.dp),
             style = quranStyle(style.textSize - 2, c.ink, style.family, style.lineHeight),
         )
@@ -505,6 +513,7 @@ private fun MarkSheet(
     hatims: List<Hatim>,
     current: Long?,
     family: FontFamily,
+    font: QuranFontChoice,
     onPick: (Hatim?) -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
@@ -516,7 +525,7 @@ private fun MarkSheet(
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                a.arabic,
+                font.spell(a.arabic),
                 Modifier.fillMaxWidth().padding(vertical = 6.dp),
                 style = quranStyle(22, MaterialTheme.colorScheme.onSurface, family),
             )

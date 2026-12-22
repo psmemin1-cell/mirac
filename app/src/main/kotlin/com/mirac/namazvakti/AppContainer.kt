@@ -10,7 +10,9 @@ import com.mirac.namazvakti.notify.OngoingCountdown
 import com.mirac.namazvakti.notify.ReminderNotifier
 import com.mirac.namazvakti.quran.QuranRepository
 import com.mirac.namazvakti.quran.QuranStore
+import com.mirac.namazvakti.schedule.Mirrors
 import com.mirac.namazvakti.schedule.PrayerScheduler
+import com.mirac.namazvakti.wear.WearSync
 import com.mirac.namazvakti.widget.PrayerWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,5 +37,5 @@ class AppContainer(context: Context, val clock: Clock = Clock.System) {
     val countdown = OngoingCountdown(app, CountdownIconFactory(app.resources.displayMetrics.density))
     val quran = QuranStore(app.quranStore)
     val quranText = QuranRepository(app.assets)
-    val scheduler = PrayerScheduler(app, settings, clock, countdown, widgets = PrayerWidgets(app))
+    val scheduler = PrayerScheduler(app, settings, clock, countdown, mirrors = Mirrors(PrayerWidgets(app), WearSync(app)))
 }

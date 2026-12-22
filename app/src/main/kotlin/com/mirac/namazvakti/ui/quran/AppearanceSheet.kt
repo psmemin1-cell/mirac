@@ -53,6 +53,7 @@ private val QuranFontChoice.label: String get() = when (this) {
     QuranFontChoice.AMIRI -> "Amiri Quran"
     QuranFontChoice.SCHEHERAZADE -> "Scheherazade New"
     QuranFontChoice.NOTO_NASKH -> "Noto Naskh Arabic"
+    QuranFontChoice.HAMDULLAH -> "Şeyh Hamdullah"
 }
 
 private val LineSpacing.label: Int get() = when (this) {
@@ -72,14 +73,14 @@ fun AppearanceSheet(prefs: QuranPrefs, update: ((QuranPrefs) -> QuranPrefs) -> U
         SectionTitle(R.string.reader_theme)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ReaderTheme.entries.forEach { t ->
-                ThemeSwatch(t, selected = t == prefs.theme, family = prefs.font.family()) { update { it.copy(theme = t) } }
+                ThemeSwatch(t, selected = t == prefs.theme, family = prefs.font.effective().family()) { update { it.copy(theme = t) } }
             }
         }
 
         SectionTitle(R.string.reader_font)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            QuranFontChoice.entries.forEach { f ->
-                FontRow(f, selected = f == prefs.font) { update { it.copy(font = f) } }
+            availableQuranFonts().forEach { f ->
+                FontRow(f, selected = f == prefs.font.effective()) { update { it.copy(font = f) } }
             }
         }
 
@@ -176,7 +177,7 @@ private fun FontRow(font: QuranFontChoice, selected: Boolean, onClick: () -> Uni
             }
         }
         Text(
-            SAMPLE,
+            font.spell(SAMPLE),
             Modifier.weight(1f),
             fontFamily = font.family(),
             fontSize = 22.sp,

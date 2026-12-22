@@ -79,4 +79,18 @@ class QuranStoreTest {
         assertEquals(ReaderTheme.AUTO, ReaderTheme.of("removed"))
         assertEquals(QuranFontChoice.AMIRI, QuranFontChoice.of(null))
     }
+
+    @Test
+    fun `hamdullah spelling uses plain alef and standard tanween, others keep the text`() {
+        val uthmani = "\u0671\u0644\u0652 \u0647\u064F\u062F\u0657\u0649 \u0638\u064F\u0644\u064F\u0645\u064E\u0670\u062A\u0656 " +
+            "\u063A\u0650\u0634\u064E\u0670\u0648\u064E\u0629\u065E \u0645\u064E\u062C\u06E1\u0631\u065C\u0649"
+        val spelled = QuranFontChoice.HAMDULLAH.spell(uthmani)
+        assertEquals(
+            "\u0627\u0644\u0652 \u0647\u064F\u062F\u064B\u0649 \u0638\u064F\u0644\u064F\u0645\u064E\u0670\u062A\u064D " +
+                "\u063A\u0650\u0634\u064E\u0670\u0648\u064E\u0629\u064C \u0645\u064E\u062C\u06E1\u0631\u0649",
+            spelled,
+        )
+        assertEquals(uthmani, QuranFontChoice.AMIRI.spell(uthmani))
+        assertEquals(QuranFontChoice.HAMDULLAH, QuranFontChoice.of("hamdullah"))
+    }
 }

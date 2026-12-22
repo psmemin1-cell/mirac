@@ -65,9 +65,34 @@ enum class ReaderTheme(val key: String) {
     }
 }
 
-/** Bundled Arabic typefaces for the mushaf text, all SIL OFL 1.1. */
+/**
+ * Arabic typefaces for the mushaf text. The first three are bundled under SIL OFL 1.1.
+ * [HAMDULLAH] (Shaikh Hamdullah Mushaf, Turkish mushaf calligraphy) is proprietary, so it is
+ * never committed: it is offered only when a personal build ships assets/fonts/hamdullah.ttf.
+ */
 enum class QuranFontChoice(val key: String) {
-    AMIRI("amiri"), SCHEHERAZADE("scheherazade"), NOTO_NASKH("noto_naskh");
+    AMIRI("amiri"), SCHEHERAZADE("scheherazade"), NOTO_NASKH("noto_naskh"), HAMDULLAH("hamdullah");
+
+    /**
+     * The text as this typeface expects it. Hamdullah follows Turkish mushaf spelling and lacks
+     * the QuranEnc Uthmani code points for hamzat al-wasl and the open tanween, so those are
+     * rewritten to their plain forms (ٱ → ا, ٗ ٖ ٞ → ً ٍ ٌ) and the imala dot is dropped.
+     */
+    fun spell(text: String): String {
+        if (this != HAMDULLAH) return text
+        return buildString(text.length) {
+            for (c in text) {
+                when (c) {
+                    '\u0671' -> append('\u0627')
+                    '\u0657' -> append('\u064B')
+                    '\u0656' -> append('\u064D')
+                    '\u065E' -> append('\u064C')
+                    '\u065C' -> Unit
+                    else -> append(c)
+                }
+            }
+        }
+    }
 
     companion object {
         fun of(key: String?) = entries.firstOrNull { it.key == key } ?: AMIRI

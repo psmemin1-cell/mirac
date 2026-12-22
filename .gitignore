@@ -9,3 +9,6 @@ build/
 .DS_Store
 captures/
 .kotlin/
+
+# Proprietary typeface (Shaikh Hamdullah Mushaf); personal builds only, never committed.
+/app/src/main/assets/fonts/hamdullah.ttf

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Namaz Vakti</string>
+    <string name="tile_name">Sıradaki vakit</string>
+    <string name="complication_name">Sıradaki vakit</string>
+    <string name="complication_preview">Sıradaki namaz vakti</string>
+    <string name="complication_description">%1$s vakti %2$s</string>
+    <string name="tile_label">%1$s vakti</string>
+    <string name="unit_hour">sa</string>
+    <string name="unit_minute">dk</string>
+    <string name="no_data">Telefonda Namaz Vakti\nuygulamasını açın</string>
+    <string-array name="prayer_names">
+        <item>İmsak</item>
+        <item>Güneş</item>
+        <item>Öğle</item>
+        <item>İkindi</item>
+        <item>Akşam</item>
+        <item>Yatsı</item>
+    </string-array>
+</resources>
