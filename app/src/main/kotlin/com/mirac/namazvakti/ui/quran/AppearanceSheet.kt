@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -82,6 +83,19 @@ fun AppearanceSheet(prefs: QuranPrefs, update: ((QuranPrefs) -> QuranPrefs) -> U
             availableQuranFonts().forEach { f ->
                 FontRow(f, selected = f == prefs.font.effective()) { update { it.copy(font = f) } }
             }
+        }
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                SectionTitle(R.string.reader_fit_page)
+                Text(
+                    stringResource(R.string.reader_fit_page_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Switch(checked = prefs.fitPage, onCheckedChange = { on -> update { it.copy(fitPage = on) } })
         }
 
         SectionTitle(R.string.quran_text_size)

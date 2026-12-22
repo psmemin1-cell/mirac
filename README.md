@@ -95,7 +95,8 @@ Tek `gms` bağımlılığı `play-services-wearable`'dır (yalnızca eşleşmiş
 - Vakit hesabı: adhan-kotlin (MIT).
 - Kur'an verisi `app/src/main/assets/quran/` (ar.txt, tr.txt, meta.txt), `tools/build_quran.py` ile npm paketlerinden üretilir:
   metin [QuranEnc](https://quranenc.com) ve Diyanet meali (Tanzil.net `tr.diyanet`) [quran-json](https://www.npmjs.com/package/quran-json) (CC BY-SA 4.0) üzerinden;
-  sayfa ve cüz sınırları [quran-meta](https://www.npmjs.com/package/quran-meta) (MIT).
+  sayfa, cüz, hizb çeyreği (rub') sınırları ve secde ayetleri [quran-meta](https://www.npmjs.com/package/quran-meta) (MIT).
+  Secde ayetleri Diyanet mushafındaki gibi Hanefî mezhebine göre 14'tür (Hac 77 dahil edilmez).
   Tanzil meal metinlerini ticari olmayan kullanım ve kaynak gösterme şartıyla dağıtır; uygulama ücretsizdir ve kaynak Hakkında ekranında yazılıdır.
 - Kur'an yazı tipleri `res/font/`: [Amiri Quran](https://github.com/aliftype/amiri),
   [Scheherazade New](https://software.sil.org/scheherazade/) ve [Noto Naskh Arabic](https://github.com/notofonts/arabic) (hepsi SIL OFL 1.1).

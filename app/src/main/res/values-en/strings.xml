@@ -253,4 +253,10 @@
     <string name="countdown_style">Notification look</string>
     <string name="countdown_style_large">Large countdown</string>
     <string name="countdown_style_live">Live Update (status bar)</string>
+    <string name="reader_fit_page">Page layout</string>
+    <string name="reader_fit_page_hint">Each page fills the screen without scrolling. Tap the page for full screen.</string>
+    <string name="quran_hizb">Hizb %1$d %2$s</string>
+    <string name="quran_sajda">Sajda verse</string>
+    <string name="quran_sajda_short">Sajda</string>
+    <string name="quran_sajda_note">Sajda verse: whoever recites or hears it performs the prostration of recitation.</string>
 </resources>

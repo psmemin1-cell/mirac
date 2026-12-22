@@ -256,4 +256,10 @@
     <string name="countdown_style">Bildirim görünümü</string>
     <string name="countdown_style_large">Büyük sayaç</string>
     <string name="countdown_style_live">Canlı güncelleme (durum çubuğu)</string>
+    <string name="reader_fit_page">Sayfa düzeni</string>
+    <string name="reader_fit_page_hint">Her sayfa ekranı tam doldurur, kaydırma olmaz. Sayfaya dokununca tam ekran olur.</string>
+    <string name="quran_hizb">%1$d. hizb %2$s</string>
+    <string name="quran_sajda">Secde ayeti</string>
+    <string name="quran_sajda_short">Secde</string>
+    <string name="quran_sajda_note">Secde ayeti: okuyan ve dinleyen tilavet secdesi yapar.</string>
 </resources>

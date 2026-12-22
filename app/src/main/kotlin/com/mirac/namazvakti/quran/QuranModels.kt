@@ -47,6 +47,8 @@ data class QuranPrefs(
     val theme: ReaderTheme = ReaderTheme.AUTO,
     val font: QuranFontChoice = QuranFontChoice.AMIRI,
     val spacing: LineSpacing = LineSpacing.NORMAL,
+    /** Mushaf view: each page is sized to fill the screen exactly, like a printed page. */
+    val fitPage: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_TEXT_SIZE = 26

@@ -142,3 +142,10 @@ Hazırlık: `adb install app/build/outputs/apk/debug/app-debug.apk`. Mümkünse 
 4. Saat yüzünü düzenle → komplikasyon → Namaz Vakti "Sıradaki vakit": 1 saatten fazla varken "12:38 / Öğle", son saatte geri sayım gösteriyor mu?
 5. Vakit hatırlatması (telefon bildirimi) saate de düşüyor mu? Geri sayım bildirimi saate yansımamalı.
 6. Telefonda şehir değiştirilince saatteki kutucuk ve komplikasyon birkaç saniye içinde güncelleniyor mu?
+
+### 1.8.0 elle kontrol (sayfa düzeni, hizb ve secde)
+1. Okuyucu → Aa → "Sayfa düzeni" açıkken (varsayılan) her mushaf sayfası kaydırmadan ekranı dolduruyor mu? Uzun sayfalarda yazı küçülüp kısa sayfalarda (1–2) büyüyor mu?
+2. Sayfanın boş yerine dokununca üst/alt çubuklar ve sistem çubukları gizlenip tam ekran oluyor mu; tekrar dokununca geri geliyor mu? Ayet numarasına dokunmak hâlâ ayet panelini açıyor mu?
+3. Sayfa başında "1. cüz · 1. hizb ¼" etiketi doğru mu? Çeyrek başlayan sayfada etiket renkli ve ۞ işaretli mi, ayetin başında ۞ var mı (ör. sayfa 5, Bakara 26)?
+4. 14 secde ayetinde (ör. A'râf 206, sayfa 176) ayet numarasından sonra ۩, sayfa başında "۩ Secde" çipi, ayet panelinde secde notu çıkıyor mu? Hac 77 secde olarak işaretlenmemeli.
+5. "Sayfa düzeni" kapalıyken eski kaydırmalı görünüm ve A−/A+ boyutu çalışıyor mu? Meal görünümünde ayet kartlarında hizb/secde etiketleri var mı?
